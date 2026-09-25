@@ -4,13 +4,15 @@ struct DesignSystemPreview: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: SpacingKey.xxLarge.rawValue) {
-                    colorsSection
-                    iconsSection
-                    typographySection
-                    spacingSection
-                    componentsSection
-                }
+VStack(alignment: .leading, spacing: SpacingKey.xxLarge.rawValue) {
+                colorsSection
+                iconsSection
+                typographySection
+                spacingSection
+                componentsSection
+                utilitiesSection
+                layoutSection
+            }
                 .padding()
             }
             .background(Color.background)
@@ -168,6 +170,58 @@ struct DesignSystemPreview: View {
 
             Text("Footer").appFont(.subTitle)
             AppFooter()
+        }
+    }
+
+    // MARK: Utilities
+
+    private var utilitiesSection: some View {
+        VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
+            sectionTitle("Utilities")
+
+            Text("Text inputs").appFont(.subTitle)
+            StatefulPreview("") { text in
+                VStack(spacing: SpacingKey.large.rawValue) {
+                    AppTextField(placeholder: "Email address", text: text)
+                    AppSearchField(placeholder: "Dress", text: text)
+                }
+            }
+
+            Text("Selection & feedback").appFont(.subTitle)
+            StatefulStringPreview(["S", "M", "L"], initial: "M") { sizes, selected in
+                AppSizeSelector(sizes: sizes, selected: selected) { _ in }
+            }
+            StatefulIntPreview(1) { value in
+                AppQuantityStepper(quantity: value) { _ in }
+            }
+            AppRating(score: 4.8)
+
+            Text("Pagination").appFont(.subTitle)
+            StatefulIntPreview(2) { value in
+                AppPagination(pageCount: 5, currentPage: value)
+            }
+        }
+    }
+
+    // MARK: Layout helpers
+
+    private var layoutSection: some View {
+        VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
+            sectionTitle("Layout")
+
+            Text("Section header").appFont(.subTitle)
+            AppSectionHeader(title: "New Arrivals")
+            AppSectionHeader(title: "You may also like", subtitle: "Handpicked just for you", actionTitle: "View all") {}
+
+            Text("Card surface").appFont(.subTitle)
+            Text("Card content")
+                .appFont(.bodyMedium)
+                .appCard(padding: EdgeInsets(
+                    top: SpacingKey.large.rawValue,
+                    leading: SpacingKey.large.rawValue,
+                    bottom: SpacingKey.large.rawValue,
+                    trailing: SpacingKey.large.rawValue
+                ))
         }
     }
 

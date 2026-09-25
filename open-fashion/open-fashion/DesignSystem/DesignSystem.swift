@@ -129,6 +129,7 @@ enum ImageKey: String, CaseIterable {
     case doNotTumbleDry = "DoNotTumbleDry"
     case doNotWash = "DoNotWash"
     case ironLowTemp = "IronLowTemp"
+    case star = "Star"
     case truck = "Truck"
     case logo = "Logo"
 
