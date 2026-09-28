@@ -6,7 +6,7 @@ struct HomeView: View {
     var body: some View {
         PageLayout(showsFooter: true) {
             ScrollView {
-                VStack(spacing: 0) {
+                VStack(spacing: 27) {
                     HomeBannerSection()
                     HomeNewArrivalSection()
                     HomeCollectionSection()

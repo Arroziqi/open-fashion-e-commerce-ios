@@ -84,7 +84,7 @@ struct AppCarousel<Page: Identifiable, Content: View>: View {
         .frame(maxHeight: .infinity)
         .background(Color.primary.opacity(Double(slide.id + 1) * 0.25))
     }
-    .frame(height: 300)
+    .frame(height: 600)
 }
 
 private struct CarouselPreviewSlide: Identifiable {

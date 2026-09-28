@@ -4,15 +4,17 @@ import SwiftUI
 struct AppSectionTitle: View {
     let title: String
     var dividerWidth: CGFloat = 125
+    var diamondStyle: AppDivider.DiamondStyle = .outline
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 10) {
             Text(title)
                 .appStyle(.title)
                 .foregroundColor(.titleActive)
-            AppDivider(width: dividerWidth)
+            AppDivider(width: dividerWidth, diamondStyle: diamondStyle)
         }
         .frame(maxWidth: .infinity)
+        .padding(.vertical, 10)
     }
 }
 

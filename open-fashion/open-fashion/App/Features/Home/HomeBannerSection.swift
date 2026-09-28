@@ -20,7 +20,8 @@ struct HomeBannerSection: View {
         ZStack(alignment: .bottom) {
             FitWidthImageView(
                 asset: hero.imageAsset ?? "productHome",
-                url: hero.imageURL
+                url: hero.imageURL,
+                placeholderRatio: Self.bannerRatio
             )
 
             AppButton(
@@ -33,6 +34,10 @@ struct HomeBannerSection: View {
             .padding(.bottom, 47)
         }
     }
+
+    /// Figma banner is 375×600 and both remote slides are 1500×2400, so the
+    /// placeholder reserves exactly the box the image will fill.
+    private static let bannerRatio: CGFloat = 375 / 600
 }
 
 #Preview("HomeBannerSection - iPhone 16 Pro") {
