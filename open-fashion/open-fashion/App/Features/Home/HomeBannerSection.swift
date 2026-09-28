@@ -1,0 +1,41 @@
+import SwiftUI
+
+/// Home hero banner — auto-advancing carousel of `Hero` slides.
+
+struct HomeBannerSection: View {
+    @Environment(\.appNavigation) private var navigation
+
+    private var heroes: [Hero] {
+        HeroCatalog.shared.heroes
+    }
+
+    var body: some View {
+        AppCarousel(pages: heroes, interval: 5) { hero in
+            slide(hero)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func slide(_ hero: Hero) -> some View {
+        ZStack(alignment: .bottom) {
+            FitWidthImageView(
+                asset: hero.imageAsset ?? "productHome",
+                url: hero.imageURL
+            )
+
+            AppButton(
+                title: hero.cta,
+                tone: .glass,
+                size: .small
+            ) {
+                navigation.openCollection()
+            }
+            .padding(.bottom, 47)
+        }
+    }
+}
+
+#Preview("HomeBannerSection - iPhone 16 Pro") {
+    HomeBannerSection()
+        .environment(\.appNavigation, AppNavigation())
+}

@@ -1,0 +1,7 @@
+{
+  "categories": [
+    { "id": "cardigans", "title": "Cardigans", "image": "productCardigan", "productCount": 3 },
+    { "id": "knitwear", "title": "Knitwear", "image": "productHome", "productCount": 1 },
+    { "id": "jackets", "title": "Jackets", "image": "productMohan", "productCount": 2 }
+  ]
+}

@@ -46,6 +46,17 @@ struct AppButton: View {
 
     enum Tone {
         case primary, secondary
+        /// Translucent pill for imagery backdrops: #000 40% + backdrop blur, radius 30.
+        case glass
+
+        static let glassScrimOpacity = 0.4
+
+        var cornerRadius: CGFloat {
+            switch self {
+            case .glass: return CornerRadiusToken.tagPill.rawValue
+            case .primary, .secondary: return CornerRadiusToken.none.rawValue
+            }
+        }
     }
 
     enum Icon {
@@ -67,8 +78,9 @@ struct AppButton: View {
                 .frame(maxWidth: size == .large ? .infinity : nil)
                 .frame(height: size.height)
                 .background(background)
+                .clipShape(RoundedRectangle(cornerRadius: tone.cornerRadius))
                 .overlay(
-                    RoundedRectangle(cornerRadius: CornerRadiusToken.none.rawValue)
+                    RoundedRectangle(cornerRadius: tone.cornerRadius)
                         .stroke(borderColor, lineWidth: 1)
                 )
         }
@@ -103,6 +115,16 @@ struct AppButton: View {
             Color.buttonFill
         case .secondary:
             Color.clear
+        case .glass:
+            // Figma "Background blur: 4" over a #000 40% scrim.
+            // iOS has no radius-tunable backdrop blur; `.ultraThinMaterial`
+            // is the closest match to Figma's soft 4px blur.
+            RoundedRectangle(cornerRadius: tone.cornerRadius)
+                .fill(Color.black.opacity(Tone.glassScrimOpacity))
+                .background(
+                    .ultraThinMaterial,
+                    in: RoundedRectangle(cornerRadius: tone.cornerRadius)
+                )
         }
     }
 
@@ -110,6 +132,7 @@ struct AppButton: View {
         switch tone {
         case .primary: return .buttonText
         case .secondary: return .titleActive
+        case .glass: return .surfaceBright
         }
     }
 
@@ -117,6 +140,7 @@ struct AppButton: View {
         switch tone {
         case .primary: return .clear
         case .secondary: return .borderLine
+        case .glass: return .clear
         }
     }
 
@@ -147,4 +171,17 @@ struct AppButton: View {
         AppButton(title: "Chat with us", tone: .secondary, size: .small) {}
     }
     .padding()
+}
+
+#Preview("Glass") {
+    ZStack {
+        Image("productHome").resizable().scaledToFill()
+        VStack(spacing: SpacingKey.large.rawValue) {
+            AppButton(title: "Explore Collection", tone: .glass, size: .small) {}
+            AppButton(title: "Shop now", tone: .glass) {}
+            AppButton(title: "Add to bag", tone: .glass, size: .small, icon: .trailing(.shoppingBag)) {}
+        }
+    }
+    .frame(height: 260)
+    .clipped()
 }

@@ -1,0 +1,137 @@
+# Backend API Spec — Open Fashion
+
+> The **contract** between app and backend. The iOS app already consumes this shape via bundled JSON dummy data (`Resources/Data/*.json`). When the backend ships, implement these endpoints and swap `BundledDataProvider` → `RemoteDataProvider` in `Business/Services/DataProvider.swift`. No view code changes.
+
+## 1. Conventions
+
+- Base URL: `<BACKEND_BASE_URL>/v1` (placeholder — set in `RemoteDataProvider`).
+- Content-Type: `application/json`.
+- All responses: `{ "data": … }` style envelope is NOT used — collection keys are explicit (`products`, `categories`, …) as defined below.
+- Errors: HTTP status + JSON `{ "error": { "code": "…", "message": "…" } }`.
+- Authorization: `Authorization: Bearer <token>` (once auth exists).
+- Locale/currency: prices are numeric + `currency` per item (ISO 4217). The app currently renders USD.
+
+## 2. Endpoints
+
+| Method | Path | Response |
+| --- | --- | --- |
+| GET | `/v1/products` | `ProductsResponseDTO` |
+| GET | `/v1/products/{id}` | single product (future) |
+| GET | `/v1/categories` | `CategoriesResponseDTO` |
+| GET | `/v1/collections` | `CollectionsResponseDTO` |
+| GET | `/v1/posts` | `PostsResponseDTO` |
+
+Future (cart/checkout/auth) will be added per iteration — update this file alongside.
+
+## 3. GET /v1/products
+
+Query params (to be confirmed with backend): `categoryId`, `tag`, `q` (search), `page`, `limit`, `sort`.
+
+### Response shape
+
+```json
+{
+  "meta": { "count": 6 },
+  "products": [
+    {
+      "id": "cardigan-angora",
+      "brand": "lamerei",
+      "name": "Reversible angora cardigan",
+      "price": 120.0,
+      "currency": "USD",
+      "image": "productCardigan",
+      "images": ["productCardigan", "productBoucle", "productHome"],
+      "tag": "21WN",
+      "rating": 4.8,
+      "ratingCount": 128,
+      "isNew": true,
+      "sizes": ["S", "M", "L"],
+      "categoryId": "cardigans",
+      "description": "…",
+      "care": ["Do Not Bleach", "Do Not Tumble Dry", "Iron Low Temperature"]
+    }
+  ]
+}
+```
+
+### Field reference
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | string | ✅ | stable identifier |
+| `brand` | string | ✅ | shown in Sub-Title / title |
+| `name` | string | ✅ | shown body / label |
+| `price` | number | ✅ | unit price |
+| `currency` | string | ⬜ | ISO 4217; default `USD` |
+| `image` | string | ✅ | primary image asset/URL |
+| `images` | array<string> | ⬜ | gallery; falls back to `[image]` |
+| `tag` | string \| null | ⬜ | e.g. `21WN` |
+| `rating` | number \| null | ⬜ | 0–5 |
+| `ratingCount` | number \| null | ⬜ | |
+| `isNew` | boolean | ⬜ | drives “New Arrival” |
+| `sizes` | array<string> | ✅ | |
+| `categoryId` | string \| null | ⬜ | |
+| `description` | string \| null | ⬜ | |
+| `care` | array<string> | ⬜ | care-label icons map (`ImageKey`) |
+
+> `image`/`images` will become URLs in prod. The app resolves them to `Image(product.imageAsset)`; the mapper may later map URL → remote image loader. That change is confined to the `ProductDTO.toDomain()` mapper.
+
+## 4. GET /v1/categories
+
+```json
+{
+  "categories": [
+    { "id": "cardigans", "title": "Cardigans", "image": "productCardigan", "productCount": 3 }
+  ]
+}
+```
+
+## 5. GET /v1/collections
+
+```json
+{
+  "collections": [
+    {
+      "id": "new-collection",
+      "title": "New Collection",
+      "subtitle": "Soft knits for the in-between season",
+      "image": "productHome",
+      "productIds": ["cardigan-angora", "knit-cropped", "boucle-nude"]
+    }
+  ]
+}
+```
+
+## 6. GET /v1/posts
+
+```json
+{
+  "posts": [
+    {
+      "id": "post-cape-town",
+      "title": "The Cozy Edit: Knitwear to Live In",
+      "date": "2026-09-12",
+      "excerpt": "…",
+      "image": "productCardigan",
+      "body": "…"
+    }
+  ]
+}
+```
+
+## 7. Swapping the Data Source (app side)
+
+| Concern | Bundled JSON (now) | Remote (future) |
+| --- | --- | --- |
+| Provider | `BundledDataProvider` | `RemoteDataProvider` |
+| Files | `Resources/Data/*.json` | `GET /v1/*` |
+| Load | sync decode at `ProductCatalog.init` | async refetch + loading/error states |
+| Mapping | `DTO→domain` (unchanged) | `DTO→domain` (unchanged) |
+
+The mapper in `Business/Services/DataModels.swift` is the single point of translation. Keep `RemoteDataProvider` conforming to `DataProviding` so views stay isolated.
+
+## 8. Versioning / iteration rule
+
+- Adding a field? Add to DTO + JSON + this spec in the same change.
+- Adding an endpoint? Add a new `*.json`, a `DataProviding` requirement, its DTO, and this spec page — same PR.
+- Never change a contract field without updating this file; the dummy JSON is the **living example** the backend can reference.

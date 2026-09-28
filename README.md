@@ -25,18 +25,39 @@ A **design-system-first SwiftUI template** derived from the *Open Fashion* Figma
 
 1. Open `open-fashion/open-fashion.xcodeproj` in Xcode.
 2. Run the `open-fashion` scheme on an iOS simulator.
-3. First launch opens the **Design System Preview** — the living catalog of all tokens and components.
+3. First launch opens the **Home** screen (sample catalog from bundled JSON). Open **Design System Preview** via the menu drawer → “Design System”, or use the Xcode `#Preview`s.
 
 ## Repository Layout
 
 ```
 open-fashion/
-├── App/                          # App entry + scaffold views
+├── App/                          # App entry + navigation + feature screens
 │   ├── open_fashionApp.swift     # Font registration on launch
-│   └── ContentView.swift         # Renders the DesignSystemPreview catalog
+│   ├── ContentView.swift         # NavigationStack router (AppRoute)
+│   ├── AppRouter.swift          # Route enum + navigation environment
+│   ├── MenuDrawer.swift          # Slide-in menu (Figma Menu)
+│   └── Features/                # Business screens
+│       ├── HomeView.swift          # Home (trending/products/collection)
+│       ├── CategoryView.swift      # Grid/Full/List modes + filter + pagination
+│       ├── ProductDetailView.swift # L1 + L2 (gallery) layouts, add-to-basket, related
+│       ├── SearchView.swift        # idle / recent / results
+│       ├── CartView.swift          # empty + filled states
+│       ├── CheckoutView.swift      # canonical checkout
+│       ├── PaymentSuccessView.swift
+│       ├── Blog/                   # BlogListView (list/grid + load more), BlogPostView
+│       ├── Forms/                  # OurStoryView, ContactView, AddAddressView, AddCardView (2-state)
+│       ├── Collection/             # CollectionLandingView + CollectionDetailView
+│       ├── MenuView.swift          # legacy push menu (drawer preferred)
+│       ├── StubFeatureView.swift   # placeholder for non-core features
+│       └── NotFoundView.swift      # 404
+├── Business/                     # Business layer
+│   ├── Models/                   # Product, Category, Collection, Post, CartStore
+│   ├── Services/                 # DataProvider (bundled/remote), DTO mapper, ProductCatalog, BlogCatalog, CollectionCatalog
+│   └── Components/               # ProductCard (4 modes), CartItemRow, PostCard, PageLayout
 ├── DesignSystem/
 │   ├── DesignSystem.swift        # Core tokens: ColorKey, ImageKey, TypographyToken, SpacingKey, CornerRadiusToken
 │   ├── FontLoader.swift          # Registers bundled TTF fonts at launch
+│   ├── Modifiers.swift           # appCard() / appDivider() helpers
 │   └── Components/               # Reusable UI components (each self-contained + previewed)
 │       ├── AppButton.swift
 │       ├── AppHeader.swift
@@ -50,18 +71,20 @@ open-fashion/
 │       ├── AppRating.swift
 │       ├── AppSectionHeader.swift
 │       └── BrandLogo.swift
-│   └── Modifiers.swift           # appCard() / appDivider() helpers
 ├── Preview/
 │   └── DesignSystemPreview.swift # Token & component catalog screen
 ├── Assets.xcassets/
 │   ├── Colors/                   # 15 semantic color sets (+ AccentColor)
 │   ├── Icons/                    # 30 vector icons (SVG, template-rendered)
+│   ├── Images/                   # 4 sample product photos (placeholder content)
 │   ├── Logo.imageset             # Brand wordmark
 │   └── AppIcon.appiconset        # 1024px icon generated from the logo
 └── Resources/
-    └── Fonts/                    # 9 TTFs + OFL licenses
-        # TenorSans-Regular, Sora-Regular/Medium/SemiBold/Bold,
-        # BodoniModa28pt-Regular/Italic/Bold/BoldItalic
+    ├── Fonts/                    # 9 TTFs + OFL licenses
+    │   # TenorSans-Regular, Sora-Regular/Medium/SemiBold/Bold,
+    │   # BodoniModa28pt-Regular/Italic/Bold/BoldItalic
+    └── Data/                     # Backend-mirrored dummy JSON
+        # products.json, categories.json, collections.json, posts.json
 ```
 
 ## Fonts
@@ -87,6 +110,8 @@ All fonts are under the SIL Open Font License (`Resources/Fonts/*-OFL.txt`).
 ## Documentation
 
 - **Design System** — [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md): tokens, components, usage, adding new components, and rebranding rules.
+- **Business Design Map** — [`docs/BUSINESS_DESIGN.md`](docs/BUSINESS_DESIGN.md): all 16 features / 29 pages with specs, component dependency map, and the AI-agent validation checklist for the business layer.
+- **Backend API Spec** — [`docs/BACKEND_API_SPEC.md`](docs/BACKEND_API_SPEC.md): endpoint/field contract the dummy JSON mirrors; backend implements this, app swaps provider.
 
 ## Iteration Process
 

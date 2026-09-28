@@ -1,0 +1,18 @@
+{
+  "heroes": [
+    {
+      "id": "hero-home",
+      "title": "Luxury & Fashion Accessories",
+      "cta": "Explore Collection",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1790430860/Banner.png",
+      "imageAsset": "productHome"
+    },
+    {
+      "id": "hero-home-2",
+      "title": "Autumn Collection",
+      "cta": "Shop the Look",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1790567505/Group_269_1.png",
+      "imageAsset": "productBoucle"
+    }
+  ]
+}

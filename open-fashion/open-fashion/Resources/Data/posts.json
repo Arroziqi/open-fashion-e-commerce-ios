@@ -1,0 +1,28 @@
+{
+  "posts": [
+    {
+      "id": "post-cape-town",
+      "title": "The Cozy Edit: Knitwear to Live In",
+      "date": "2026-09-12",
+      "excerpt": "From boxy cardigans to cropped bouclé, here’s the knitwear that pulled our autumn wardrobe together.",
+      "image": "productCardigan",
+      "body": "Layering season is finally here. We rounded up the pieces that balance warmth with a clean silhouette, starting with the reversible angora cardigan and its smoke-toned bouclé sibling."
+    },
+    {
+      "id": "post-colors",
+      "title": "Color Notes: Warm Neutrals",
+      "date": "2026-09-05",
+      "excerpt": "How to build a capsule around the warm tones you’ll see everywhere this season.",
+      "image": "productMohan",
+      "body": "A capsule needs a base. Start with the off-white background tones from the palette, then let a single accent color do the talking."
+    },
+    {
+      "id": "post-streetstyle",
+      "title": "From The Streets: Styling Oversized Knits",
+      "date": "2026-08-28",
+      "excerpt": "Real looks from London, Seoul and Jakarta — oversized knitwear worn three very different ways.",
+      "image": "productHome",
+      "body": "We spotted oversized silhouettes everywhere — tucked loosely, layered under blazers, or worn alone with tailored trousers."
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+import SwiftUI
+
+struct ProductCard: View {
+    enum Mode {
+        case grid
+        case full
+        case list
+        case home
+        case wide        // Home "Just for You" large cards (255×390 Figma)
+    }
+
+    let product: Product
+    var mode: Mode = .grid
+    var isFavorite = false
+    var onFavorite: (() -> Void)? = nil
+    var onSelect: (() -> Void)? = nil
+
+    var body: some View {
+        Button {
+            onSelect?()
+        } label: {
+            content(for: mode)
+        }
+        .buttonStyle(.plain)
+        .foregroundColor(.primary)
+    }
+
+    // MARK: - Mode layouts
+
+    @ViewBuilder
+    private func content(for mode: Mode) -> some View {
+        switch mode {
+        case .grid: gridContent
+        case .full: fullContent
+        case .list: listContent
+        case .home: homeContent
+        case .wide: wideContent
+        }
+    }
+
+    private var gridContent: some View {
+        VStack(alignment: .leading, spacing: SpacingKey.xSmall.rawValue) {
+            productImage(165 / 220)
+                .overlay(alignment: .topTrailing) {
+                    favoriteButton(size: 16)
+                        .padding(8)
+                }
+
+            VStack(alignment: .leading, spacing: 2) {
+                if let tag = product.tag {
+                    Text(tag).appFont(.bodySmall)
+                }
+                Text(product.name)
+                    .appFont(.bodySmall)
+                    .foregroundColor(.labelText)
+                    .lineLimit(2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Text(product.price, format: .currency(code: "USD"))
+                .appFont(.price)
+                .foregroundColor(.primary)
+        }
+    }
+
+    private var fullContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            productImage(343 / 457.33)
+                .overlay(alignment: .topTrailing) {
+                    favoriteButton(size: 16)
+                        .padding(12)
+                }
+            Text(product.brand).appFont(.title)
+            Text(product.name).appFont(.bodyLarge)
+            Text(product.price, format: .currency(code: "USD"))
+                .appFont(.price)
+                .foregroundColor(.primary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var wideContent: some View {
+        VStack(alignment: .leading, spacing: SpacingKey.small.rawValue) {
+            productImage(255 / 305)
+            Text(product.name)
+                .appFont(.bodyMedium)
+                .foregroundColor(.titleActive)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+            Text(product.price, format: .currency(code: "USD"))
+                .appFont(.price)
+                .foregroundColor(.primary)
+        }
+        .frame(width: 255, alignment: .leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var listContent: some View {
+        HStack(alignment: .top, spacing: SpacingKey.medium.rawValue) {
+            Image(product.imageAsset)
+                .resizable()
+                .scaledToFill()
+                .frame(width: 100, height: 133.33)
+                .clipped()
+                .background(Color.surfaceInput)
+
+            VStack(alignment: .leading, spacing: SpacingKey.medium.rawValue) {
+                VStack(alignment: .leading, spacing: SpacingKey.xSmall.rawValue) {
+                    Text(product.brand).appFont(.subTitle)
+                    Text(product.name)
+                        .appFont(.bodyMedium)
+                        .foregroundColor(.labelText)
+                    Text(product.price, format: .currency(code: "USD"))
+                        .appFont(.price)
+                        .foregroundColor(.primary)
+                }
+
+                if let rating = product.rating {
+                    AppRating(score: rating)
+                }
+
+                sizePills
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.bottom, SpacingKey.small.rawValue)
+    }
+
+    private var homeContent: some View {
+        VStack(alignment: .center, spacing: 8) {
+            productImage(165 / 200)
+                .overlay(alignment: .topTrailing) {
+                    favoriteButton(size: 16)
+                        .padding(SpacingKey.small.rawValue)
+                }
+            VStack(spacing: 6) {
+                Text(product.name)
+                    .appFont(.bodySmall)
+                    .foregroundColor(.bodyText)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                Text(product.price, format: .currency(code: "USD"))
+                    .appFont(.price)
+                    .foregroundColor(.primary)
+            }
+            .frame(maxWidth: .infinity)
+        }
+    }
+
+    // MARK: - Parts
+
+    private func productImage(_ ratio: CGFloat) -> some View {
+        Image(product.imageAsset)
+            .resizable()
+            .scaledToFill()
+            .frame(maxWidth: .infinity)
+            .aspectRatio(ratio, contentMode: .fit)
+            .clipped()
+            .background(Color.surfaceInput)
+    }
+
+    @ViewBuilder
+    private func favoriteButton(size: CGFloat) -> some View {
+        Button {
+            onFavorite?()
+        } label: {
+            ImageKey.heart.image
+                .renderingMode(.template)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: size, height: size)
+                .foregroundColor(isFavorite ? .primary : .iconInk)
+                .padding(4)
+                .background(Color.surface.opacity(0.7))
+                .clipShape(Circle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var sizePills: some View {
+        HStack(spacing: SpacingKey.xSmall.rawValue) {
+            ForEach(product.sizes, id: \.self) { size in
+                Text(size)
+                    .font(.custom(AppFont.tenorSans, size: 10))
+                    .foregroundColor(.labelText)
+                    .frame(width: 24, height: 24)
+                    .overlay(Circle().stroke(Color.borderLine, lineWidth: 1))
+            }
+        }
+    }
+}
+
+// MARK: - Previews
+
+#Preview("Grid") {
+    HStack {
+        ProductCard(product: ProductCatalog.shared.products[0], mode: .grid)
+    }
+    .padding()
+}
+
+#Preview("Full") {
+    ProductCard(product: ProductCatalog.shared.products[1], mode: .full)
+        .padding()
+        .frame(width: 375)
+}
+
+#Preview("List") {
+    ProductCard(product: ProductCatalog.shared.products[0], mode: .list)
+        .padding()
+        .frame(width: 375)
+}
+
+#Preview("Home") {
+    ProductCard(product: ProductCatalog.shared.products[2], mode: .home)
+        .padding()
+}
