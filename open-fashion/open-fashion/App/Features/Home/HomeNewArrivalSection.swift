@@ -8,8 +8,7 @@ struct HomeNewArrivalSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("NEW ARRIVAL").appStyle(.heroAlt)
-                .frame(maxWidth: .infinity)
+            AppSectionTitle(title: "New Arrival")
                 .padding(.top, 14)
 
             tabRow

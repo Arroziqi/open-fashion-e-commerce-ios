@@ -6,8 +6,7 @@ struct HomeTrendingSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
-            Text("@TRENDING").appStyle(.title)
-                .frame(maxWidth: .infinity, alignment: .center)
+            AppSectionTitle(title: "@Trending")
 
             LazyVGrid(
                 columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())],

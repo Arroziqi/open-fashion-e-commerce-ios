@@ -6,8 +6,7 @@ struct HomeFollowUsSection: View {
 
     var body: some View {
         VStack(spacing: SpacingKey.large.rawValue) {
-            Text("FOLLOW US").appStyle(.title)
-                .frame(maxWidth: .infinity, alignment: .center)
+            AppSectionTitle(title: "Follow Us")
 
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 0) {
                 ForEach(tiles, id: \.self) { asset in

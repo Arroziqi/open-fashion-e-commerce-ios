@@ -6,8 +6,7 @@ struct HomeCollectionSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("COLLECTIONS").appStyle(.title)
-                .frame(maxWidth: .infinity)
+            AppSectionTitle(title: "Collections")
                 .padding(.top, SpacingKey.large.rawValue)
                 .padding(.bottom, SpacingKey.large.rawValue)
 

@@ -8,8 +8,7 @@ struct HomeJustForYouSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
-            Text("JUST FOR YOU").appStyle(.title)
-                .frame(maxWidth: .infinity, alignment: .center)
+            AppSectionTitle(title: "Just For You")
                 .padding(.top, SpacingKey.large.rawValue)
 
             ScrollView(.horizontal, showsIndicators: false) {
