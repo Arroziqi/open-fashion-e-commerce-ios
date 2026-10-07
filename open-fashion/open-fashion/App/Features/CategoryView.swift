@@ -41,7 +41,7 @@ struct CategoryView: View {
     private var productGrid: some View {
         switch mode {
         case .grid:
-            LazyVGrid(columns: columns, spacing: SpacingKey.large.rawValue) {
+            LazyVGrid(columns: columns, spacing: SpacingKey.cardGap.rawValue) {
                 ForEach(products) { product in
                     ProductCard(product: product, mode: .grid) {
                         navigation.openProduct(product)

@@ -9,6 +9,7 @@ struct HomeView: View {
                 VStack(spacing: 27) {
                     HomeBannerSection()
                     HomeNewArrivalSection()
+                    HomeBrandSection()
                     HomeCollectionSection()
                     HomeVideoTeaserSection()
                     HomeJustForYouSection()

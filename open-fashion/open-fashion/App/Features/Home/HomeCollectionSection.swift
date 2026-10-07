@@ -5,8 +5,10 @@ struct HomeCollectionSection: View {
     @Environment(\.appNavigation) private var navigation
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            AppSectionTitle(title: "Collections")
+        VStack(alignment: .center, spacing: 0) {
+            Text("Collections")
+                .appStyle(.title)
+                .foregroundColor(.titleActive)
                 .padding(.top, SpacingKey.large.rawValue)
                 .padding(.bottom, SpacingKey.large.rawValue)
 

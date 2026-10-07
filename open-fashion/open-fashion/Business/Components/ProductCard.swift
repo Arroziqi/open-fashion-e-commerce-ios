@@ -41,21 +41,12 @@ struct ProductCard: View {
     private var gridContent: some View {
         VStack(alignment: .leading, spacing: SpacingKey.xSmall.rawValue) {
             productImage(165 / 220)
-                .overlay(alignment: .topTrailing) {
+                .overlay(alignment: .bottomTrailing) {
                     favoriteButton(size: 16)
                         .padding(8)
                 }
 
-            VStack(alignment: .leading, spacing: 2) {
-                if let tag = product.tag {
-                    Text(tag).appFont(.bodySmall)
-                }
-                Text(product.name)
-                    .appFont(.bodySmall)
-                    .foregroundColor(.labelText)
-                    .lineLimit(2)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            twoLineName(.bodySmall)
 
             Text(product.price, format: .currency(code: "USD"))
                 .appFont(.price)
@@ -66,7 +57,7 @@ struct ProductCard: View {
     private var fullContent: some View {
         VStack(alignment: .leading, spacing: 8) {
             productImage(343 / 457.33)
-                .overlay(alignment: .topTrailing) {
+                .overlay(alignment: .bottomTrailing) {
                     favoriteButton(size: 16)
                         .padding(12)
                 }
@@ -82,11 +73,7 @@ struct ProductCard: View {
     private var wideContent: some View {
         VStack(alignment: .leading, spacing: SpacingKey.small.rawValue) {
             productImage(255 / 305)
-            Text(product.name)
-                .appFont(.bodyMedium)
-                .foregroundColor(.titleActive)
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
+            twoLineName(.bodyMedium, color: .titleActive)
             Text(product.price, format: .currency(code: "USD"))
                 .appFont(.price)
                 .foregroundColor(.primary)
@@ -129,16 +116,17 @@ struct ProductCard: View {
     private var homeContent: some View {
         VStack(alignment: .center, spacing: 8) {
             productImage(165 / 200)
-                .overlay(alignment: .topTrailing) {
+                .overlay(alignment: .bottomTrailing) {
                     favoriteButton(size: 16)
                         .padding(SpacingKey.small.rawValue)
                 }
             VStack(spacing: 6) {
-                Text(product.name)
-                    .appFont(.bodySmall)
-                    .foregroundColor(.bodyText)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                twoLineName(
+                    .bodySmall,
+                    color: .bodyText,
+                    alignment: .center,
+                    frameAlignment: .center
+                )
                 Text(product.price, format: .currency(code: "USD"))
                     .appFont(.price)
                     .foregroundColor(.primary)
@@ -148,6 +136,24 @@ struct ProductCard: View {
     }
 
     // MARK: - Parts
+
+    /// Name locked to `lines` line-heights so cards keep identical height.
+    /// Short names stay vertically centered inside the reserved box.
+    private func twoLineName(
+        _ token: TypographyToken,
+        color: Color = .labelText,
+        alignment: TextAlignment = .leading,
+        frameAlignment: Alignment = .leading,
+        lines: CGFloat = 2
+    ) -> some View {
+        Text(product.name)
+            .appFont(token)
+            .foregroundColor(color)
+            .lineLimit(Int(lines))
+            .multilineTextAlignment(alignment)
+            .frame(minHeight: token.lineHeight * lines)
+            .frame(maxWidth: .infinity, alignment: frameAlignment)
+    }
 
     private func productImage(_ ratio: CGFloat) -> some View {
         Image(product.imageAsset)

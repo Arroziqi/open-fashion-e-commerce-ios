@@ -23,7 +23,7 @@ struct CollectionDetailView: View {
                         AppSectionHeader(title: "You may also like")
                         LazyVGrid(
                             columns: [GridItem(.flexible()), GridItem(.flexible())],
-                            spacing: SpacingKey.large.rawValue
+                            spacing: SpacingKey.cardGap.rawValue
                         ) {
                             ForEach(products) { product in
                                 ProductCard(product: product, mode: .grid) {

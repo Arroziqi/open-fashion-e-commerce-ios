@@ -10,7 +10,6 @@ struct AppCarouselIndicator: View {
     var onSelect: (Int) -> Void = { _ in }
 
     private let side: CGFloat = 8
-    private let cornerRadius: CGFloat = 1
 
     var body: some View {
         HStack(spacing: spacing) {
@@ -29,15 +28,11 @@ struct AppCarouselIndicator: View {
     }
 
     private func marker(at index: Int) -> some View {
-        let isActive = index == current
-        return RoundedRectangle(cornerRadius: cornerRadius)
-            .fill(isActive ? Color.surfaceBright.opacity(0.5) : Color.clear)
-            .frame(width: side, height: side)
-            .overlay(
-                RoundedRectangle(cornerRadius: cornerRadius)
-                    .stroke(Color.surfaceBright, lineWidth: 1)
-            )
-            .rotationEffect(.degrees(45))
+        AppDiamond(
+            side: side,
+            color: .surfaceBright,
+            fillOpacity: index == current ? 0.5 : 0
+        )
     }
 }
 

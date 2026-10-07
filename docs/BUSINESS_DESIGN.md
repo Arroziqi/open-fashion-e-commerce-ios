@@ -40,7 +40,9 @@ e.g. Product Detail `678:1162` → `?node-id=678-1162`.
 
 ### 2.1 Home — `418:616`
 
-**Sections (top→bottom):** Follow Us (social) → Openfashion (brand intro) → Trending (product tabs) → Product → Video → Collection → Banner/New Arrival → Footer.
+**Sections (top→bottom):** Follow Us (social) → Openfashion (brand intro) → Trending (product tabs) → Product → Video → Collection → Banner/New Arrival → Brand strip (`849:2397`) → Footer.
+
+**Brand strip (`849:2397`, 375×180):** sits after New Arrival with a hairline divider above; no divider between it and Collections. Figma exports it as a single vector — logos pending asset export.
 
 **Components used:** Product card Homepage variant (`431:913`), Tag fill (`549:856`), Button secondary right (`848:2369`), Follow Us social (`852:2405`), Footer (`673:1135`), Product (`430:761`).
 

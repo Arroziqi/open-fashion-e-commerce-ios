@@ -169,9 +169,10 @@ Text("Hello").font(TypographyToken.title.font)   // low-level, when needed
 ## 6. Spacing & Radius
 
 ```swift
-// 2, 4, 8, 12, 16, 20(screen), 24, 32, 48
+// 2, 4, 8, 12, 15(card), 16, 20(screen), 24, 32, 48
 SpacingKey.small.rawValue          // 8 (base grid step)
 SpacingKey.screenInset.rawValue    // 20 (screen content inset)
+SpacingKey.cardGap.rawValue        // 15 (gap antar product card)
 
 // 0, 8, 12, 30(tag pill), 999(full)
 CornerRadiusToken.tagPill.rawValue // 30

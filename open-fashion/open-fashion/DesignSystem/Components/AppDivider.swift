@@ -10,7 +10,7 @@ struct AppDivider: View {
 
     var width: CGFloat = 125
     var color: Color = .labelText
-    var thickness: CGFloat = 1
+    var thickness: CGFloat = 0.5
     var diamondSide: CGFloat = 8
     var diamondStyle: DiamondStyle = .outline
 
@@ -31,14 +31,12 @@ struct AppDivider: View {
     }
 
     private var diamond: some View {
-        RoundedRectangle(cornerRadius: 1)
-            .stroke(color, lineWidth: thickness)
-            .background(
-                diamondStyle == .filled ? color : Color.clear,
-                in: RoundedRectangle(cornerRadius: 1)
-            )
-            .frame(width: diamondSide, height: diamondSide)
-            .rotationEffect(.degrees(45))
+        AppDiamond(
+            side: diamondSide,
+            color: color,
+            fillOpacity: diamondStyle == .filled ? 1 : 0,
+            lineWidth: thickness
+        )
     }
 }
 

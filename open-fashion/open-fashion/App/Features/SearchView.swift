@@ -53,7 +53,7 @@ struct SearchView: View {
     }
 
     private var resultsGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: SpacingKey.large.rawValue) {
+        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: SpacingKey.cardGap.rawValue) {
             ForEach(products) { product in
                 ProductCard(product: product, mode: .grid) {
                     navigation.openProduct(product)

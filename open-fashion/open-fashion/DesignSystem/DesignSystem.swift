@@ -54,6 +54,9 @@ enum ColorKey: String, CaseIterable {
     case buttonFill = "ButtonFill"               // button background  #000000 / #F4EEE5
     case buttonText = "ButtonText"               // button label       #FCFCFC / #141210
 
+    // Selection
+    case tabActive = "TabActive"                 // active tab label   #212806
+
     var color: Color { Color(rawValue) }
     var uiColor: UIColor { UIColor(named: rawValue) ?? .clear }
 }
@@ -74,6 +77,7 @@ extension Color {
     static let iconInk = Color(ColorKey.iconInk.rawValue)
     static let buttonFill = Color(ColorKey.buttonFill.rawValue)
     static let buttonText = Color(ColorKey.buttonText.rawValue)
+    static let tabActive = Color(ColorKey.tabActive.rawValue)
 }
 
 // MARK: - Layout
@@ -83,6 +87,7 @@ enum SpacingKey: CGFloat {
     case xSmall = 4
     case small = 8
     case medium = 12
+    case cardGap = 15         // gap antar product card (off 8px grid, Figma)
     case large = 16
     case screenInset = 20       // screen content inset
     case xLarge = 24
