@@ -1,58 +1,51 @@
 import SwiftUI
 
 /// Collections hero + seasonal feature (375×640).
+/// Data comes from `HomeCollectionCatalog` (bundled `homeCollections.json` today,
+/// `GET /v1/home-collections` later). Layout per item:
+/// - `fullBleed`: full width, no padding, height follows image aspect ratio.
+/// - `padded`: 40pt horizontal padding, height follows image aspect ratio.
 struct HomeCollectionSection: View {
     @Environment(\.appNavigation) private var navigation
 
+    @ObservedObject private var catalog = HomeCollectionCatalog.shared
+
     var body: some View {
-        VStack(alignment: .center, spacing: 0) {
+        VStack(alignment: .center, spacing: SpacingKey.large.rawValue) {
             Text("Collections")
                 .appStyle(.title)
                 .foregroundColor(.titleActive)
                 .padding(.top, SpacingKey.large.rawValue)
-                .padding(.bottom, SpacingKey.large.rawValue)
+                .padding(.bottom, SpacingKey.small.rawValue)
 
-            hero
-            feature
+            ForEach(catalog.items) { item in
+                cell(item)
+            }
+        }
+        .task {
+            await catalog.refetch()
         }
     }
 
-    private var hero: some View {
+    private func cell(_ item: HomeCollection) -> some View {
         Button(action: navigation.openCollection) {
-            Image("productMohan")
-                .resizable()
-                .scaledToFill()
-                .frame(height: 240)
-                .frame(maxWidth: .infinity)
-                .clipped()
+            image(for: item)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(item.title)
     }
 
-    private var feature: some View {
-        ZStack(alignment: .bottomLeading) {
-            Image("productBoucle")
-                .resizable()
-                .scaledToFill()
-                .frame(width: 260, height: 296)
-                .frame(maxWidth: .infinity, alignment: .center)
-                .clipped()
+    @ViewBuilder
+    private func image(for item: HomeCollection) -> some View {
+        let imageView = FitWidthImageView(asset: nil, url: item.imageURL)
 
-            LinearGradient(
-                colors: [.black.opacity(0.45), .clear],
-                startPoint: .bottom, endPoint: .top
-            )
-
-            VStack(alignment: .center, spacing: 2) {
-                Text("AUTUMN").appStyle(.subTitleLarge)
-                Text("Collection").appStyle(.subTitle)
-            }
-            .foregroundColor(.white)
-            .frame(maxWidth: .infinity)
-            .padding(.bottom, SpacingKey.large.rawValue)
+        switch item.layout {
+        case .padded:
+            imageView
+                .padding(.horizontal, 40)
+        case .fullBleed:
+            imageView
         }
-        .frame(height: 296)
-        .padding(.top, SpacingKey.large.rawValue)
     }
 }
 

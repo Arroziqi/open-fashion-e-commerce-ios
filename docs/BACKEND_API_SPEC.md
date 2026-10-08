@@ -20,6 +20,11 @@
 | GET | `/v1/categories` | `CategoriesResponseDTO` |
 | GET | `/v1/collections` | `CollectionsResponseDTO` |
 | GET | `/v1/posts` | `PostsResponseDTO` |
+| GET | `/v1/brands` | `BrandsResponseDTO` |
+| GET | `/v1/home-collections` | `HomeCollectionsResponseDTO` |
+| GET | `/v1/trending-tags` | `TrendingTagsResponseDTO` |
+| GET | `/v1/open-fashion-features` | `OpenFashionFeaturesResponseDTO` |
+| GET | `/v1/social-tiles` | `SocialTilesResponseDTO` |
 
 Future (cart/checkout/auth) will be added per iteration — update this file alongside.
 
@@ -119,7 +124,124 @@ Query params (to be confirmed with backend): `categoryId`, `tag`, `q` (search), 
 }
 ```
 
-## 7. Swapping the Data Source (app side)
+## 7. GET /v1/brands
+
+Home brand logo strip (HomeBrandSection). Order = display order.
+
+```json
+{
+  "brands": [
+    {
+      "id": "tiffany",
+      "name": "Tiffany & Co.",
+      "logoUrl": "https://res.cloudinary.com/…/Tiffany_Co.png"
+    }
+  ]
+}
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | string | ✅ | stable identifier |
+| `name` | string | ✅ | accessibility label |
+| `logoUrl` | string \| null | ⬜ | absolute http(s) URL; non-http values map to `nil` |
+
+## 8. GET /v1/home-collections
+
+Home Collections section (HomeCollectionSection). Returned sorted by `order`; the app re-sorts defensively.
+
+```json
+{
+  "homeCollections": [
+    {
+      "id": "oct-collection",
+      "title": "New Collection",
+      "imageUrl": "https://res.cloudinary.com/…/10-oct-collection.png",
+      "order": 1,
+      "layout": "full"
+    },
+    {
+      "id": "autumn-collection",
+      "title": "AUTUMN Collection",
+      "imageUrl": "https://res.cloudinary.com/…/autumn-collection.png",
+      "order": 2,
+      "layout": "padded"
+    }
+  ]
+}
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | string | ✅ | stable identifier |
+| `title` | string \| null | ⬜ | accessibility label |
+| `imageUrl` | string \| null | ⬜ | absolute http(s) URL; non-http values map to `nil` |
+| `order` | number \| null | ⬜ | 1-indexed display order; default `0` |
+| `layout` | string \| null | ⬜ | `full` → full-bleed (edge to edge); `padded` → 40pt horizontal inset; anything else = `full` |
+
+## 9. GET /v1/trending-tags
+
+@Trending tag pills (HomeTrendingSection). The app renders each label with a leading `#` (`#\(label)`), so the payload stores the bare label. Style is fixed by the design system: pill fill `GrayscaleInputBg`, text `GrayscaleBody`, no stroke, width hugs content.
+
+```json
+{
+  "trendingTags": [
+    { "id": "dress", "label": "Dress" },
+    { "id": "cardigan", "label": "Cardigan" }
+  ]
+}
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | string | ✅ | stable identifier |
+| `label` | string | ✅ | bare label; app prefixes `#` when rendering |
+
+## 10. GET /v1/open-fashion-features
+
+Home Open Fashion section (HomeOpenFashionSection). 2x2 feature grid.
+
+```json
+{
+  "features": [
+    {
+      "id": "feature-1",
+      "iconUrl": "https://res.cloudinary.com/…/Miroodles_Sticker.png",
+      "text": "#2021"
+    }
+  ]
+}
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | string | ✅ | stable identifier |
+| `iconUrl` | string \| null | ⬜ | absolute http(s) URL; non-http values map to `nil` |
+| `text` | string | ✅ | feature label |
+
+## 11. GET /v1/social-tiles
+
+Home Follow Us grid (HomeFollowUsSection). Order = grid order (row-major, 2 columns).
+
+```json
+{
+  "socialTiles": [
+    {
+      "id": "tile-1",
+      "imageUrl": "https://res.cloudinary.com/…/Rectangle_335.png",
+      "username": "@miya"
+    }
+  ]
+}
+```
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | string | ✅ | stable identifier |
+| `imageUrl` | string \| null | ⬜ | absolute http(s) URL; non-http values map to `nil` |
+| `username` | string | ✅ | rendered in the gradient bar (includes `@`) |
+
+## 12. Swapping the Data Source (app side)
 
 | Concern | Bundled JSON (now) | Remote (future) |
 | --- | --- | --- |
@@ -130,7 +252,7 @@ Query params (to be confirmed with backend): `categoryId`, `tag`, `q` (search), 
 
 The mapper in `Business/Services/DataModels.swift` is the single point of translation. Keep `RemoteDataProvider` conforming to `DataProviding` so views stay isolated.
 
-## 8. Versioning / iteration rule
+## 13. Versioning / iteration rule
 
 - Adding a field? Add to DTO + JSON + this spec in the same change.
 - Adding an endpoint? Add a new `*.json`, a `DataProviding` requirement, its DTO, and this spec page — same PR.

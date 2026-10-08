@@ -2,17 +2,13 @@ import SwiftUI
 
 /// Brand logo strip between New Arrival and Collections — Figma `849:2397` (375×180).
 /// Hairline divider on top only; Collections below gets none.
+/// Data comes from `BrandCatalog` (bundled `brands.json` today, `GET /v1/brands` later).
 
 struct HomeBrandSection: View {
 
-    private let logoURLs: [URL] = [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Tiffany_Co.png",
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Burberry.png",
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Catier.png",
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Gucci.png",
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Prada.png",
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Boss.png",
-    ].compactMap(URL.init(string:))
+    @ObservedObject private var catalog = BrandCatalog.shared
+
+    private var brands: [Brand] { catalog.brands }
 
     var body: some View {
         VStack(alignment: .center, spacing: 0) {
@@ -22,6 +18,9 @@ struct HomeBrandSection: View {
                 .frame(height: 180)
 
             AppDivider()
+        }
+        .task {
+            await catalog.refetch()
         }
     }
 
@@ -38,15 +37,15 @@ struct HomeBrandSection: View {
             columns: columns,
             spacing: 40
         ) {
-            ForEach(logoURLs, id: \.self) { url in
-                brandCell(url: url)
+            ForEach(brands) { brand in
+                brandCell(brand: brand)
             }
         }
         .padding(.horizontal, SpacingKey.screenInset.rawValue)
     }
-    
-    private func brandCell(url: URL) -> some View {
-        AsyncImage(url: url) { phase in
+
+    private func brandCell(brand: Brand) -> some View {
+        AsyncImage(url: brand.logoURL) { phase in
             switch phase {
             case .success(let image):
                 image
@@ -61,7 +60,8 @@ struct HomeBrandSection: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 48)
+        .frame(height: SpacingKey.xxxLarge.rawValue)
+        .accessibilityLabel(brand.name)
     }
 }
 

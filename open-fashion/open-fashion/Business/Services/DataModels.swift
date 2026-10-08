@@ -26,6 +26,26 @@ struct HeroResponseDTO: Decodable {
     let heroes: [HeroDTO]
 }
 
+struct BrandsResponseDTO: Decodable {
+    let brands: [BrandDTO]
+}
+
+struct HomeCollectionsResponseDTO: Decodable {
+    let homeCollections: [HomeCollectionDTO]
+}
+
+struct TrendingTagsResponseDTO: Decodable {
+    let trendingTags: [TrendingTagDTO]
+}
+
+struct OpenFashionFeaturesResponseDTO: Decodable {
+    let features: [OpenFashionFeatureDTO]
+}
+
+struct SocialTilesResponseDTO: Decodable {
+    let socialTiles: [SocialTileDTO]
+}
+
 struct ResponseMetaDTO: Decodable {
     let count: Int?
 }
@@ -78,6 +98,37 @@ struct HeroDTO: Decodable {
     let cta: String
     let imageUrl: String?
     let imageAsset: String?
+}
+
+struct BrandDTO: Decodable {
+    let id: String
+    let name: String
+    let logoUrl: String?
+}
+
+struct HomeCollectionDTO: Decodable {
+    let id: String
+    let title: String?
+    let imageUrl: String?
+    let order: Int?
+    let layout: String?
+}
+
+struct TrendingTagDTO: Decodable {
+    let id: String
+    let label: String
+}
+
+struct OpenFashionFeatureDTO: Decodable {
+    let id: String
+    let iconUrl: String?
+    let text: String
+}
+
+struct SocialTileDTO: Decodable {
+    let id: String
+    let imageUrl: String?
+    let username: String
 }
 
 // MARK: - Mapper
@@ -136,6 +187,55 @@ extension HeroDTO {
             cta: cta,
             imageURL: isRemote ? URL(string: imageUrl ?? "") : nil,
             imageAsset: isRemote ? nil : imageAsset
+        )
+    }
+}
+
+extension BrandDTO {
+    func toDomain() -> Brand {
+        Brand(
+            id: id,
+            name: name,
+            logoURL: logoUrl.flatMap { $0.hasPrefix("http") ? URL(string: $0) : nil }
+        )
+    }
+}
+
+extension HomeCollectionDTO {
+    func toDomain() -> HomeCollection {
+        let parsedLayout: HomeCollectionLayout = layout == "padded" ? .padded : .fullBleed
+        return HomeCollection(
+            id: id,
+            title: title ?? "",
+            imageURL: imageUrl.flatMap { $0.hasPrefix("http") ? URL(string: $0) : nil },
+            order: order ?? 0,
+            layout: parsedLayout
+        )
+    }
+}
+
+extension TrendingTagDTO {
+    func toDomain() -> TrendingTag {
+        TrendingTag(id: id, label: label)
+    }
+}
+
+extension OpenFashionFeatureDTO {
+    func toDomain() -> OpenFashionFeature {
+        OpenFashionFeature(
+            id: id,
+            iconURL: iconUrl.flatMap { $0.hasPrefix("http") ? URL(string: $0) : nil },
+            text: text
+        )
+    }
+}
+
+extension SocialTileDTO {
+    func toDomain() -> SocialTile {
+        SocialTile(
+            id: id,
+            imageURL: imageUrl.flatMap { $0.hasPrefix("http") ? URL(string: $0) : nil },
+            username: username
         )
     }
 }

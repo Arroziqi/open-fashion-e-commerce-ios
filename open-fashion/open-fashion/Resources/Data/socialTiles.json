@@ -1,0 +1,24 @@
+{
+  "socialTiles": [
+    {
+      "id": "tile-1",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791446956/Rectangle_335.png",
+      "username": "@miya"
+    },
+    {
+      "id": "tile-2",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791446956/Rectangle_332.png",
+      "username": "@olivia"
+    },
+    {
+      "id": "tile-3",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791446956/Rectangle_333.png",
+      "username": "@sofia"
+    },
+    {
+      "id": "tile-4",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791446955/Rectangle_334.png",
+      "username": "@amelia"
+    }
+  ]
+}

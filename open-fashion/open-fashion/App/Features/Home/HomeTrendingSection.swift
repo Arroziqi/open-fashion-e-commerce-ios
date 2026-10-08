@@ -1,25 +1,27 @@
 import SwiftUI
 
-/// @Trending tag grid (375×140).
+/// @Trending tag wrap (flex) — 375×140.
+/// Tags come from `TrendingTagCatalog` (bundled `trendingTags.json` today,
+/// `GET /v1/trending-tags` later). Pills use `AppTag` `.fill` style: no stroke,
+/// surface/input fill, body text. Leading `#` rendered in view.
 struct HomeTrendingSection: View {
-    private let tags = ["Dress", "Cardigan", "Boucle", "Jacket", "Coat", "Knit", "Bag"]
+    @ObservedObject private var catalog = TrendingTagCatalog.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
             AppSectionTitle(title: "@Trending")
 
-            LazyVGrid(
-                columns: [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())],
-                spacing: SpacingKey.small.rawValue
-            ) {
-                ForEach(tags, id: \.self) { tag in
-                    AppTag(label: tag, style: .border)
-                        .frame(maxWidth: .infinity)
+            FlowLayout(spacing: SpacingKey.small.rawValue) {
+                ForEach(catalog.tags) { tag in
+                    AppTag(label: "#\(tag.label)", style: .fill)
                 }
             }
         }
         .padding(.horizontal, SpacingKey.large.rawValue)
         .padding(.bottom, SpacingKey.large.rawValue)
+        .task {
+            await catalog.refetch()
+        }
     }
 }
 

@@ -1,0 +1,11 @@
+{
+  "trendingTags": [
+    { "id": "2021", "label": "2021" },
+    { "id": "spring", "label": "spring" },
+    { "id": "collection", "label": "collection" },
+    { "id": "fall", "label": "fall" },
+    { "id": "dress", "label": "dress" },
+    { "id": "autumncollection", "label": "autumncollection" },
+    { "id": "openfashion", "label": "openfashion" }
+  ]
+}

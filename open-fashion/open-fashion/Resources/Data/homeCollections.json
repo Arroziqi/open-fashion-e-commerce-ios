@@ -1,0 +1,25 @@
+{
+  "homeCollections": [
+    {
+      "id": "oct-collection",
+      "title": "New Collection",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791433324/10-oct-collection.png",
+      "order": 1,
+      "layout": "full"
+    },
+    {
+      "id": "autumn-collection",
+      "title": "AUTUMN Collection",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791433322/autumn-collection.png",
+      "order": 2,
+      "layout": "padded"
+    },
+    {
+      "id": "collection-video",
+      "title": "Collection Video",
+      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791433323/collection-video.png",
+      "order": 3,
+      "layout": "full"
+    }
+  ]
+}

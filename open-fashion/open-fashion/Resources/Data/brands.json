@@ -1,0 +1,34 @@
+{
+  "brands": [
+    {
+      "id": "tiffany",
+      "name": "Tiffany & Co.",
+      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Tiffany_Co.png"
+    },
+    {
+      "id": "burberry",
+      "name": "Burberry",
+      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Burberry.png"
+    },
+    {
+      "id": "cartier",
+      "name": "Cartier",
+      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Catier.png"
+    },
+    {
+      "id": "gucci",
+      "name": "Gucci",
+      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Gucci.png"
+    },
+    {
+      "id": "prada",
+      "name": "Prada",
+      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Prada.png"
+    },
+    {
+      "id": "boss",
+      "name": "Boss",
+      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Boss.png"
+    }
+  ]
+}

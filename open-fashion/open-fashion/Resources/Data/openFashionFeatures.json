@@ -1,0 +1,24 @@
+{
+  "features": [
+    {
+      "id": "feature-1",
+      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker.png",
+      "text": "Fast shipping. Free on orders over $25."
+    },
+    {
+      "id": "feature-2",
+      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker-1.png",
+      "text": "Sustainable process from start to finish."
+    },
+    {
+      "id": "feature-3",
+      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker-2.png",
+      "text": "Unique designs and high-quality materials."
+    },
+    {
+      "id": "feature-4",
+      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker-3.png",
+      "text": "Fast shipping. Free on orders over $25."
+    }
+  ]
+}

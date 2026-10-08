@@ -12,6 +12,11 @@ protocol DataProviding {
     func collections() async throws -> [Collection]
     func posts() async throws -> [Post]
     func hero() async throws -> [Hero]
+    func brands() async throws -> [Brand]
+    func homeCollections() async throws -> [HomeCollection]
+    func trendingTags() async throws -> [TrendingTag]
+    func openFashionFeatures() async throws -> [OpenFashionFeature]
+    func socialTiles() async throws -> [SocialTile]
 }
 
 // MARK: - Bundled JSON (dummy data)
@@ -40,6 +45,26 @@ struct BundledDataProvider: DataProviding {
         try Self.decode(HeroResponseDTO.self, "hero").heroes.map { $0.toDomain() }
     }
 
+    func brands() async throws -> [Brand] {
+        try Self.decode(BrandsResponseDTO.self, "brands").brands.map { $0.toDomain() }
+    }
+
+    func homeCollections() async throws -> [HomeCollection] {
+        try Self.decode(HomeCollectionsResponseDTO.self, "homeCollections").homeCollections.map { $0.toDomain() }
+    }
+
+    func trendingTags() async throws -> [TrendingTag] {
+        try Self.decode(TrendingTagsResponseDTO.self, "trendingTags").trendingTags.map { $0.toDomain() }
+    }
+
+    func openFashionFeatures() async throws -> [OpenFashionFeature] {
+        try Self.decode(OpenFashionFeaturesResponseDTO.self, "openFashionFeatures").features.map { $0.toDomain() }
+    }
+
+    func socialTiles() async throws -> [SocialTile] {
+        try Self.decode(SocialTilesResponseDTO.self, "socialTiles").socialTiles.map { $0.toDomain() }
+    }
+
     static func syncProducts() -> [Product] {
         (try? decode(ProductsResponseDTO.self, "products"))?.products.map { $0.toDomain() } ?? []
     }
@@ -54,6 +79,26 @@ struct BundledDataProvider: DataProviding {
 
     static func syncHeroes() -> [Hero] {
         (try? decode(HeroResponseDTO.self, "hero"))?.heroes.map { $0.toDomain() } ?? []
+    }
+
+    static func syncBrands() -> [Brand] {
+        (try? decode(BrandsResponseDTO.self, "brands"))?.brands.map { $0.toDomain() } ?? []
+    }
+
+    static func syncHomeCollections() -> [HomeCollection] {
+        (try? decode(HomeCollectionsResponseDTO.self, "homeCollections"))?.homeCollections.map { $0.toDomain() } ?? []
+    }
+
+    static func syncTrendingTags() -> [TrendingTag] {
+        (try? decode(TrendingTagsResponseDTO.self, "trendingTags"))?.trendingTags.map { $0.toDomain() } ?? []
+    }
+
+    static func syncOpenFashionFeatures() -> [OpenFashionFeature] {
+        (try? decode(OpenFashionFeaturesResponseDTO.self, "openFashionFeatures"))?.features.map { $0.toDomain() } ?? []
+    }
+
+    static func syncSocialTiles() -> [SocialTile] {
+        (try? decode(SocialTilesResponseDTO.self, "socialTiles"))?.socialTiles.map { $0.toDomain() } ?? []
     }
 
     private static func decode<T: Decodable>(_ type: T.Type, _ name: String) throws -> T {
@@ -89,4 +134,9 @@ struct RemoteDataProvider: DataProviding {
     func collections() async throws -> [Collection] { throw ProviderError.remoteNotConfigured }
     func posts() async throws -> [Post] { throw ProviderError.remoteNotConfigured }
     func hero() async throws -> [Hero] { throw ProviderError.remoteNotConfigured }
+    func brands() async throws -> [Brand] { throw ProviderError.remoteNotConfigured }
+    func homeCollections() async throws -> [HomeCollection] { throw ProviderError.remoteNotConfigured }
+    func trendingTags() async throws -> [TrendingTag] { throw ProviderError.remoteNotConfigured }
+    func openFashionFeatures() async throws -> [OpenFashionFeature] { throw ProviderError.remoteNotConfigured }
+    func socialTiles() async throws -> [SocialTile] { throw ProviderError.remoteNotConfigured }
 }

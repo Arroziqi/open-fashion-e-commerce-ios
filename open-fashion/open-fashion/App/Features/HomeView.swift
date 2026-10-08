@@ -11,7 +11,6 @@ struct HomeView: View {
                     HomeNewArrivalSection()
                     HomeBrandSection()
                     HomeCollectionSection()
-                    HomeVideoTeaserSection()
                     HomeJustForYouSection()
                     HomeTrendingSection()
                     HomeOpenFashionSection()
