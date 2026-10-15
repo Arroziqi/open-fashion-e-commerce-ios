@@ -59,7 +59,7 @@ struct CategoryView: View {
                     .padding(.vertical, SpacingKey.xLarge.rawValue)
                     .padding(.horizontal, SpacingKey.screenInset.rawValue)
 
-                    HomeFollowUsSection()
+                    AppFooter()
                 }
             }
         }

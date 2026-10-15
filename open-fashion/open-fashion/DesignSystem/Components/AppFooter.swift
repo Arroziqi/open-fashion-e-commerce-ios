@@ -1,45 +1,68 @@
 import SwiftUI
 
 struct AppFooter: View {
-    var links: [String] = ["About", "Contact", "Blog"]
-    var contactLines: [String] = ["support@openui.design", "+60 825 876", "08:00 - 22:00 - Everyday"]
-    var copyright: String = "Copyright© OpenUI All Rights Reserved."
+    private let contactLines = ["support@openui.design", "+60 825 876", "08:00 - 22:00 - Everyday"]
+    private let links = ["About", "Contact", "Blog"]
 
     var body: some View {
         VStack(spacing: 0) {
-            BrandLogo(height: 24)
-                .padding(.top, 24)
-                .padding(.bottom, SpacingKey.large.rawValue)
+            socialIconRow
+                .padding(.top, SpacingKey.xLarge.rawValue)
+                .padding(.bottom, SpacingKey.xLarge.rawValue)
 
-            VStack(spacing: SpacingKey.medium.rawValue) {
-                ForEach(contactLines, id: \.self) { line in
-                    Text(line)
-                        .appFont(.bodyLarge)
-                        .multilineTextAlignment(.center)
-                        .foregroundColor(.bodyText)
-                }
-            }
+            AppDivider()
+                .padding(.horizontal, SpacingKey.screenInset.rawValue)
 
-            HStack(spacing: SpacingKey.xxxLarge.rawValue) {
-                ForEach(links, id: \.self) { link in
-                    Text(link)
-                        .appFont(.buttonTitle)
-                        .foregroundColor(.titleActive)
-                }
-            }
-            .padding(.vertical, SpacingKey.large.rawValue)
+            contactBlock
+                .padding(.top, SpacingKey.xLarge.rawValue)
 
-            Rectangle()
-                .fill(Color.borderLine.opacity(0.4))
-                .frame(height: 1)
+            menuRow
+                .padding(.top, SpacingKey.xLarge.rawValue)
+                .padding(.bottom, SpacingKey.xLarge.rawValue)
 
-            Text(copyright)
-                .appFont(.label)
-                .foregroundColor(.labelText)
-                .padding(.vertical, SpacingKey.medium.rawValue)
+            copyrightBar
+        }
+    }
+
+    private var socialIconRow: some View {
+        HStack(spacing: 45) {
+            appIcon(.x, size: 24)
+            appIcon(.instagram, size: 24)
+            appIcon(.youtube, size: 24)
         }
         .frame(maxWidth: .infinity)
-        .background(Color.surface)
+    }
+
+    private var contactBlock: some View {
+        VStack(spacing: SpacingKey.medium.rawValue) {
+            ForEach(contactLines, id: \ .self) { line in
+                Text(line)
+                    .appFont(.bodyLarge)
+                    .multilineTextAlignment(.center)
+                    .foregroundColor(.bodyText)
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var menuRow: some View {
+        HStack(spacing: 45) {
+            ForEach(links, id: \ .self) { link in
+                Text(link)
+                    .appFont(.buttonTitle)
+                    .foregroundColor(.titleActive)
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var copyrightBar: some View {
+        Text(" Copyright© OpenUI All Rights Reserved. ")
+            .appFont(.label)
+            .foregroundColor(.labelText)
+            .frame(maxWidth: .infinity)
+            .frame(height: 45.25)
+            .background(Color(hex: "C4C4C4"))
     }
 }
 
