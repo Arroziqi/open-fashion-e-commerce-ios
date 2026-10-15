@@ -22,24 +22,13 @@ struct PageLayout<Content: View>: View {
     }
 
     private var header: some View {
-        ZStack(alignment: .leading) {
-            AppHeader(onMenu: navigation.openMenu, onSearch: navigation.openSearch, onBag: navigation.openCart)
-                .frame(maxWidth: .infinity)
-
-            if showsBack {
-                Button {
-                    onBack?()
-                } label: {
-                    ImageKey.backward.image
-                        .renderingMode(.template)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 24, height: 24)
-                        .foregroundColor(.iconInk)
-                }
-                .padding(.leading, SpacingKey.large.rawValue)
-            }
-        }
+        AppHeader(
+            isMenuOpen: navigation.isMenuOpen,
+            onMenu: navigation.openMenu,
+            onSearch: navigation.openSearch,
+            onBag: navigation.openCart
+        )
+        .frame(maxWidth: .infinity)
         .background(Color.surfaceBright)
     }
 }

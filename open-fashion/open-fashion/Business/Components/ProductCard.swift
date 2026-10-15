@@ -11,9 +11,10 @@ struct ProductCard: View {
 
     let product: Product
     var mode: Mode = .grid
-    var isFavorite = false
     var onFavorite: (() -> Void)? = nil
     var onSelect: (() -> Void)? = nil
+
+    @ObservedObject private var favorites = FavoritesStore.shared
 
     var body: some View {
         Button {
@@ -84,8 +85,7 @@ struct ProductCard: View {
 
     private var listContent: some View {
         HStack(alignment: .top, spacing: SpacingKey.medium.rawValue) {
-            Image(product.imageAsset)
-                .resizable()
+            ProductImageView(asset: product.imageAssetName, url: product.imageURL)
                 .scaledToFill()
                 .frame(width: 100, height: 133.33)
                 .clipped()
@@ -93,7 +93,9 @@ struct ProductCard: View {
 
             VStack(alignment: .leading, spacing: SpacingKey.medium.rawValue) {
                 VStack(alignment: .leading, spacing: SpacingKey.xSmall.rawValue) {
-                    Text(product.brand).appFont(.subTitle)
+                    Text(product.brand)
+                        .appFont(.subTitle)
+                        .foregroundColor(.titleActive)
                     Text(product.name)
                         .appFont(.bodyMedium)
                         .foregroundColor(.labelText)
@@ -106,7 +108,18 @@ struct ProductCard: View {
                     AppRating(score: rating)
                 }
 
-                sizePills
+                HStack(alignment: .center, spacing: SpacingKey.small.rawValue) {
+                    HStack(spacing: SpacingKey.xSmall.rawValue) {
+                        Text("Size")
+                            .appFont(.bodyMedium)
+                            .foregroundColor(.labelText)
+                        sizePills
+                    }
+
+                    Spacer()
+
+                    favoriteButton(size: 16)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -115,7 +128,7 @@ struct ProductCard: View {
 
     private var homeContent: some View {
         VStack(alignment: .center, spacing: 8) {
-            productImage(165 / 200)
+            fixedImage(width: 165, height: 200)
                 .overlay(alignment: .bottomTrailing) {
                     favoriteButton(size: 16)
                         .padding(SpacingKey.small.rawValue)
@@ -156,8 +169,7 @@ struct ProductCard: View {
     }
 
     private func productImage(_ ratio: CGFloat) -> some View {
-        Image(product.imageAsset)
-            .resizable()
+        ProductImageView(asset: product.imageAssetName, url: product.imageURL)
             .scaledToFill()
             .frame(maxWidth: .infinity)
             .aspectRatio(ratio, contentMode: .fit)
@@ -165,12 +177,22 @@ struct ProductCard: View {
             .background(Color.surfaceInput)
     }
 
-    @ViewBuilder
+    /// Fixed-size cover image (fills the box, crops overflow).
+    private func fixedImage(width: CGFloat, height: CGFloat) -> some View {
+        ProductImageView(asset: product.imageAssetName, url: product.imageURL)
+            .scaledToFill()
+            .frame(width: width, height: height)
+            .clipped()
+            .background(Color.surfaceInput)
+    }
+
     private func favoriteButton(size: CGFloat) -> some View {
-        Button {
+        let isFavorite = favorites.contains(product.id)
+        return Button {
+            favorites.toggle(product.id)
             onFavorite?()
         } label: {
-            ImageKey.heart.image
+            (isFavorite ? ImageKey.heartFilled : ImageKey.heart).image
                 .renderingMode(.template)
                 .resizable()
                 .aspectRatio(contentMode: .fit)

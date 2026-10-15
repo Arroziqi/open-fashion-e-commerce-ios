@@ -1,107 +1,726 @@
 {
-  "meta": { "count": 6 },
+  "meta": {
+    "count": 27
+  },
   "products": [
     {
       "id": "cardigan-angora",
+      "gender": "Women",
       "brand": "lamerei",
       "name": "Reversible angora cardigan",
       "price": 120.0,
       "currency": "USD",
       "image": "productCardigan",
-      "images": ["productCardigan", "productBoucle", "productHome"],
+      "images": [
+        "productCardigan",
+        "productBoucle",
+        "productHome"
+      ],
       "tag": "21WN",
       "rating": 4.8,
       "ratingCount": 128,
       "isNew": true,
-      "sizes": ["S", "M", "L"],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
       "categoryId": "cardigans",
       "description": "A reversible angora cardigan cut for effortless layering. Soft to the touch, endlessly wearable.",
-      "care": ["Do Not Bleach", "Do Not Tumble Dry", "Iron Low Temperature"]
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
     },
     {
       "id": "boucle-pink",
+      "gender": "Women",
       "brand": "MOHAN",
       "name": "Recycle Boucle Knit Cardigan Pink",
       "price": 120.0,
       "currency": "USD",
       "image": "productMohan",
-      "images": ["productMohan", "productCardigan"],
+      "images": [
+        "productMohan",
+        "productCardigan"
+      ],
       "tag": null,
       "rating": 4.6,
       "ratingCount": 84,
       "isNew": false,
-      "sizes": ["S", "M", "L"],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
       "categoryId": "cardigans",
       "description": "Recycled boucle knit with a soft pink finish. A modern wardrobe classic.",
-      "care": ["Do Not Wash", "Do Not Tumble Dry"]
+      "care": [
+        "Do Not Wash",
+        "Do Not Tumble Dry"
+      ]
     },
     {
       "id": "boucle-nude",
+      "gender": "Women",
       "brand": "lamerei",
       "name": "Reversible angora cardigan",
       "price": 89.0,
       "currency": "USD",
       "image": "productBoucle",
-      "images": ["productBoucle", "productHome"],
+      "images": [
+        "productBoucle",
+        "productHome"
+      ],
       "tag": "21WN",
       "rating": 4.9,
       "ratingCount": 210,
       "isNew": true,
-      "sizes": ["XS", "S", "M"],
+      "sizes": [
+        "XS",
+        "S",
+        "M"
+      ],
       "categoryId": "cardigans",
       "description": "Lightweight reversible knit with a delicate hand feel and a clean silhouette.",
-      "care": ["Do Not Bleach", "Iron Low Temperature"]
+      "care": [
+        "Do Not Bleach",
+        "Iron Low Temperature"
+      ]
     },
     {
       "id": "knit-cropped",
+      "gender": "Men",
       "brand": "MOHAN",
       "name": "Boucle knit cardigan",
       "price": 150.0,
       "currency": "USD",
       "image": "productHome",
-      "images": ["productHome", "productMohan", "productBoucle"],
+      "images": [
+        "productHome",
+        "productMohan",
+        "productBoucle"
+      ],
       "tag": null,
       "rating": 4.7,
       "ratingCount": 56,
       "isNew": true,
-      "sizes": ["M", "L", "XL"],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
       "categoryId": "knitwear",
       "description": "A cropped boucle knit for sharp tailoring vibes. Structured yet soft.",
-      "care": ["Do Not Tumble Dry", "Iron Low Temperature"]
+      "care": [
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
     },
     {
       "id": "cardigan-angora-2",
+      "gender": "Men",
       "brand": "lamerei",
       "name": "Angora knit blazer",
       "price": 210.0,
       "currency": "USD",
       "image": "productCardigan",
-      "images": ["productCardigan", "productBoucle"],
+      "images": [
+        "productCardigan",
+        "productBoucle"
+      ],
       "tag": "22SS",
       "rating": 4.5,
       "ratingCount": 41,
       "isNew": false,
-      "sizes": ["S", "M"],
+      "sizes": [
+        "S",
+        "M"
+      ],
       "categoryId": "jackets",
-      "description": "A refined knit blazer in cushioned angora — the elevated everyday layer.",
-      "care": ["Do Not Wash", "Do Not Bleach"]
+      "description": "A refined knit blazer in cushioned angora \u2014 the elevated everyday layer.",
+      "care": [
+        "Do Not Wash",
+        "Do Not Bleach"
+      ]
     },
     {
       "id": "boucle-smokey",
+      "gender": "Kids",
       "brand": "MOHAN",
       "name": "Smoky boucle jacket",
       "price": 175.0,
       "currency": "USD",
       "image": "productMohan",
-      "images": ["productMohan", "productHome"],
+      "images": [
+        "productMohan",
+        "productHome"
+      ],
       "tag": null,
       "rating": 4.4,
       "ratingCount": 33,
       "isNew": false,
-      "sizes": ["M", "L"],
+      "sizes": [
+        "M",
+        "L"
+      ],
       "categoryId": "jackets",
       "description": "Smoky-grey boucle jacket that dresses up any look with zero effort.",
-      "care": ["Do Not Bleach", "Do Not Tumble Dry"]
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-dress-silk-slip",
+      "brand": "lamerei",
+      "name": "Silk slip dress",
+      "price": 149.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-17.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-17.png"
+      ],
+      "tag": "22SS",
+      "rating": 4.8,
+      "ratingCount": 132,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Dress",
+      "description": "A fluid silk slip dress with a bias cut that skims the body. Meant for warm evenings and easy layering.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-dress-wrap-midi",
+      "brand": "MOHAN",
+      "name": "Wrap midi dress",
+      "price": 135.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-10.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-10.png"
+      ],
+      "tag": null,
+      "rating": 4.7,
+      "ratingCount": 88,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Dress",
+      "description": "A wrap midi dress with a self-tie waist and a softly draped skirt.",
+      "care": [
+        "Do Not Wash",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-dress-linen-shirt",
+      "brand": "lamerei",
+      "name": "Linen shirt dress",
+      "price": 128.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880541/Rectangle_344-16.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880541/Rectangle_344-16.png"
+      ],
+      "tag": "21WN",
+      "rating": 4.6,
+      "ratingCount": 64,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "categoryId": "Dress",
+      "description": "Breathable linen shirt dress with a relaxed collar and rolled cuffs.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-dress-pleated-maxi",
+      "brand": "SIB",
+      "name": "Pleated maxi dress",
+      "price": 165.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-11.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-11.png"
+      ],
+      "tag": null,
+      "rating": 4.9,
+      "ratingCount": 201,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Dress",
+      "description": "Fine pleats give this maxi dress a liquid movement from waist to hem.",
+      "care": [
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-dress-satin-evening",
+      "brand": "lamerei",
+      "name": "Satin evening dress",
+      "price": 189.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-14.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-14.png"
+      ],
+      "tag": "22SS",
+      "rating": 4.8,
+      "ratingCount": 97,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Dress",
+      "description": "Liquid satin evening dress with a clean neckline and a sculpted waist.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Wash"
+      ]
+    },
+    {
+      "id": "na-dress-knit-bodycon",
+      "brand": "MOHAN",
+      "name": "Knit bodycon dress",
+      "price": 99.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880539/Rectangle_344-15.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880539/Rectangle_344-15.png"
+      ],
+      "tag": null,
+      "rating": 4.5,
+      "ratingCount": 52,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M"
+      ],
+      "categoryId": "Dress",
+      "description": "A body-skimming rib knit dress that moves with you.",
+      "care": [
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-dress-floral-summer",
+      "brand": "SIB",
+      "name": "Floral summer dress",
+      "price": 119.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-13.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-13.png"
+      ],
+      "tag": "21WN",
+      "rating": 4.7,
+      "ratingCount": 143,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Dress",
+      "description": "Airy summer dress in a delicate floral print with a gathered waist.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-dress-tiered-cotton",
+      "brand": "lamerei",
+      "name": "Tiered cotton dress",
+      "price": 139.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-12.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-12.png"
+      ],
+      "tag": null,
+      "rating": 4.6,
+      "ratingCount": 76,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Dress",
+      "description": "Tiered cotton dress with a breezy silhouette and a soft voluminous hem.",
+      "care": [
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-apparel-wool-blazer",
+      "brand": "lamerei",
+      "name": "Oversized wool blazer",
+      "price": 220.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880666/Rectangle_344-9.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880666/Rectangle_344-9.png"
+      ],
+      "tag": "22SS",
+      "rating": 4.9,
+      "ratingCount": 118,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Apparel",
+      "description": "An oversized wool blazer with strong shoulders and a relaxed drape.",
+      "care": [
+        "Do Not bleach",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-apparel-denim-jacket",
+      "brand": "MOHAN",
+      "name": "Cropped denim jacket",
+      "price": 145.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880664/Rectangle_344-7.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880664/Rectangle_344-7.png"
+      ],
+      "tag": null,
+      "rating": 4.7,
+      "ratingCount": 95,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Apparel",
+      "description": "A cropped denim jacket with a boxy fit and raw-edge hem.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-apparel-tailored-trousers",
+      "brand": "lamerei",
+      "name": "Tailored trousers",
+      "price": 130.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880663/Rectangle_344-4.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880663/Rectangle_344-4.png"
+      ],
+      "tag": "21WN",
+      "rating": 4.8,
+      "ratingCount": 134,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "categoryId": "Apparel",
+      "description": "High-waisted tailored trousers with a clean, straight leg.",
+      "care": [
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-apparel-ribbed-top",
+      "brand": "SIB",
+      "name": "Ribbed knit top",
+      "price": 75.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880662/Rectangle_344-2.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880662/Rectangle_344-2.png"
+      ],
+      "tag": null,
+      "rating": 4.5,
+      "ratingCount": 61,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M"
+      ],
+      "categoryId": "Apparel",
+      "description": "A fitted rib knit top that layers under everything.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-tshirt-organic-cotton",
+      "brand": "lamerei",
+      "name": "Organic cotton tee",
+      "price": 45.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880777/image_15-4.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880777/image_15-4.png"
+      ],
+      "tag": null,
+      "rating": 4.7,
+      "ratingCount": 210,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "categoryId": "Tshirt",
+      "description": "A wardrobe staple in soft organic cotton with a clean neckline.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-tshirt-oversized-graphic",
+      "brand": "MOHAN",
+      "name": "Oversized graphic tee",
+      "price": 55.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880772/image_15-2.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880772/image_15-2.png"
+      ],
+      "tag": "22SS",
+      "rating": 4.6,
+      "ratingCount": 148,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Tshirt",
+      "description": "An oversized graphic tee with a dropped shoulder and a bold print.",
+      "care": [
+        "Do Not Bleach",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-tshirt-pima-crew",
+      "brand": "SIB",
+      "name": "Pima crew tee",
+      "price": 39.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880762/image_15-3.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880762/image_15-3.png"
+      ],
+      "tag": null,
+      "rating": 4.8,
+      "ratingCount": 176,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Tshirt",
+      "description": "Pima cotton crew tee with a smooth hand feel and a neat fit.",
+      "care": [
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-tshirt-pocket",
+      "brand": "lamerei",
+      "name": "Pocket tee",
+      "price": 42.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880761/image_15-5.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880761/image_15-5.png"
+      ],
+      "tag": "21WN",
+      "rating": 4.5,
+      "ratingCount": 73,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Tshirt",
+      "description": "A classic pocket tee cut for an easy everyday fit.",
+      "care": [
+        "Do Not Bleach",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-tshirt-striped-long-sleeve",
+      "brand": "MOHAN",
+      "name": "Striped long sleeve tee",
+      "price": 58.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880388/Rectangle_325.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880388/Rectangle_325.png"
+      ],
+      "tag": null,
+      "rating": 4.7,
+      "ratingCount": 91,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "categoryId": "Tshirt",
+      "description": "A breton-inspired striped long sleeve tee with a relaxed line.",
+      "care": [
+        "Do Not Tumble Dry",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-tshirt-vintage-wash",
+      "brand": "SIB",
+      "name": "Vintage wash tee",
+      "price": 49.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880378/Rectangle_325-1.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880378/Rectangle_325-1.png"
+      ],
+      "tag": null,
+      "rating": 4.4,
+      "ratingCount": 58,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "categoryId": "Tshirt",
+      "description": "Garment-dyed for a lived-in vintage wash and a soft worn-in feel.",
+      "care": [
+        "Do Not Bleach",
+        "Iron Low Temperature"
+      ]
+    },
+    {
+      "id": "na-bag-leather-tote",
+      "brand": "lamerei",
+      "name": "Leather tote bag",
+      "price": 210.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880691/image_15-1.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880691/image_15-1.png"
+      ],
+      "tag": "22SS",
+      "rating": 4.9,
+      "ratingCount": 164,
+      "isNew": true,
+      "sizes": [
+        "One Size"
+      ],
+      "categoryId": "Bag",
+      "description": "A structured leather tote with room for everything and a clean finish.",
+      "care": [
+        "Do Not Wash",
+        "Do Not Bleach"
+      ]
+    },
+    {
+      "id": "na-bag-woven-shoulder",
+      "brand": "MOHAN",
+      "name": "Woven shoulder bag",
+      "price": 175.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880360/Rectangle_325-3.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880360/Rectangle_325-3.png"
+      ],
+      "tag": null,
+      "rating": 4.6,
+      "ratingCount": 79,
+      "isNew": true,
+      "sizes": [
+        "One Size"
+      ],
+      "categoryId": "Bag",
+      "description": "A hand-woven shoulder bag with a soft slouch and an adjustable strap.",
+      "care": [
+        "Do Not Wash",
+        "Do Not Tumble Dry"
+      ]
+    },
+    {
+      "id": "na-bag-mini-crossbody",
+      "brand": "SIB",
+      "name": "Mini crossbody bag",
+      "price": 120.0,
+      "currency": "USD",
+      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880350/Rectangle_325-2.png",
+      "images": [
+        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880350/Rectangle_325-2.png"
+      ],
+      "tag": "21WN",
+      "rating": 4.7,
+      "ratingCount": 112,
+      "isNew": true,
+      "sizes": [
+        "One Size"
+      ],
+      "categoryId": "Bag",
+      "description": "A compact crossbody bag with just enough room for the essentials.",
+      "care": [
+        "Do Not Wash",
+        "Iron Low Temperature"
+      ]
     }
   ]
 }

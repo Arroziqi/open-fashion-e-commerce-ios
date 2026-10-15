@@ -48,13 +48,15 @@ struct AppButton: View {
         case primary, secondary
         /// Translucent pill for imagery backdrops: #000 40% + backdrop blur, radius 30.
         case glass
+        /// Bare text label: no fill/border, regular 16/24 `titleActive`.
+        case text
 
         static let glassScrimOpacity = 0.4
 
         var cornerRadius: CGFloat {
             switch self {
             case .glass: return CornerRadiusToken.tagPill.rawValue
-            case .primary, .secondary: return CornerRadiusToken.none.rawValue
+            case .primary, .secondary, .text: return CornerRadiusToken.none.rawValue
             }
         }
     }
@@ -88,14 +90,14 @@ struct AppButton: View {
     }
 
     private var content: some View {
-        HStack(spacing: size.spacing) {
+        HStack(spacing: iconSpacing) {
             if case .leading(let icon) = icon {
                 iconView(icon)
             }
             if case .both(let leading, _) = icon {
                 iconView(leading)
             }
-            Text(title).appFont(.buttonTitle)
+            Text(title).appFont(font)
             if case .trailing(let icon) = icon {
                 iconView(icon)
             }
@@ -103,9 +105,25 @@ struct AppButton: View {
                 iconView(trailing)
             }
         }
-        .padding(.horizontal, size.horizontalPadding)
-        .padding(.vertical, size.verticalPadding)
+        .padding(.horizontal, horizontalPadding)
+        .padding(.vertical, verticalPadding)
         .foregroundColor(foreground)
+    }
+
+    private var font: TypographyToken {
+        tone == .text ? .bodyLarge : .buttonTitle
+    }
+
+    private var iconSpacing: CGFloat {
+        tone == .text ? SpacingKey.small.rawValue : size.spacing
+    }
+
+    private var horizontalPadding: CGFloat {
+        tone == .text ? SpacingKey.medium.rawValue : size.horizontalPadding
+    }
+
+    private var verticalPadding: CGFloat {
+        tone == .text ? SpacingKey.medium.rawValue : size.verticalPadding
     }
 
     @ViewBuilder
@@ -125,6 +143,8 @@ struct AppButton: View {
                     .ultraThinMaterial,
                     in: RoundedRectangle(cornerRadius: tone.cornerRadius)
                 )
+        case .text:
+            Color.clear
         }
     }
 
@@ -133,6 +153,7 @@ struct AppButton: View {
         case .primary: return .buttonText
         case .secondary: return .titleActive
         case .glass: return .surfaceBright
+        case .text: return .titleActive
         }
     }
 
@@ -141,15 +162,17 @@ struct AppButton: View {
         case .primary: return .clear
         case .secondary: return .borderLine
         case .glass: return .clear
+        case .text: return .clear
         }
     }
 
     private func iconView(_ key: ImageKey) -> some View {
-        key.image
+        let side = tone == .text ? SpacingKey.large.rawValue : size.iconSize
+        return key.image
             .renderingMode(.template)
             .resizable()
             .aspectRatio(contentMode: .fit)
-            .frame(width: size.iconSize, height: size.iconSize)
+            .frame(width: side, height: side)
     }
 }
 

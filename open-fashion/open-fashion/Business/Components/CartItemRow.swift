@@ -6,8 +6,7 @@ struct CartItemRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: SpacingKey.medium.rawValue) {
-            Image(item.product.imageAsset)
-                .resizable()
+            ProductImageView(asset: item.product.imageAssetName, url: item.product.imageURL)
                 .scaledToFill()
                 .frame(width: 100, height: 133.33)
                 .clipped()

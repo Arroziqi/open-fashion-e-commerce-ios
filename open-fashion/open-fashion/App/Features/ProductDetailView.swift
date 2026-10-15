@@ -74,12 +74,14 @@ struct ProductDetailView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: SpacingKey.small.rawValue) {
                 ForEach(Array(product.images.enumerated()), id: \.offset) { _, asset in
-                    Image(asset)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 64, height: 64)
-                        .clipped()
-                        .background(Color.surfaceInput)
+                    ProductImageView(
+                        asset: Product.bundledImageAsset(asset),
+                        url: Product.remoteImageURL(asset)
+                    )
+                    .scaledToFill()
+                    .frame(width: 64, height: 64)
+                    .clipped()
+                    .background(Color.surfaceInput)
                 }
             }
         }
@@ -213,13 +215,15 @@ struct ProductDetailView: View {
         ProductCatalog.shared.products.filter { $0.id != product.id }.prefix(3).map { $0 }
     }
 
-    private func galleryImage(_ asset: String) -> some View {
-        Image(asset)
-            .resizable()
-            .scaledToFill()
-            .frame(maxWidth: .infinity)
-            .clipped()
-            .background(Color.surfaceInput)
+    private func galleryImage(_ value: String) -> some View {
+        ProductImageView(
+            asset: Product.bundledImageAsset(value),
+            url: Product.remoteImageURL(value)
+        )
+        .scaledToFill()
+        .frame(maxWidth: .infinity)
+        .clipped()
+        .background(Color.surfaceInput)
     }
 
     private var addedToast: some View {

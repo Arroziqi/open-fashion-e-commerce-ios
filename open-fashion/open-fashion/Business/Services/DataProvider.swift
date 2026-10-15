@@ -8,6 +8,7 @@ import Foundation
 
 protocol DataProviding {
     func products() async throws -> [Product]
+    func newArrivals() async throws -> [Product]
     func categories() async throws -> [Category]
     func collections() async throws -> [Collection]
     func posts() async throws -> [Post]
@@ -27,6 +28,10 @@ struct BundledDataProvider: DataProviding {
 
     func products() async throws -> [Product] {
         try Self.decode(ProductsResponseDTO.self, "products").products.map { $0.toDomain() }
+    }
+
+    func newArrivals() async throws -> [Product] {
+        try Self.decode(ProductsResponseDTO.self, "newArrivals").products.map { $0.toDomain() }
     }
 
     func categories() async throws -> [Category] {
@@ -67,6 +72,10 @@ struct BundledDataProvider: DataProviding {
 
     static func syncProducts() -> [Product] {
         (try? decode(ProductsResponseDTO.self, "products"))?.products.map { $0.toDomain() } ?? []
+    }
+
+    static func syncNewArrivals() -> [Product] {
+        (try? decode(ProductsResponseDTO.self, "newArrivals"))?.products.map { $0.toDomain() } ?? []
     }
 
     static func syncPosts() -> [Post] {
@@ -130,6 +139,7 @@ enum ProviderError: LocalizedError {
 
 struct RemoteDataProvider: DataProviding {
     func products() async throws -> [Product] { throw ProviderError.remoteNotConfigured }
+    func newArrivals() async throws -> [Product] { throw ProviderError.remoteNotConfigured }
     func categories() async throws -> [Category] { throw ProviderError.remoteNotConfigured }
     func collections() async throws -> [Collection] { throw ProviderError.remoteNotConfigured }
     func posts() async throws -> [Post] { throw ProviderError.remoteNotConfigured }

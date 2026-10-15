@@ -14,13 +14,17 @@ struct MenuDrawer<Content: View>: View {
             .overlay {
                 if isPresented {
                     ZStack(alignment: .leading) {
-                    Color.black.opacity(0.3)
-                        .ignoresSafeArea()
-                        .onTapGesture(perform: onClose)
+                        Color.black.opacity(0.3)
+                            .onTapGesture(perform: onClose)
+                            .transition(.opacity)
 
-                    drawer
-                }
-                    .transition(.opacity)
+                        drawer
+                            .transition(.move(edge: .leading))
+                    }
+                    // Leave the header strip visible so the hamburger
+                    // (which turns into an X) stays tappable to close.
+                    .padding(.top, 60)
+                    .ignoresSafeArea(edges: .bottom)
                 }
             }
             .animation(.easeInOut(duration: 0.25), value: isPresented)
@@ -28,19 +32,6 @@ struct MenuDrawer<Content: View>: View {
 
     private var drawer: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Spacer()
-                Button(action: onClose) {
-                    ImageKey.close.image
-                        .renderingMode(.template)
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 24, height: 24)
-                        .foregroundColor(.iconInk)
-                }
-            }
-            .padding()
-
             VStack(alignment: .leading, spacing: 0) {
                 menuRow("Home", .home)
                 menuRow("Shop", .category(.grid))
@@ -61,8 +52,8 @@ struct MenuDrawer<Content: View>: View {
                 .padding(.horizontal)
                 .padding(.vertical, SpacingKey.large.rawValue)
         }
-        .frame(maxWidth: .infinity)
-        .frame(maxHeight: .infinity)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(width: 300)
         .background(Color.surfaceBright)
     }
 

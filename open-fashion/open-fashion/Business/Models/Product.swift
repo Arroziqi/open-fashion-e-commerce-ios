@@ -13,6 +13,7 @@ struct Product: Identifiable, Hashable {
     let isNew: Bool
     let sizes: [String]
     let categoryId: String?
+    let gender: String?
     let description: String?
     let care: [String]
 
@@ -31,6 +32,7 @@ struct Product: Identifiable, Hashable {
         isNew: Bool = false,
         sizes: [String] = [],
         categoryId: String? = nil,
+        gender: String? = nil,
         description: String? = nil,
         care: [String] = []
     ) {
@@ -46,6 +48,7 @@ struct Product: Identifiable, Hashable {
         self.isNew = isNew
         self.sizes = sizes
         self.categoryId = categoryId
+        self.gender = gender
         self.description = description
         self.care = care
     }
@@ -73,4 +76,21 @@ struct Post: Identifiable, Hashable {
     let excerpt: String
     let image: String
     let body: String
+}
+
+// MARK: - Image source resolution
+// A product image source is either a bundled asset name or a remote (http)
+// URL (dummy JSON mimics a REST payload, real backend serves the URLs).
+
+extension Product {
+    static func remoteImageURL(_ value: String) -> URL? {
+        value.hasPrefix("http") ? URL(string: value) : nil
+    }
+
+    static func bundledImageAsset(_ value: String) -> String? {
+        value.isEmpty || value.hasPrefix("http") ? nil : value
+    }
+
+    var imageURL: URL? { Self.remoteImageURL(imageAsset) }
+    var imageAssetName: String? { Self.bundledImageAsset(imageAsset) }
 }

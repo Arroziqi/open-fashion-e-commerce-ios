@@ -12,9 +12,10 @@ struct ContentView: View {
 
     private var navigation: AppNavigation {
         AppNavigation(
-            openMenu: { withAnimation { showMenu = true } },
-            openSearch: { path.append(AppRoute.search) },
-            openCart: { path.append(AppRoute.cart) },
+            isMenuOpen: showMenu,
+            openMenu: { withAnimation { showMenu.toggle() } },
+            openSearch: { withAnimation { showMenu = false }; path.append(AppRoute.search) },
+            openCart: { withAnimation { showMenu = false }; path.append(AppRoute.cart) },
             openProduct: { path.append(AppRoute.productDetail($0)) },
             openProductGallery: { path.append(AppRoute.productDetailGallery($0)) },
             openCategory: { path.append(AppRoute.category(.grid)) },

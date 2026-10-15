@@ -15,7 +15,9 @@ struct AppIconButton: View {
                 .aspectRatio(contentMode: .fit)
                 .frame(width: size, height: size)
                 .foregroundColor(tint)
+                .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
     }
 }
 

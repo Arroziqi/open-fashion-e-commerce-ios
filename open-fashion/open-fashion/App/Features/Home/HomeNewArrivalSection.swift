@@ -4,8 +4,24 @@ import SwiftUI
 struct HomeNewArrivalSection: View {
     @Environment(\.appNavigation) private var navigation
 
-    private var products: [Product] { Array(ProductCatalog.shared.products.prefix(4)) }
     @State private var selectedTab = Self.tabs.first ?? "All"
+
+    private static let allTab = "All"
+
+    /// Sourced from the `newArrivals` dummy endpoint (REST simulation).
+    private var allProducts: [Product] { NewArrivalCatalog.shared.products }
+
+    private var products: [Product] {
+        let filtered: [Product]
+        if selectedTab == Self.allTab {
+            filtered = allProducts
+        } else {
+            filtered = allProducts.filter {
+                $0.categoryId?.caseInsensitiveCompare(selectedTab) == .orderedSame
+            }
+        }
+        return Array(filtered.prefix(4))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -13,8 +29,8 @@ struct HomeNewArrivalSection: View {
                 .padding(.top, 14)
 
             AppTabRow(tabs: Self.tabs, selected: selectedTab) { tab in
-                selectedTab = tab
-            }
+                withAnimation(.easeInOut(duration: 0.2)) { selectedTab = tab }
+            }   
             .padding(.top, SpacingKey.large.rawValue)
             .padding(.bottom, SpacingKey.medium.rawValue)
 
@@ -30,7 +46,7 @@ struct HomeNewArrivalSection: View {
             }
             .padding(.horizontal, SpacingKey.large.rawValue)
 
-            AppButton(title: "Load more", tone: .secondary, size: .small) {
+            AppButton(title: "Explore More", tone: .text, icon: .trailing(.forwardArrow)) {
                 navigation.openCategory()
             }
             .frame(maxWidth: .infinity)

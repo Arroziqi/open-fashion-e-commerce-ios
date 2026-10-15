@@ -64,6 +64,7 @@ struct ProductDTO: Decodable {
     let isNew: Bool?
     let sizes: [String]
     let categoryId: String?
+    let gender: String?
     let description: String?
     let care: [String]?
 }
@@ -148,6 +149,7 @@ extension ProductDTO {
             isNew: isNew ?? false,
             sizes: sizes,
             categoryId: categoryId,
+            gender: gender,
             description: description,
             care: care ?? []
         )

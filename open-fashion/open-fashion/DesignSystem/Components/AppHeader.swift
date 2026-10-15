@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct AppHeader: View {
+    var isMenuOpen: Bool = false
     var onMenu: () -> Void = {}
     var onSearch: () -> Void = {}
     var onBag: () -> Void = {}
@@ -11,7 +12,7 @@ struct AppHeader: View {
 
             HStack {
                 AppIconButton(
-                    icon: .menu,
+                    icon: isMenuOpen ? .close : .menu,
                     action: onMenu
                 )
 
