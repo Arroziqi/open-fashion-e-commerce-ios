@@ -1,9 +1,8 @@
 import SwiftUI
 
 struct BlogListView: View {
-    @State private var viewMode: PostCard.Mode = .list
+    @State private var viewMode: PostCard.Mode = .large
     @State private var selectedTag: String = ""
-    @State private var visibleCount = 3
 
     private let tags = ["All", "Lookbook", "Stories", "News"]
 
@@ -11,30 +10,27 @@ struct BlogListView: View {
 
     private var posts: [Post] { BlogCatalog.shared.posts }
 
+    private var filteredPosts: [Post] {
+        guard !selectedTag.isEmpty, selectedTag != "All" else { return posts }
+        return posts.filter { $0.tag?.caseInsensitiveCompare(selectedTag) == .orderedSame }
+    }
+
     var body: some View {
         PageLayout(showsFooter: true) {
             ScrollView {
-                VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
-                    AppSectionHeader(title: "Blog")
+                VStack(spacing: 0) {
+                    VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
+                        AppSectionHeader(title: "Blog")
 
-                    postToolbar
+                        postToolbar
 
-                    switch viewMode {
-                    case .list:
                         postList
-                    case .grid:
-                        postGrid
                     }
+                    .padding(.vertical, SpacingKey.xLarge.rawValue)
+                    .padding(.horizontal, SpacingKey.screenInset.rawValue)
 
-                    if visibleCount < posts.count {
-                        AppButton(title: "Load more", tone: .secondary) {
-                            withAnimation { visibleCount = min(visibleCount + 3, posts.count) }
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
+                    AppFooter()
                 }
-                .padding(.vertical, SpacingKey.xLarge.rawValue)
-                .padding(.horizontal, SpacingKey.screenInset.rawValue)
             }
         }
     }
@@ -44,50 +40,41 @@ struct BlogListView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: SpacingKey.small.rawValue) {
                     ForEach(tags, id: \.self) { tag in
-                        AppTag(label: tag, style: selectedTag == tag ? .fill : .border)
-                            .onTapGesture { selectedTag = selectedTag == tag ? "" : tag }
+                        Button {
+                            selectedTag = selectedTag == tag ? "" : tag
+                        } label: {
+                            AppTag(label: tag, style: selectedTag == tag ? .fill : .border)
+                        }
+                        .buttonStyle(.plain)
+                        .contentShape(Rectangle())
                     }
                 }
                 .padding(.vertical, 2)
             }
-            modeToggle(.list, icon: .listView)
-            modeToggle(.grid, icon: .gridView)
+            viewToggleButton
         }
     }
 
     private var postList: some View {
-        VStack(spacing: SpacingKey.xLarge.rawValue) {
-            ForEach(Array(posts.prefix(visibleCount))) { post in
-                VStack(spacing: SpacingKey.xLarge.rawValue) {
-                    PostCard(post: post, mode: .list) {
-                        navigation.openPost(post)
-                    }
-                    Divider()
-                }
-            }
-        }
-    }
-
-    private var postGrid: some View {
-        LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: SpacingKey.large.rawValue) {
-            ForEach(Array(posts.prefix(visibleCount))) { post in
-                PostCard(post: post, mode: .grid) {
+        VStack(spacing: viewMode == .large ? SpacingKey.xLarge.rawValue : SpacingKey.large.rawValue) {
+            ForEach(filteredPosts) { post in
+                PostCard(post: post, mode: viewMode) {
                     navigation.openPost(post)
                 }
             }
         }
     }
 
-    private func modeToggle(_ target: PostCard.Mode, icon: ImageKey) -> some View {
+    private var viewToggleButton: some View {
         Button {
-            withAnimation { viewMode = target }
+            withAnimation { viewMode = viewMode == .large ? .detail : .large }
         } label: {
-            icon.image
+            (viewMode == .large ? ImageKey.gridView : ImageKey.listView).image
                 .renderingMode(.template)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
                 .frame(width: 24, height: 24)
-                .foregroundColor(viewMode == target ? .primary : .iconInk)
+                .foregroundColor(.iconInk)
         }
         .buttonStyle(.plain)
     }

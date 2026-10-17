@@ -3,26 +3,164 @@
     {
       "id": "post-cape-town",
       "title": "The Cozy Edit: Knitwear to Live In",
-      "date": "2026-09-12",
+      "date": "2026-10-16",
       "excerpt": "From boxy cardigans to cropped bouclé, here’s the knitwear that pulled our autumn wardrobe together.",
       "image": "productCardigan",
-      "body": "Layering season is finally here. We rounded up the pieces that balance warmth with a clean silhouette, starting with the reversible angora cardigan and its smoke-toned bouclé sibling."
+      "body": "Layering season is finally here. We rounded up the pieces that balance warmth with a clean silhouette, starting with the reversible angora cardigan and its smoke-toned bouclé sibling.\n\nStyled across the season, every look here is built to mix with what you already own — layer it, undo a button, and let the proportions do the rest.",
+      "tag": "Lookbook"
     },
     {
       "id": "post-colors",
       "title": "Color Notes: Warm Neutrals",
-      "date": "2026-09-05",
+      "date": "2026-10-14",
       "excerpt": "How to build a capsule around the warm tones you’ll see everywhere this season.",
       "image": "productMohan",
-      "body": "A capsule needs a base. Start with the off-white background tones from the palette, then let a single accent color do the talking."
+      "body": "A capsule needs a base. Start with the off-white background tones from the palette, then let a single accent color do the talking.\n\nBehind every piece is a small team and a lot of care. We’ll keep sharing the process, the people and the small decisions that rarely make the final caption.",
+      "tag": "Stories"
     },
     {
       "id": "post-streetstyle",
       "title": "From The Streets: Styling Oversized Knits",
-      "date": "2026-08-28",
+      "date": "2026-10-11",
       "excerpt": "Real looks from London, Seoul and Jakarta — oversized knitwear worn three very different ways.",
       "image": "productHome",
-      "body": "We spotted oversized silhouettes everywhere — tucked loosely, layered under blazers, or worn alone with tailored trousers."
+      "body": "We spotted oversized silhouettes everywhere — tucked loosely, layered under blazers, or worn alone with tailored trousers.\n\nWe’ll keep this page updated as more details land, so check back for the full picture and what it means for the season ahead.",
+      "tag": "News"
+    },
+    {
+      "id": "post-atelier",
+      "title": "Inside The Atelier: A Season In Making",
+      "date": "2026-10-05",
+      "excerpt": "A behind-the-scenes look at the hands and hours behind every collection.",
+      "image": "productBoucle",
+      "body": "Every seam starts as a sketch. We followed the team from first swatch to final fitting to see how a season comes together.\n\nStyled across the season, every look here is built to mix with what you already own — layer it, undo a button, and let the proportions do the rest.",
+      "tag": "Lookbook"
+    },
+    {
+      "id": "post-layering",
+      "title": "Three Ways To Layer For Changing Weather",
+      "date": "2026-09-28",
+      "excerpt": "Transitional dressing made simple with pieces you already own.",
+      "image": "productCardigan",
+      "body": "The trick is thinking in thirds: a light base, a mid layer, and a shell you can shed by noon.\n\nBehind every piece is a small team and a lot of care. We’ll keep sharing the process, the people and the small decisions that rarely make the final caption.",
+      "tag": "Stories"
+    },
+    {
+      "id": "post-sustainability",
+      "title": "Recycled Fibers, Reconsidered",
+      "date": "2026-09-20",
+      "excerpt": "How recycled bouclé and angora blends lower impact without losing handfeel.",
+      "image": "productMohan",
+      "body": "Recycled yarn has come a long way. Today’s blends feel as soft as virgin fibers while keeping material in circulation.\n\nWe’ll keep this page updated as more details land, so check back for the full picture and what it means for the season ahead.",
+      "tag": "News"
+    },
+    {
+      "id": "post-capsule",
+      "title": "The Ten-Piece Capsule Wardrobe",
+      "date": "2026-09-12",
+      "excerpt": "Fewer, better pieces that work harder for the way you actually dress.",
+      "image": "productHome",
+      "body": "A good capsule is a system, not a shopping list. Start neutral, add texture, and let one accent carry the season.\n\nStyled across the season, every look here is built to mix with what you already own — layer it, undo a button, and let the proportions do the rest.",
+      "tag": "Lookbook"
+    },
+    {
+      "id": "post-muse",
+      "title": "Muse: A Week With Our Favorite Knit",
+      "date": "2026-09-05",
+      "excerpt": "One cardigan, seven days, zero repeats in how it’s worn.",
+      "image": "productBoucle",
+      "body": "We handed our stylist a single reversible cardigan and asked for a week of looks. She delivered seven.\n\nBehind every piece is a small team and a lot of care. We’ll keep sharing the process, the people and the small decisions that rarely make the final caption.",
+      "tag": "Stories"
+    },
+    {
+      "id": "post-press",
+      "title": "Press: Open Fashion In The Season Roundup",
+      "date": "2026-08-28",
+      "excerpt": "A look at where the collection landed across this month’s press.",
+      "image": "productCardigan",
+      "body": "From independent zines to national style desks, the angora cardigan kept showing up where it matters.\n\nWe’ll keep this page updated as more details land, so check back for the full picture and what it means for the season ahead.",
+      "tag": "News"
+    },
+    {
+      "id": "post-autumn",
+      "title": "Autumn Lookbook: Quiet Luxury",
+      "date": "2026-08-20",
+      "excerpt": "Restrained tones and generous proportions define the season’s most wearable story.",
+      "image": "productMohan",
+      "body": "Quiet luxury is less about logos and more about how a piece sits. Proportions do the talking here.\n\nStyled across the season, every look here is built to mix with what you already own — layer it, undo a button, and let the proportions do the rest.",
+      "tag": "Lookbook"
+    },
+    {
+      "id": "post-diary",
+      "title": "Studio Diary: Notes On Fit",
+      "date": "2026-08-12",
+      "excerpt": "Why we spend weeks on a single shoulder seam.",
+      "image": "productHome",
+      "body": "Fit is invisible when it’s right. We chased a single shoulder line through eleven prototypes before it landed.\n\nBehind every piece is a small team and a lot of care. We’ll keep sharing the process, the people and the small decisions that rarely make the final caption.",
+      "tag": "Stories"
+    },
+    {
+      "id": "post-drop",
+      "title": "Drop Alert: The Bouclé Restock",
+      "date": "2026-08-04",
+      "excerpt": "Back by demand — the recycled bouclé cardigan returns in two new tones.",
+      "image": "productBoucle",
+      "body": "It sold out in a week last time. This restock brings a softer pink and a deep smoke, both recycled.\n\nWe’ll keep this page updated as more details land, so check back for the full picture and what it means for the season ahead.",
+      "tag": "News"
+    },
+    {
+      "id": "post-tailoring",
+      "title": "The Art Of The Relaxed Silhouette",
+      "date": "2026-07-27",
+      "excerpt": "How to wear volume without losing shape.",
+      "image": "productCardigan",
+      "body": "Volume needs an anchor. Pair an oversized knit with a close bottom and let the contrast do the work.\n\nStyled across the season, every look here is built to mix with what you already own — layer it, undo a button, and let the proportions do the rest.",
+      "tag": "Lookbook"
+    },
+    {
+      "id": "post-makers",
+      "title": "Meet The Makers: Our Knitwear Partners",
+      "date": "2026-07-19",
+      "excerpt": "The family-run mills who bring our yarn to life.",
+      "image": "productMohan",
+      "body": "We work with mills that have been turning yarn for three generations. Their hands know things machines don’t.\n\nBehind every piece is a small team and a lot of care. We’ll keep sharing the process, the people and the small decisions that rarely make the final caption.",
+      "tag": "Stories"
+    },
+    {
+      "id": "post-award",
+      "title": "Open Fashion Wins A Design Award",
+      "date": "2026-07-10",
+      "excerpt": "Recognition for our approach to circular knitwear.",
+      "image": "productHome",
+      "body": "The jury cited our reversible construction and recycled fiber program. We’re just getting started.\n\nWe’ll keep this page updated as more details land, so check back for the full picture and what it means for the season ahead.",
+      "tag": "News"
+    },
+    {
+      "id": "post-transition",
+      "title": "Lookbook: Between Seasons",
+      "date": "2026-07-02",
+      "excerpt": "Pieces that carry you from late summer into early autumn.",
+      "image": "productBoucle",
+      "body": "The best transitional pieces are the ones you reach for by instinct. Here are ours.\n\nStyled across the season, every look here is built to mix with what you already own — layer it, undo a button, and let the proportions do the rest.",
+      "tag": "Lookbook"
+    },
+    {
+      "id": "post-community",
+      "title": "Community: How You Wear It",
+      "date": "2026-06-24",
+      "excerpt": "A roundup of your best looks tagged this month.",
+      "image": "productCardigan",
+      "body": "You keep surprising us. This month’s community roundup spans four cities and every colorway.\n\nBehind every piece is a small team and a lot of care. We’ll keep sharing the process, the people and the small decisions that rarely make the final caption.",
+      "tag": "Stories"
+    },
+    {
+      "id": "post-future",
+      "title": "The Future Of Our Fibers",
+      "date": "2026-06-15",
+      "excerpt": "Where we’re headed with materials over the next two years.",
+      "image": "productMohan",
+      "body": "By next season, every knit in the line will carry at least half recycled content. Here’s the roadmap.\n\nWe’ll keep this page updated as more details land, so check back for the full picture and what it means for the season ahead.",
+      "tag": "News"
     }
   ]
 }

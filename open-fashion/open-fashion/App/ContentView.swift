@@ -14,6 +14,7 @@ struct ContentView: View {
         AppNavigation(
             isMenuOpen: showMenu,
             openMenu: { withAnimation { showMenu.toggle() } },
+            goHome: { popToRoot() },
             openSearch: { withAnimation { showMenu = false }; path.append(AppRoute.search) },
             openCart: { withAnimation { showMenu = false }; path.append(AppRoute.cart) },
             openProduct: { path.append(AppRoute.productDetail($0)) },

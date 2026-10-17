@@ -98,6 +98,7 @@ struct PostDTO: Decodable {
     let excerpt: String
     let image: String
     let body: String?
+    let tag: String?
 }
 
 struct HeroDTO: Decodable {
@@ -187,7 +188,7 @@ extension CollectionDTO {
 
 extension PostDTO {
     func toDomain() -> Post {
-        Post(id: id, title: title, date: date, excerpt: excerpt, image: image, body: body ?? "")
+        Post(id: id, title: title, date: date, excerpt: excerpt, image: image, body: body ?? "", tag: tag)
     }
 }
 

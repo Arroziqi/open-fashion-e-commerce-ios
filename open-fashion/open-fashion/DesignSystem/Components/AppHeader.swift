@@ -6,9 +6,14 @@ struct AppHeader: View {
     var onSearch: () -> Void = {}
     var onBag: () -> Void = {}
 
+    @Environment(\.appNavigation) private var navigation
+
     var body: some View {
         ZStack {
-            BrandLogo(height: 32)
+            Button(action: navigation.goHome) {
+                BrandLogo(height: 32)
+            }
+            .buttonStyle(.plain)
 
             HStack {
                 AppIconButton(

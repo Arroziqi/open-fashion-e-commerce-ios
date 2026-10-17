@@ -33,6 +33,7 @@ enum AppRoute: Hashable {
 struct AppNavigation {
     var isMenuOpen: Bool = false
     var openMenu: () -> Void = {}
+    var goHome: () -> Void = {}
     var openSearch: () -> Void = {}
     var openCart: () -> Void = {}
     var openProduct: (Product) -> Void = { _ in }

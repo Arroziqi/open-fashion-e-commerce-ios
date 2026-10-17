@@ -96,6 +96,42 @@ struct Post: Identifiable, Hashable {
     let excerpt: String
     let image: String
     let body: String
+    let tag: String?
+}
+
+extension Post {
+    private static let dateParser: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        return formatter
+    }()
+
+    private static let dateOutput: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "dd/MM/yyyy"
+        return formatter
+    }()
+
+    /// "4 days ago" within the last week, otherwise a `dd/MM/yyyy` date.
+    var uploadLabel: String {
+        guard let published = Self.dateParser.date(from: date) else { return date }
+        let days = Calendar.current.dateComponents([.day], from: published, to: Date()).day ?? 0
+        if days < 7 {
+            if days <= 0 { return "Today" }
+            return days == 1 ? "1 day ago" : "\(days) days ago"
+        }
+        return Self.dateOutput.string(from: published)
+    }
+
+    /// Body split into paragraphs on blank lines.
+    var paragraphs: [String] {
+        body
+            .components(separatedBy: "\n\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
 }
 
 // MARK: - Image source resolution

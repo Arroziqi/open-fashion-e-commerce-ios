@@ -2,7 +2,13 @@ import SwiftUI
 
 struct AppFooter: View {
     private let contactLines = ["support@openui.design", "+60 825 876", "08:00 - 22:00 - Everyday"]
-    private let links = ["About", "Contact", "Blog"]
+    private let links: [(title: String, route: AppRoute)] = [
+        ("About", .ourStory),
+        ("Contact", .contact),
+        ("Blog", .blogList)
+    ]
+
+    @Environment(\.appNavigation) private var navigation
 
     var body: some View {
         VStack(spacing: 0) {
@@ -47,10 +53,15 @@ struct AppFooter: View {
 
     private var menuRow: some View {
         HStack(spacing: 45) {
-            ForEach(links, id: \ .self) { link in
-                Text(link)
-                    .appFont(.buttonTitle)
-                    .foregroundColor(.titleActive)
+            ForEach(links, id: \.title) { link in
+                Button {
+                    navigation.openRoute(link.route)
+                } label: {
+                    Text(link.title)
+                        .appFont(.buttonTitle)
+                        .foregroundColor(.titleActive)
+                }
+                .buttonStyle(.plain)
             }
         }
         .frame(maxWidth: .infinity)

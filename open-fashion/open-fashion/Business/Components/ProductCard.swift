@@ -15,8 +15,6 @@ struct ProductCard: View {
     var onFavorite: (() -> Void)? = nil
     var onSelect: (() -> Void)? = nil
 
-    @ObservedObject private var favorites = FavoritesStore.shared
-
     var body: some View {
         Button {
             onSelect?()
@@ -211,22 +209,7 @@ struct ProductCard: View {
     }
 
     private func favoriteButton(size: CGFloat) -> some View {
-        let isFavorite = favorites.contains(product.id)
-        return Button {
-            favorites.toggle(product.id)
-            onFavorite?()
-        } label: {
-            (isFavorite ? ImageKey.heartFilled : ImageKey.heart).image
-                .renderingMode(.template)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: size, height: size)
-                .foregroundColor(isFavorite ? .primary : .iconInk)
-                .padding(4)
-                .background(Color.surface.opacity(0.7))
-                .clipShape(Circle())
-        }
-        .buttonStyle(.plain)
+        AppFavoriteButton(id: product.id, size: size, onToggle: onFavorite)
     }
 
     private var sizePills: some View {

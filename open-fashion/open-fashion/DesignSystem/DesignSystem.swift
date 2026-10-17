@@ -111,6 +111,8 @@ enum ImageKey: String, CaseIterable {
     case shoppingBag = "ShoppingBag"
     case heart = "Heart"
     case heartFilled = "HeartFilled"
+    case bookmark = "Bookmark"
+    case bookmarkFilled = "BookmarkFilled"
     case plus = "Plus"
     case close = "Close"
     case refresh = "Refresh"

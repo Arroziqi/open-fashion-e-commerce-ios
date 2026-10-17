@@ -2,82 +2,139 @@ import SwiftUI
 
 struct PostCard: View {
     enum Mode {
-        case list         // Figma Blog_List view `742:1567`
-        case grid         // Figma Blog_Grid view `746:1856`
+        case large        // Big hero image with overlaid title + bookmark
+        case detail       // Compact row: image left, title/summary right
     }
 
     let post: Post
-    var mode: Mode = .list
+    var mode: Mode = .large
     var onSelect: (() -> Void)? = nil
 
     var body: some View {
+        switch mode {
+        case .large: largeContent
+        case .detail: detailContent
+        }
+    }
+
+    // MARK: - Large
+
+    private var largeContent: some View {
+        VStack(alignment: .leading, spacing: SpacingKey.medium.rawValue) {
+            ZStack(alignment: .topTrailing) {
+                Button {
+                    onSelect?()
+                } label: {
+                    Image(post.image)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 200)
+                        .clipped()
+                        .contentShape(Rectangle())
+                        .background(Color.surfaceInput)
+                        .overlay(alignment: .bottom) {
+                            LinearGradient(
+                                colors: [.black, .black.opacity(0)],
+                                startPoint: .bottom,
+                                endPoint: .top
+                            )
+                            .frame(height: 160)
+                        }
+                        .overlay(alignment: .bottomLeading) {
+                            Text(post.title)
+                                .appFont(.subTitleLarge)
+                                .foregroundColor(.white)
+                                .multilineTextAlignment(.leading)
+                                .padding(SpacingKey.large.rawValue)
+                        }
+                }
+                .buttonStyle(.plain)
+
+                AppFavoriteButton(
+                    id: post.id,
+                    size: 16,
+                    showsBackground: false,
+                    inactiveIcon: .bookmark,
+                    activeIcon: .bookmarkFilled,
+                    inactiveColor: .white
+                )
+                .padding(SpacingKey.medium.rawValue)
+            }
+
+            HStack {
+                tagPill
+                Spacer()
+                Text(post.uploadLabel)
+                    .appFont(.bodySmall)
+                    .foregroundColor(.placeholderText)
+            }
+        }
+    }
+
+    // MARK: - Detail
+
+    private var detailContent: some View {
         Button {
             onSelect?()
         } label: {
-            switch mode {
-            case .list: listContent
-            case .grid: gridContent
+            HStack(alignment: .top, spacing: SpacingKey.medium.rawValue) {
+                Image(post.image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(width: 120, height: 155)
+                    .clipped()
+                    .contentShape(Rectangle())
+                    .background(Color.surfaceInput)
+
+                VStack(alignment: .leading, spacing: SpacingKey.small.rawValue) {
+                    Text(post.title)
+                        .appFont(.subTitleLarge)
+                        .foregroundColor(.titleActive)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+
+                    Text(post.excerpt)
+                        .appFont(.bodySmall)
+                        .foregroundColor(.labelText)
+                        .lineLimit(3)
+                        .multilineTextAlignment(.leading)
+
+                    Spacer(minLength: 0)
+
+                    Text(post.uploadLabel)
+                        .appFont(.bodySmall)
+                        .foregroundColor(.placeholderText)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .buttonStyle(.plain)
     }
 
-    private var listContent: some View {
-        HStack(alignment: .top, spacing: SpacingKey.medium.rawValue) {
-            postImage
-                .frame(width: 140, height: 180)
+    // MARK: - Parts
 
-            VStack(alignment: .leading, spacing: SpacingKey.small.rawValue) {
-                Text(post.date).appFont(.label).foregroundColor(.labelText)
-                Text(post.title)
-                    .appFont(.subTitleLarge)
-                    .foregroundColor(.titleActive)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(3)
-                Text(post.excerpt)
-                    .appFont(.bodySmall)
-                    .foregroundColor(.labelText)
-                    .lineLimit(3)
-                    .multilineTextAlignment(.leading)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+    @ViewBuilder
+    private var tagPill: some View {
+        if let tag = post.tag {
+            Text(tag)
+                .appFont(.bodySmall)
+                .foregroundColor(.placeholderText)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .overlay(Capsule().stroke(Color.borderLine, lineWidth: 1))
         }
-    }
-
-    private var gridContent: some View {
-        VStack(alignment: .leading, spacing: SpacingKey.small.rawValue) {
-            postImage
-                .frame(height: 164)
-                .frame(maxWidth: .infinity)
-
-            Text(post.date).appFont(.label).foregroundColor(.labelText)
-            Text(post.title)
-                .appFont(.subTitleLarge)
-                .foregroundColor(.titleActive)
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
-        }
-    }
-
-    private var postImage: some View {
-        Image(post.image)
-            .resizable()
-            .scaledToFill()
-            .clipped()
-            .background(Color.surfaceInput)
     }
 }
 
-#Preview("Post list") {
-    VStack {
-        PostCard(post: BlogCatalog.shared.posts[0], mode: .list)
-        Divider()
+#Preview("Post large") {
+    ScrollView {
+        PostCard(post: BlogCatalog.shared.posts[0], mode: .large)
+            .padding()
     }
-    .padding()
 }
 
-#Preview("Post grid") {
-    PostCard(post: BlogCatalog.shared.posts[0], mode: .grid)
+#Preview("Post detail") {
+    PostCard(post: BlogCatalog.shared.posts[0], mode: .detail)
         .padding()
-        .frame(width: 300)
 }
