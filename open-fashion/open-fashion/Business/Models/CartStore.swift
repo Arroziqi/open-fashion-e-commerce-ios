@@ -10,6 +10,8 @@ struct CartItem: Identifiable, Hashable {
 
 @MainActor
 final class CartStore: ObservableObject {
+    nonisolated static let shared: CartStore = MainActor.assumeIsolated { CartStore() }
+
     @Published private(set) var items: [CartItem] = []
 
     var count: Int {
@@ -38,5 +40,9 @@ final class CartStore: ObservableObject {
 
     func remove(id: UUID) {
         items.removeAll { $0.id == id }
+    }
+
+    func clear() {
+        items.removeAll()
     }
 }

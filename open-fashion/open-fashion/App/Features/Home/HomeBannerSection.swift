@@ -3,8 +3,6 @@ import SwiftUI
 /// Home hero banner — auto-advancing carousel of `Hero` slides.
 
 struct HomeBannerSection: View {
-    @Environment(\.appNavigation) private var navigation
-
     private var heroes: [Hero] {
         HeroCatalog.shared.heroes
     }
@@ -28,9 +26,7 @@ struct HomeBannerSection: View {
                 title: hero.cta,
                 tone: .glass,
                 size: .small
-            ) {
-                navigation.openCollection()
-            }
+            ) {}
             .padding(.bottom, 47)
         }
     }

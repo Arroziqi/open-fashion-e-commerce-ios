@@ -6,8 +6,6 @@ import SwiftUI
 /// - `fullBleed`: full width, no padding, height follows image aspect ratio.
 /// - `padded`: 40pt horizontal padding, height follows image aspect ratio.
 struct HomeCollectionSection: View {
-    @Environment(\.appNavigation) private var navigation
-
     @ObservedObject private var catalog = HomeCollectionCatalog.shared
 
     var body: some View {
@@ -19,20 +17,12 @@ struct HomeCollectionSection: View {
                 .padding(.bottom, SpacingKey.small.rawValue)
 
             ForEach(catalog.items) { item in
-                cell(item)
+                image(for: item)
             }
         }
         .task {
             await catalog.refetch()
         }
-    }
-
-    private func cell(_ item: HomeCollection) -> some View {
-        Button(action: navigation.openCollection) {
-            image(for: item)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(item.title)
     }
 
     @ViewBuilder

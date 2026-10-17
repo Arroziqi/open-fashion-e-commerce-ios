@@ -8,7 +8,7 @@ import SwiftUI
 struct ContentView: View {
     @State private var path = NavigationPath()
     @State private var showMenu = false
-    @StateObject private var cart = CartStore()
+    @StateObject private var cart = CartStore.shared
 
     private var navigation: AppNavigation {
         AppNavigation(
@@ -20,8 +20,6 @@ struct ContentView: View {
             openProduct: { path.append(AppRoute.productDetail($0)) },
             openProductGallery: { path.append(AppRoute.productDetailGallery($0)) },
             openCategory: { path.append(AppRoute.category(.grid)) },
-            openCollection: { path.append(AppRoute.collection) },
-            openCollectionDetail: { path.append(AppRoute.collectionDetail($0)) },
             openPost: { path.append(AppRoute.blogPost($0)) },
             openRoute: { path.append($0) }
         )
@@ -81,10 +79,6 @@ struct ContentView: View {
             BlogListView()
         case .blogPost(let post):
             BlogPostView(post: post)
-        case .collection:
-            CollectionLandingView()
-        case .collectionDetail(let collection):
-            CollectionDetailView(collection: collection)
         case .ourStory:
             OurStoryView()
         case .contact:
@@ -93,6 +87,8 @@ struct ContentView: View {
             AddAddressView()
         case .addCard:
             AddCardView()
+        case .profile:
+            ProfileView()
         case .notFound:
             NotFoundView(onBackHome: { popToRoot() })
         case .video:

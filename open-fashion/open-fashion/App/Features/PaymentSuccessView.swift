@@ -4,6 +4,9 @@ struct PaymentSuccessView: View {
     @EnvironmentObject private var cart: CartStore
     var onDone: () -> Void = {}
 
+    @State private var items: [CartItem] = []
+    @State private var total: Double = 0
+
     var body: some View {
         PageLayout(showsBack: false, showsFooter: false) {
             ScrollView {
@@ -11,7 +14,7 @@ struct PaymentSuccessView: View {
                     successBadge
 
                     VStack(spacing: SpacingKey.medium.rawValue) {
-                        Text(cart.subtotal, format: .currency(code: "USD"))
+                        Text(total, format: .currency(code: "USD"))
                             .appFont(.heroAlt)
                         Text("Payment successful")
                             .appFont(.title)
@@ -38,6 +41,13 @@ struct PaymentSuccessView: View {
                 .padding(.horizontal, SpacingKey.screenInset.rawValue)
             }
         }
+        .onAppear {
+            if items.isEmpty {
+                items = cart.items
+                total = cart.subtotal
+                cart.clear()
+            }
+        }
     }
 
     private var successBadge: some View {
@@ -58,7 +68,7 @@ struct PaymentSuccessView: View {
     private var receiptBlock: some View {
         VStack(spacing: 0) {
             VStack(spacing: SpacingKey.medium.rawValue) {
-                ForEach(cart.items) { item in
+                ForEach(items) { item in
                     CartItemRow(item: item)
                     Divider()
                 }
@@ -73,7 +83,7 @@ struct PaymentSuccessView: View {
             HStack {
                 Text("Total").appFont(.subTitle)
                 Spacer()
-                Text(cart.subtotal, format: .currency(code: "USD")).appFont(.price)
+                Text(total, format: .currency(code: "USD")).appFont(.price)
             }
             .padding()
         }

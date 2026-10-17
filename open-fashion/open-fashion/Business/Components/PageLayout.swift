@@ -18,6 +18,7 @@ struct PageLayout<Content: View>: View {
 //            }
         }
         .background(Color.background)
+        .ignoresSafeArea(edges: .bottom)
         .toolbar(.hidden, for: .navigationBar)
     }
 

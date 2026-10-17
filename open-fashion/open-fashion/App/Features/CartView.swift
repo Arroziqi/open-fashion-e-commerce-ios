@@ -48,10 +48,11 @@ struct CartView: View {
 
                 VStack(spacing: SpacingKey.large.rawValue) {
                     ForEach(cart.items) { item in
-                        CartItemRow(item: item) { newQuantity in
+                        CartItemRow(item: item, onChangeQuantity: { newQuantity in
                             cart.setQuantity(id: item.id, newQuantity)
-                        }
-                        Divider()
+                        }, onDelete: {
+                            withAnimation { cart.remove(id: item.id) }
+                        })
                     }
                 }
 

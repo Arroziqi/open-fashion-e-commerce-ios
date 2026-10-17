@@ -19,12 +19,11 @@ enum AppRoute: Hashable {
     case blogList
     case blogGrid
     case blogPost(Post)
-    case collection
-    case collectionDetail(Collection)
     case ourStory
     case contact
     case addAddress
     case addCard
+    case profile
     case notFound
     case video
     case designSystem
@@ -39,8 +38,6 @@ struct AppNavigation {
     var openProduct: (Product) -> Void = { _ in }
     var openProductGallery: (Product) -> Void = { _ in }
     var openCategory: () -> Void = {}
-    var openCollection: () -> Void = {}
-    var openCollectionDetail: (Collection) -> Void = { _ in }
     var openPost: (Post) -> Void = { _ in }
     var openRoute: (AppRoute) -> Void = { _ in }
 }

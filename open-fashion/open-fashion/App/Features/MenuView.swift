@@ -7,14 +7,13 @@ struct MenuView: View {
         ("Home", .home),
         ("Shop", .category(.grid)),
         ("New Arrival", .category(.grid)),
-        ("Collection", .collection),
         ("Our Story", .ourStory),
         ("Blog", .blogList),
         ("Contact", .contact),
     ]
 
     private let secondaryLinks: [(String, AppRoute)] = [
-        ("Design System", .designSystem),
+        ("Profile", .profile),
     ]
 
     var body: some View {

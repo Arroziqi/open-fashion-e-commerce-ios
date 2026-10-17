@@ -36,7 +36,6 @@ struct MenuDrawer<Content: View>: View {
                 menuRow("Home", .home)
                 menuRow("Shop", .category(.grid))
                 menuRow("New Arrival", .category(.grid))
-                menuRow("Collection", .collection)
                 menuRow("Our Story", .ourStory)
                 menuRow("Blog", .blogList)
                 menuRow("Contact", .contact)
@@ -48,7 +47,7 @@ struct MenuDrawer<Content: View>: View {
                 .fill(Color.dividerLine)
                 .frame(height: 1)
 
-            menuRow("Design System", .designSystem)
+            menuRow("Profile", .profile)
                 .padding(.horizontal)
                 .padding(.vertical, SpacingKey.large.rawValue)
         }

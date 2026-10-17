@@ -7,6 +7,9 @@ struct AddAddressView: View {
     @State private var city = ""
     @State private var label: String = "Home"
 
+    @ObservedObject private var profile = ProfileStore.shared
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         PageLayout(showsBack: true, onBack: back, showsFooter: false) {
             ScrollView {
@@ -23,7 +26,9 @@ struct AddAddressView: View {
 
                     saveAsRow
 
-                    AppButton(title: "Save address", tone: .primary, size: .large) {}
+                    AppButton(title: "Save address", tone: .primary, size: .large) {
+                        save()
+                    }
                 }
                 .padding(.vertical, SpacingKey.xLarge.rawValue)
                 .padding(.horizontal, SpacingKey.screenInset.rawValue)
@@ -41,6 +46,20 @@ struct AddAddressView: View {
                 }
             }
         }
+    }
+
+    private func save() {
+        guard !name.isEmpty, !address.isEmpty else { return }
+        profile.addAddress(
+            Address(
+                label: label,
+                fullName: name,
+                phone: phone,
+                line: address,
+                city: city
+            )
+        )
+        dismiss()
     }
 
     private func back() {}

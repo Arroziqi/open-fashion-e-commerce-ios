@@ -101,7 +101,13 @@ struct ProductDetailView: View {
     var addToBasketRow: some View {
         HStack(spacing: 0) {
             Button(action: addToCart) {
-                HStack {
+                HStack(spacing: SpacingKey.small.rawValue) {
+                    ImageKey.plus.image
+                        .renderingMode(.template)
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 20, height: 20)
+                        .foregroundColor(.buttonText)
                     Text("Add to basket").appFont(.buttonTitle)
                         .foregroundColor(.buttonText)
                     Spacer()

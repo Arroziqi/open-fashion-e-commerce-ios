@@ -3,6 +3,7 @@ import SwiftUI
 struct CartItemRow: View {
     let item: CartItem
     var onChangeQuantity: (Int) -> Void = { _ in }
+    var onDelete: () -> Void = {}
 
     var body: some View {
         HStack(alignment: .top, spacing: SpacingKey.medium.rawValue) {
@@ -31,7 +32,16 @@ struct CartItemRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            Spacer()
+            Button(action: onDelete) {
+                ImageKey.close.image
+                    .renderingMode(.template)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 16, height: 16)
+                    .foregroundColor(.labelText)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
         .padding(.vertical, SpacingKey.small.rawValue)
     }

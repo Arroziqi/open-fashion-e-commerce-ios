@@ -2,13 +2,6 @@ import SwiftUI
 
 struct AppFooter: View {
     private let contactLines = ["support@openui.design", "+60 825 876", "08:00 - 22:00 - Everyday"]
-    private let links: [(title: String, route: AppRoute)] = [
-        ("About", .ourStory),
-        ("Contact", .contact),
-        ("Blog", .blogList)
-    ]
-
-    @Environment(\.appNavigation) private var navigation
 
     var body: some View {
         VStack(spacing: 0) {
@@ -20,9 +13,6 @@ struct AppFooter: View {
                 .padding(.horizontal, SpacingKey.screenInset.rawValue)
 
             contactBlock
-                .padding(.top, SpacingKey.xLarge.rawValue)
-
-            menuRow
                 .padding(.top, SpacingKey.xLarge.rawValue)
                 .padding(.bottom, SpacingKey.xLarge.rawValue)
 
@@ -51,29 +41,16 @@ struct AppFooter: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var menuRow: some View {
-        HStack(spacing: 45) {
-            ForEach(links, id: \.title) { link in
-                Button {
-                    navigation.openRoute(link.route)
-                } label: {
-                    Text(link.title)
-                        .appFont(.buttonTitle)
-                        .foregroundColor(.titleActive)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .frame(maxWidth: .infinity)
-    }
-
     private var copyrightBar: some View {
         Text(" Copyright© OpenUI All Rights Reserved. ")
             .appFont(.label)
             .foregroundColor(.labelText)
             .frame(maxWidth: .infinity)
             .frame(height: 45.25)
-            .background(Color(hex: "C4C4C4"))
+            .background {
+                Color(hex: "C4C4C4")
+                    .ignoresSafeArea(edges: .bottom)
+            }
     }
 }
 
