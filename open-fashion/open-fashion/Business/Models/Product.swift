@@ -12,10 +12,12 @@ struct Product: Identifiable, Hashable {
     let ratingCount: Int?
     let isNew: Bool
     let sizes: [String]
+    let colors: [String]
     let categoryId: String?
     let gender: String?
     let description: String?
     let care: [String]
+    let descriptions: [ProductDescription]
 
     var primaryImage: String { images.first ?? imageAsset }
 
@@ -31,10 +33,12 @@ struct Product: Identifiable, Hashable {
         ratingCount: Int? = nil,
         isNew: Bool = false,
         sizes: [String] = [],
+        colors: [String] = [],
         categoryId: String? = nil,
         gender: String? = nil,
         description: String? = nil,
-        care: [String] = []
+        care: [String] = [],
+        descriptions: [ProductDescription] = []
     ) {
         self.id = id
         self.brand = brand
@@ -47,10 +51,26 @@ struct Product: Identifiable, Hashable {
         self.ratingCount = ratingCount
         self.isNew = isNew
         self.sizes = sizes
+        self.colors = colors
         self.categoryId = categoryId
         self.gender = gender
         self.description = description
         self.care = care
+        self.descriptions = descriptions
+    }
+}
+
+/// A titled description block shown on the product detail page. A product can
+/// carry several (e.g. Material / Fit / Care), each with its own body copy.
+struct ProductDescription: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let body: String
+
+    init(id: String = UUID().uuidString, title: String, body: String) {
+        self.id = id
+        self.title = title
+        self.body = body
     }
 }
 

@@ -6,6 +6,7 @@ struct ProductCard: View {
         case full
         case list
         case home
+        case homeLeading // Home grid layout with left-aligned text
         case wide        // Home "Just for You" large cards (255×390 Figma)
     }
 
@@ -35,6 +36,7 @@ struct ProductCard: View {
         case .full: fullContent
         case .list: listContent
         case .home: homeContent
+        case .homeLeading: homeLeadingContent
         case .wide: wideContent
         }
     }
@@ -145,6 +147,28 @@ struct ProductCard: View {
                     .foregroundColor(.primary)
             }
             .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var homeLeadingContent: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            fixedImage(width: 165, height: 200)
+                .overlay(alignment: .bottomTrailing) {
+                    favoriteButton(size: 16)
+                        .padding(SpacingKey.small.rawValue)
+                }
+            VStack(alignment: .leading, spacing: 6) {
+                twoLineName(
+                    .bodySmall,
+                    color: .bodyText,
+                    alignment: .leading,
+                    frameAlignment: .leading
+                )
+                Text(product.price, format: .currency(code: "USD"))
+                    .appFont(.price)
+                    .foregroundColor(.primary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 

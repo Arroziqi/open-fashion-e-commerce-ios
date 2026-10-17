@@ -103,6 +103,8 @@ VStack(alignment: .leading, spacing: SpacingKey.xxLarge.rawValue) {
             (token: .bodyLarge, label: "Reversible angora cardigan"),
             (token: .bodyMedium, label: "Reversible angora cardigan"),
             (token: .bodySmall, label: "Reversible angora cardigan"),
+            (token: .paragraph, label: "Reversible angora cardigan"),
+            (token: .note, label: "Receive early access to new arrivals"),
             (token: .label, label: "4.8 Ratings"),
             (token: .caption, label: "S M L"),
             (token: .price, label: "$120.00"),
@@ -246,6 +248,8 @@ private extension TypographyToken {
         case .bodyLarge: return 16
         case .bodyMedium: return 14
         case .bodySmall: return 12
+        case .paragraph: return 16
+        case .note: return 14
         case .label: return 12
         case .caption: return 10
         case .price: return 15

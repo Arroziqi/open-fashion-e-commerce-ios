@@ -138,6 +138,9 @@ enum ImageKey: String, CaseIterable {
     case star = "Star"
     case truck = "Truck"
     case logo = "Logo"
+    case chatMessage = "ChatMessage"
+    case addMessage = "AddMessage"
+    case twitter = "Twitter"
     case instagram = "Instagram"
     case x = "X"
     case youtube = "YouTube"
@@ -159,6 +162,8 @@ enum TypographyToken {
     case bodyLarge         // 16pt
     case bodyMedium        // 14pt
     case bodySmall         // 12pt
+    case paragraph         // 16/20 body copy
+    case note              // 14/22 relaxed body copy
     case label             // 12pt muted
     case caption           // 10pt
 
@@ -176,6 +181,8 @@ enum TypographyToken {
         case .bodyLarge:      return .custom(AppFont.tenorSans, size: 16, relativeTo: .body)
         case .bodyMedium:     return .custom(AppFont.tenorSans, size: 14, relativeTo: .body)
         case .bodySmall:      return .custom(AppFont.tenorSans, size: 12, relativeTo: .subheadline)
+        case .paragraph:      return .custom(AppFont.tenorSans, size: 16, relativeTo: .body)
+        case .note:           return .custom(AppFont.tenorSans, size: 14, relativeTo: .body)
         case .label:          return .custom(AppFont.tenorSans, size: 12, relativeTo: .subheadline)
         case .caption:        return .custom(AppFont.tenorSans, size: 10, relativeTo: .caption)
         case .price:          return .custom(AppFont.tenorSans, size: 15, relativeTo: .body)
@@ -193,6 +200,8 @@ enum TypographyToken {
         case .bodyLarge:     return UIFont(name: AppFont.tenorSans, size: 16) ?? .systemFont(ofSize: 16)
         case .bodyMedium:    return UIFont(name: AppFont.tenorSans, size: 14) ?? .systemFont(ofSize: 14)
         case .bodySmall:     return UIFont(name: AppFont.tenorSans, size: 12) ?? .systemFont(ofSize: 12)
+        case .paragraph:     return UIFont(name: AppFont.tenorSans, size: 16) ?? .systemFont(ofSize: 16)
+        case .note:          return UIFont(name: AppFont.tenorSans, size: 14) ?? .systemFont(ofSize: 14)
         case .label:         return UIFont(name: AppFont.tenorSans, size: 12) ?? .systemFont(ofSize: 12)
         case .caption:       return UIFont(name: AppFont.tenorSans, size: 10) ?? .systemFont(ofSize: 10)
         case .price:         return UIFont(name: AppFont.tenorSans, size: 15) ?? .systemFont(ofSize: 15)
@@ -210,6 +219,8 @@ enum TypographyToken {
         case .bodyLarge:     return 24
         case .bodyMedium:    return 24
         case .bodySmall:     return 18
+        case .paragraph:     return 20
+        case .note:          return 22
         case .label:         return 14
         case .caption:       return 12
         case .price:         return 24

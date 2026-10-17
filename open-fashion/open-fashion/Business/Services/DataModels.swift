@@ -63,10 +63,17 @@ struct ProductDTO: Decodable {
     let ratingCount: Int?
     let isNew: Bool?
     let sizes: [String]
+    let colors: [String]?
     let categoryId: String?
     let gender: String?
     let description: String?
     let care: [String]?
+    let descriptions: [ProductDescriptionDTO]?
+}
+
+struct ProductDescriptionDTO: Decodable {
+    let title: String
+    let body: String
 }
 
 struct CategoryDTO: Decodable {
@@ -148,10 +155,14 @@ extension ProductDTO {
             ratingCount: ratingCount,
             isNew: isNew ?? false,
             sizes: sizes,
+            colors: colors ?? [],
             categoryId: categoryId,
             gender: gender,
             description: description,
-            care: care ?? []
+            care: care ?? [],
+            descriptions: (descriptions ?? []).map {
+                ProductDescription(title: $0.title, body: $0.body)
+            }
         )
     }
 }

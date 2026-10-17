@@ -25,8 +25,28 @@
         "M",
         "L"
       ],
+      "colors": [
+        "#DD8560",
+        "#1F1F1F",
+        "#E8D5C4",
+        "#7C8B6F"
+      ],
       "categoryId": "cardigans",
       "description": "A reversible angora cardigan cut for effortless layering. Soft to the touch, endlessly wearable.",
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "70% angora wool, 30% recycled nylon. Fully reversible with a brushed inner face for warmth."
+        },
+        {
+          "title": "Fit",
+          "body": "Relaxed silhouette with dropped shoulders. Model is 178cm and wears a size M."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold, reshape and dry flat. Do not bleach or tumble dry."
+        }
+      ],
       "care": [
         "Do Not Bleach",
         "Do Not Tumble Dry",
