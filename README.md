@@ -1,8 +1,11 @@
 # Open Fashion
 
-A SwiftUI e-commerce app built **design-system-first** from the *Open Fashion* Figma UI kit. Every color, font, spacing, radius, and icon is a semantic token; every reusable widget is a self-contained component with a `#Preview`. The business screens (home, catalog, product, cart, checkout, blog, profile, …) sit on top of that system.
+> **Credit:** This app is a **code implementation only — the design is not mine.** The UI is taken from the free, publicly shared *Open Fashion* Figma community file by **OpenUI** (https://www.openui.design). All visual assets, tokens, screen layouts, and the brand itself belong to their original authors. Full credit to [OpenUI](https://www.openui.design) and the Figma community file.
 
-- **Origin:** Figma file — [Open Fashion](https://www.figma.com/design/eJf3YTsMaUWavzWW2pHV5p/Open-Fashion?node-id=104-212)
+A SwiftUI e-commerce app built **design-system-first** from that *Open Fashion* Figma UI kit. Every color, font, spacing, radius, and icon is a semantic token; every reusable widget is a self-contained component with a `#Preview`. The business screens (home, catalog, product, cart, checkout, blog, profile, …) sit on top of that system.
+
+- **Design source:** [Open Fashion Figma community file](https://www.figma.com/design/eJf3YTsMaUWavzWW2pHV5p/Open-Fashion?node-id=104-212) (free/public, by OpenUI)
+- **Author of this code:** the SwiftUI implementation, tokens, components, data mocks, and app logic are mine.
 - **Method:** Assets and values are extracted from Figma and re-exposed as Swift tokens (`ColorKey`, `ImageKey`, `TypographyToken`, `SpacingKey`, `CornerRadiusToken`).
 - **Data:** Bundled JSON mirrors a future REST backend; the app swaps providers without touching views (see `docs/BACKEND_API_SPEC.md`).
 
@@ -117,4 +120,6 @@ All fonts are SIL Open Font License (`Resources/Fonts/*-OFL.txt`).
 
 ## License
 
-Design assets derive from the Open Fashion Figma kit; fonts under SIL OFL.
+- **Design:** Not mine. All designs derive from the public *Open Fashion* Figma community file by **OpenUI** — full credit to them. Respect the original file's license/terms when reusing.
+- **Code:** The Swift implementation in this repository is written by me.
+- **Fonts:** SIL Open Font License.
