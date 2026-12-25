@@ -39,6 +39,7 @@ main::-webkit-scrollbar, .rail::-webkit-scrollbar { display: none; }
 .drawer[hidden] { display: none; }
 .drawer ul { width: 270px; background: var(--surface-bright); animation: slide .25s ease-out; overflow: auto; }
 .drawer li a { display: flex; justify-content: space-between; align-items: center; padding: 13px 16px; }
+.drawer a:focus-visible { outline-offset: -3px; }
 .drawer li a .icon { width: 16px; height: 16px; background: var(--label-text); }
 .drawer li.note { padding: 14px 16px; border-top: 1px solid var(--divider-line); color: var(--label-text); font-size: .75rem; line-height: 1.125rem; }
 @keyframes slide { from { transform: translateX(-100%); } }
