@@ -152,7 +152,7 @@ struct AppButton: View {
         switch tone {
         case .primary: return .buttonText
         case .secondary: return .titleActive
-        case .glass: return .surfaceBright
+        case .glass: return .white
         case .text: return .titleActive
         }
     }
@@ -198,7 +198,7 @@ struct AppButton: View {
 
 #Preview("Glass") {
     ZStack {
-        Image("productHome").resizable().scaledToFill()
+        Image("heroField").resizable().scaledToFill()
         VStack(spacing: SpacingKey.large.rawValue) {
             AppButton(title: "Explore Collection", tone: .glass, size: .small) {}
             AppButton(title: "Shop now", tone: .glass) {}

@@ -6,12 +6,13 @@ struct AddAddressView: View {
     @State private var address = ""
     @State private var city = ""
     @State private var label: String = "Home"
+    @State private var showsError = false
 
     @ObservedObject private var profile = ProfileStore.shared
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: false) {
+        PageLayout(showsBack: true, showsFooter: false) {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
                     AppSectionHeader(title: "Add New Address")
@@ -25,6 +26,12 @@ struct AddAddressView: View {
                     }
 
                     saveAsRow
+
+                    if showsError {
+                        Text("Enter a name, street address and city.")
+                            .appFont(.bodySmall)
+                            .foregroundColor(.primaryDark)
+                    }
 
                     AppButton(title: "Save address", tone: .primary, size: .large) {
                         save()
@@ -49,7 +56,11 @@ struct AddAddressView: View {
     }
 
     private func save() {
-        guard !name.isEmpty, !address.isEmpty else { return }
+        let required = [name, address, city].map { $0.trimmingCharacters(in: .whitespaces) }
+        guard !required.contains("") else {
+            withAnimation { showsError = true }
+            return
+        }
         profile.addAddress(
             Address(
                 label: label,
@@ -61,8 +72,6 @@ struct AddAddressView: View {
         )
         dismiss()
     }
-
-    private func back() {}
 }
 
 #Preview("Add address") {

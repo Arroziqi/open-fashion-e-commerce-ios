@@ -27,7 +27,21 @@ struct HomeCollectionSection: View {
 
     @ViewBuilder
     private func image(for item: HomeCollection) -> some View {
-        let imageView = FitWidthImageView(asset: nil, url: item.imageURL)
+        let imageView = FitWidthImageView(asset: item.imageAsset, url: item.imageURL)
+            .overlay(alignment: .bottomLeading) {
+                Text(item.title)
+                    .appFont(.title)
+                    .foregroundColor(.white)
+                    .padding(SpacingKey.large.rawValue)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(
+                        LinearGradient(
+                            colors: [.black.opacity(0.6), .black.opacity(0)],
+                            startPoint: .bottom,
+                            endPoint: .top
+                        )
+                    )
+            }
 
         switch item.layout {
         case .padded:

@@ -20,6 +20,8 @@ struct AppCarouselIndicator: View {
                     marker(at: index)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel("Slide \(index + 1) of \(count)")
+                .accessibilityAddTraits(index == current ? .isSelected : [])
             }
         }
         .frame(maxWidth: .infinity)
@@ -30,7 +32,7 @@ struct AppCarouselIndicator: View {
     private func marker(at index: Int) -> some View {
         AppDiamond(
             side: side,
-            color: .surfaceBright,
+            color: .white,
             fillOpacity: index == current ? 0.5 : 0
         )
     }

@@ -6,8 +6,12 @@ import SwiftUI
 struct HomeFollowUsSection: View {
     @ObservedObject private var catalog = SocialTileCatalog.shared
 
-    private let contactLines = ["support@openui.design", "+60 825 876", "08:00 - 22:00 - Everyday"]
-    private let links = ["About", "Contact", "Blog"]
+    private let contactLines = ["Demo store", "Orders are simulated and never shipped"]
+    private let links: [(title: String, route: AppRoute)] = [
+        ("About", .ourStory), ("Contact", .contact), ("Blog", .blogList),
+    ]
+
+    @Environment(\.appNavigation) private var navigation
 
     var body: some View {
         VStack(spacing: 0) {
@@ -62,25 +66,14 @@ struct HomeFollowUsSection: View {
 
     private func socialTile(_ tile: SocialTile) -> some View {
         ZStack(alignment: .bottom) {
-            AsyncImage(url: tile.imageURL) { phase in
-                switch phase {
-                case .success(let image):
-                    image
-                        .resizable()
+            Color.clear
+                .aspectRatio(1, contentMode: .fit)
+                .overlay {
+                    ProductImageView(asset: tile.imageAsset, url: tile.imageURL)
                         .scaledToFill()
                         .saturation(0)
-                        .aspectRatio(1, contentMode: .fit)
-                        .clipped()
-
-                case .failure:
-                    Color.surfaceInput
-                        .aspectRatio(1, contentMode: .fit)
-
-                default:
-                    Color.surfaceInput
-                        .aspectRatio(1, contentMode: .fit)
                 }
-            }
+                .clipped()
 
             VStack(spacing: 0) {
                 Spacer()
@@ -130,22 +123,27 @@ struct HomeFollowUsSection: View {
 
     private var menuRow: some View {
         HStack(spacing: 45) {
-            ForEach(links, id: \.self) { link in
-                Text(link)
-                    .appFont(.buttonTitle)
-                    .foregroundColor(.titleActive)
+            ForEach(links, id: \.title) { link in
+                Button {
+                    navigation.openRoute(link.route)
+                } label: {
+                    Text(link.title)
+                        .appFont(.buttonTitle)
+                        .foregroundColor(.titleActive)
+                }
+                .buttonStyle(.plain)
             }
         }
         .frame(maxWidth: .infinity)
     }
 
     private var copyrightBar: some View {
-        Text(" Copyright© OpenUI All Rights Reserved. ")
+        Text("UI kit design by OpenUI")
             .appFont(.label)
             .foregroundColor(.labelText)
             .frame(maxWidth: .infinity)
             .frame(height: 45.25)
-            .background(Color(hex: "C4C4C4"))
+            .background(Color.borderLine)
     }
 }
 

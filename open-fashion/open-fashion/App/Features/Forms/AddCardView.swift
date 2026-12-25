@@ -2,11 +2,13 @@ import SwiftUI
 
 /// Figma `728:2098` (normal) + `839:3395` (Enter Name state) as ONE screen with a state.
 struct AddCardView: View {
-    @State private var cardNumber = ""
-    @State private var expiry = ""
-    @State private var cvv = ""
-    @State private var cardName = ""
+    @State private var cardNumber = "4242 4242 4242 4242"
+    @State private var expiry = "12/34"
+    @State private var cvv = "123"
+    @State private var cardName = "Demo Shopper"
     @State private var mode: CardMode = .numberOnly
+
+    @Environment(\.dismiss) private var dismiss
 
     enum CardMode {
         case numberOnly
@@ -14,12 +16,17 @@ struct AddCardView: View {
     }
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: false) {
+        PageLayout(showsBack: true, showsFooter: false) {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
                     AppSectionHeader(title: "Add New Card")
 
                     cardPlaceholder
+
+                    Text("Demo build: the fields hold a test card and can't be edited. Never enter a real card here.")
+                        .appFont(.bodySmall)
+                        .foregroundColor(.labelText)
+                        .fixedSize(horizontal: false, vertical: true)
 
                     modeToggle
 
@@ -39,8 +46,9 @@ struct AddCardView: View {
                                 .keyboardType(.numberPad)
                         }
                     }
+                    .disabled(true)
 
-                    AppButton(title: "Add card", tone: .primary, size: .large) {}
+                    AppButton(title: "Use demo card", tone: .primary, size: .large) { dismiss() }
                 }
                 .padding(.vertical, SpacingKey.xLarge.rawValue)
                 .padding(.horizontal, SpacingKey.screenInset.rawValue)
@@ -75,8 +83,6 @@ struct AddCardView: View {
             Spacer()
         }
     }
-
-    private func back() {}
 }
 
 private extension View {

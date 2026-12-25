@@ -3,6 +3,8 @@ import SwiftUI
 /// Home hero banner — auto-advancing carousel of `Hero` slides.
 
 struct HomeBannerSection: View {
+    @Environment(\.appNavigation) private var navigation
+
     private var heroes: [Hero] {
         HeroCatalog.shared.heroes
     }
@@ -17,16 +19,33 @@ struct HomeBannerSection: View {
     private func slide(_ hero: Hero) -> some View {
         ZStack(alignment: .bottom) {
             FitWidthImageView(
-                asset: hero.imageAsset ?? "productHome",
+                asset: hero.imageAsset ?? "heroField",
                 url: hero.imageURL,
                 placeholderRatio: Self.bannerRatio
             )
+
+            LinearGradient(
+                colors: [.black.opacity(0.45), .black.opacity(0)],
+                startPoint: .bottom,
+                endPoint: .center
+            )
+
+            Text(hero.title)
+                .appFont(.heroAlt)
+                .foregroundColor(.white)
+                .multilineTextAlignment(.leading)
+                .minimumScaleFactor(0.7)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, SpacingKey.xLarge.rawValue)
+                .padding(.bottom, 116)
 
             AppButton(
                 title: hero.cta,
                 tone: .glass,
                 size: .small
-            ) {}
+            ) {
+                navigation.openCategory()
+            }
             .padding(.bottom, 47)
         }
     }

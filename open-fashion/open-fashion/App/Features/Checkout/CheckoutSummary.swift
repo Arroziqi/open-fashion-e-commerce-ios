@@ -15,7 +15,7 @@ extension CheckoutView {
                             .foregroundColor(.labelText)
                             .lineLimit(1)
                         Spacer()
-                        Text(item.product.price * Double(item.quantity), format: .currency(code: "USD"))
+                        Text(item.lineTotal, format: .currency(code: "USD"))
                             .appFont(.bodySmall)
                     }
                 }
@@ -24,12 +24,12 @@ extension CheckoutView {
             Divider()
 
             VStack(spacing: SpacingKey.medium.rawValue) {
-                totalRow("Subtotal", amount: subtotal)
-                totalRow("Delivery", amount: deliveryCost)
-                if discount > 0 {
-                    totalRow("Discount", amount: -discount)
+                totalRow("Subtotal", amount: pricing.subtotal)
+                totalRow("Delivery", amount: pricing.deliveryCost)
+                if pricing.discount > 0 {
+                    totalRow("Discount", amount: -pricing.discount)
                 }
-                totalRow("Total", amount: total, emphasized: true)
+                totalRow("Total", amount: pricing.total, emphasized: true)
             }
         }
     }

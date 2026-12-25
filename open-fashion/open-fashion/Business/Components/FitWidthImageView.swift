@@ -19,7 +19,7 @@ struct FitWidthImageView: View {
         Color.clear
             .aspectRatio(placeholderRatio, contentMode: .fit)
             .background {
-                AppShimmer()
+                if image == nil { AppShimmer() }
             }
             .overlay {
                 if let image {
@@ -47,14 +47,6 @@ struct FitWidthImageView: View {
     }
 }
 
-#Preview("Remote") {
-    FitWidthImageView(
-        asset: nil,
-        url: URL(string: "https://res.cloudinary.com/xqzqlvwv/image/upload/v1790430860/Banner.png"),
-        placeholderRatio: 375 / 600
-    )
-}
-
 #Preview("Local fallback") {
-    FitWidthImageView(asset: "productCardigan", url: nil)
+    FitWidthImageView(asset: "knitRust", url: nil)
 }

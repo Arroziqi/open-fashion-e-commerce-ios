@@ -70,9 +70,12 @@ struct ContentView: View {
         case .productDetailGallery(let product):
             ProductDetailView(product: product, layout: .gallery)
         case .checkout:
-            CheckoutView(onPay: { path.append(AppRoute.paymentSuccess) })
-        case .paymentSuccess:
-            PaymentSuccessView(onDone: { popToRoot() })
+            CheckoutView(onPay: { receipt in
+                // Replace the stack so going back never returns to a paid checkout.
+                path = NavigationPath([AppRoute.paymentSuccess(receipt)])
+            })
+        case .paymentSuccess(let receipt):
+            PaymentSuccessView(receipt: receipt, onDone: { popToRoot() })
         case .blogList:
             BlogListView()
         case .blogGrid:

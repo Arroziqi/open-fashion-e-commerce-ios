@@ -6,8 +6,19 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXContainerItemProxy section */
+		A1FA57003064000000000007 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B4B02D093063B2150009E9EB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B4B02D103063B2150009E9EB;
+			remoteInfo = "open-fashion";
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		B4B02D113063B2150009E9EB /* open-fashion.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "open-fashion.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1FA57003064000000000003 /* open-fashionTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "open-fashionTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -16,10 +27,22 @@
 			path = "open-fashion";
 			sourceTree = "<group>";
 		};
+		A1FA57003064000000000002 /* open-fashionTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "open-fashionTests";
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		B4B02D0E3063B2150009E9EB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1FA57003064000000000005 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -33,6 +56,7 @@
 			isa = PBXGroup;
 			children = (
 				B4B02D133063B2150009E9EB /* open-fashion */,
+				A1FA57003064000000000002 /* open-fashionTests */,
 				B4B02D123063B2150009E9EB /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +65,7 @@
 			isa = PBXGroup;
 			children = (
 				B4B02D113063B2150009E9EB /* open-fashion.app */,
+				A1FA57003064000000000003 /* open-fashionTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -70,6 +95,29 @@
 			productReference = B4B02D113063B2150009E9EB /* open-fashion.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A1FA57003064000000000001 /* open-fashionTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1FA57003064000000000009 /* Build configuration list for PBXNativeTarget "open-fashionTests" */;
+			buildPhases = (
+				A1FA57003064000000000004 /* Sources */,
+				A1FA57003064000000000005 /* Frameworks */,
+				A1FA57003064000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1FA57003064000000000008 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A1FA57003064000000000002 /* open-fashionTests */,
+			);
+			name = "open-fashionTests";
+			packageProductDependencies = (
+			);
+			productName = "open-fashionTests";
+			productReference = A1FA57003064000000000003 /* open-fashionTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -82,6 +130,10 @@
 				TargetAttributes = {
 					B4B02D103063B2150009E9EB = {
 						CreatedOnToolsVersion = 26.3;
+					};
+					A1FA57003064000000000001 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = B4B02D103063B2150009E9EB;
 					};
 				};
 			};
@@ -100,12 +152,20 @@
 			projectRoot = "";
 			targets = (
 				B4B02D103063B2150009E9EB /* open-fashion */,
+				A1FA57003064000000000001 /* open-fashionTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		B4B02D0F3063B2150009E9EB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1FA57003064000000000006 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +182,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1FA57003064000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1FA57003064000000000008 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B4B02D103063B2150009E9EB /* open-fashion */;
+			targetProxy = A1FA57003064000000000007 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		B4B02D1C3063B2170009E9EB /* Debug */ = {
@@ -177,7 +252,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
@@ -234,7 +309,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
@@ -306,6 +381,38 @@
 			};
 			name = Release;
 		};
+		A1FA5700306400000000000A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ozi.open-fashionTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/open-fashion.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/open-fashion";
+			};
+			name = Debug;
+		};
+		A1FA5700306400000000000B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ozi.open-fashionTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/open-fashion.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/open-fashion";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -323,6 +430,15 @@
 			buildConfigurations = (
 				B4B02D1F3063B2170009E9EB /* Debug */,
 				B4B02D203063B2170009E9EB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1FA57003064000000000009 /* Build configuration list for PBXNativeTarget "open-fashionTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1FA5700306400000000000A /* Debug */,
+				A1FA5700306400000000000B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

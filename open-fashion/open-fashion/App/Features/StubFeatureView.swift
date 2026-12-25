@@ -7,7 +7,7 @@ struct StubFeatureView: View {
     var note: String = "Not implemented yet — see docs/BUSINESS_DESIGN.md"
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: false) {
+        PageLayout(showsBack: true, showsFooter: false) {
             VStack(spacing: SpacingKey.medium.rawValue) {
                 Spacer()
                 Text(title).appFont(.title)
@@ -21,15 +21,13 @@ struct StubFeatureView: View {
             .frame(maxWidth: .infinity)
         }
     }
-
-    private func back() {}
 }
 
 struct NotFoundView: View {
     var onBackHome: () -> Void = {}
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             VStack(spacing: SpacingKey.medium.rawValue) {
                 Spacer()
                 Text("404").appFont(.heroAlt)
@@ -48,8 +46,6 @@ struct NotFoundView: View {
             .frame(maxWidth: .infinity)
         }
     }
-
-    private func back() {}
 }
 
 #Preview("Stub") {

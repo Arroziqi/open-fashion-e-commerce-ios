@@ -2,17 +2,17 @@
   "heroes": [
     {
       "id": "hero-home",
-      "title": "Luxury & Fashion Accessories",
+      "title": "Luxury\nFashion\n& Accessories",
       "cta": "Explore Collection",
-      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1790430860/Banner.png",
-      "imageAsset": "productHome"
+      "imageUrl": null,
+      "imageAsset": "heroField"
     },
     {
       "id": "hero-home-2",
-      "title": "Autumn Collection",
+      "title": "The\nAutumn\nCollection",
       "cta": "Shop the Look",
-      "imageUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1790567505/Group_269_1.png",
-      "imageAsset": "productBoucle"
+      "imageUrl": null,
+      "imageAsset": "heroTiered"
     }
   ]
 }

@@ -300,7 +300,7 @@ Updated on the phase-1 iteration.
 | Video full screen | ⏳ stub | `StubFeatureView` |
 | Design System catalog (from Menu) | ✅ | `AppRoute.designSystem` → `DesignSystemPreview` |
 
-**Phase 1 sample products:** 4 photo assets exported from Figma fills (`Assets.xcassets/Images/productCardigan/productMohan/productBoucle/productHome`) + 6 `ProductSamples`. These are **placeholder content** — replace with real catalog data later.
+**Sample products:** photos are CC0 replacements for the Figma ones, listed in `docs/IMAGE_CREDITS.md`. Names and prices are made up.
 
 **Known deviations to revisit:** *(resolved in iteration 2)*
 - ~~Menu is a pushed list~~ → **slide-in drawer** (`App/MenuDrawer.swift`), dimmed backdrop, closes on outside tap.

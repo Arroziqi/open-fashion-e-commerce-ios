@@ -1,24 +1,330 @@
 {
-  "meta": {
-    "count": 27
-  },
   "products": [
     {
-      "id": "cardigan-angora",
-      "gender": "Women",
-      "brand": "lamerei",
-      "name": "Reversible angora cardigan",
-      "price": 120.0,
+      "id": "knit-rust-cable",
+      "brand": "OF Atelier",
+      "name": "Rust cable knit jumper",
+      "price": 120,
       "currency": "USD",
-      "image": "productCardigan",
+      "image": "knitRust",
       "images": [
-        "productCardigan",
-        "productBoucle",
-        "productHome"
+        "knitRust"
       ],
-      "tag": "21WN",
-      "rating": 4.8,
-      "ratingCount": 128,
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#A8471F",
+        "#E8D5C4"
+      ],
+      "categoryId": "knitwear",
+      "gender": "Women",
+      "description": "Chunky knit with ribbed cuffs and hem.",
+      "care": [
+        "Hand wash cold and dry flat."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Chunky knit with ribbed cuffs and hem."
+        },
+        {
+          "title": "Fit",
+          "body": "Relaxed fit. Size down for a closer look."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold and dry flat."
+        }
+      ]
+    },
+    {
+      "id": "jacket-shearling",
+      "brand": "OF Studio",
+      "name": "Shearling collar suede jacket",
+      "price": 210,
+      "currency": "USD",
+      "image": "jacketShearling",
+      "images": [
+        "jacketShearling",
+        "jacketShearlingAlt"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#A6652E",
+        "#2B2622"
+      ],
+      "categoryId": "jackets",
+      "gender": "Women",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "knit-cream",
+      "brand": "OF Basics",
+      "name": "Cream everyday knit",
+      "price": 89,
+      "currency": "USD",
+      "image": "knitCream",
+      "images": [
+        "knitCream"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": false,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#D9D0C7",
+        "#555555"
+      ],
+      "categoryId": "knitwear",
+      "gender": "Women",
+      "description": "Chunky knit with ribbed cuffs and hem.",
+      "care": [
+        "Hand wash cold and dry flat."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Chunky knit with ribbed cuffs and hem."
+        },
+        {
+          "title": "Fit",
+          "body": "Relaxed fit. Size down for a closer look."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold and dry flat."
+        }
+      ]
+    },
+    {
+      "id": "suit-navy",
+      "brand": "OF Atelier",
+      "name": "Navy two-button suit jacket",
+      "price": 240,
+      "currency": "USD",
+      "image": "suitNavy",
+      "images": [
+        "suitNavy"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": false,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#1F3B8A",
+        "#1F1F1F"
+      ],
+      "categoryId": "jackets",
+      "gender": "Men",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "jacket-tweed",
+      "brand": "OF Atelier",
+      "name": "Herringbone tweed jacket",
+      "price": 195,
+      "currency": "USD",
+      "image": "jacketTweed",
+      "images": [
+        "jacketTweed"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": false,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#6B6255",
+        "#333333"
+      ],
+      "categoryId": "jackets",
+      "gender": "Men",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "coat-mustard",
+      "brand": "OF Studio",
+      "name": "Mustard pleat-back coat",
+      "price": 175,
+      "currency": "USD",
+      "image": "coatMustard",
+      "images": [
+        "coatMustard"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": false,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#E0A019",
+        "#1F1F1F"
+      ],
+      "categoryId": "jackets",
+      "gender": "Women",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "na-dress-blush-maxi",
+      "brand": "OF Atelier",
+      "name": "Blush print maxi dress",
+      "price": 165,
+      "currency": "USD",
+      "image": "dressBlush",
+      "images": [
+        "dressBlush"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#D9A79C"
+      ],
+      "categoryId": "Dress",
+      "gender": "Women",
+      "description": "Woven fabric with a soft drape, partly lined.",
+      "care": [
+        "Hand wash cold. Do not tumble dry."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Woven fabric with a soft drape, partly lined."
+        },
+        {
+          "title": "Fit",
+          "body": "Easy through the skirt. Take your usual size."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold. Do not tumble dry."
+        }
+      ]
+    },
+    {
+      "id": "na-dress-tiered",
+      "brand": "OF Atelier",
+      "name": "Cream tiered maxi dress",
+      "price": 189,
+      "currency": "USD",
+      "image": "dressTiered",
+      "images": [
+        "dressTiered"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "S",
@@ -26,239 +332,567 @@
         "L"
       ],
       "colors": [
-        "#DD8560",
-        "#1F1F1F",
-        "#E8D5C4",
-        "#7C8B6F"
+        "#E8D5B5"
       ],
-      "categoryId": "cardigans",
-      "description": "A reversible angora cardigan cut for effortless layering. Soft to the touch, endlessly wearable.",
+      "categoryId": "Dress",
+      "gender": "Women",
+      "description": "Woven fabric with a soft drape, partly lined.",
+      "care": [
+        "Hand wash cold. Do not tumble dry."
+      ],
       "descriptions": [
         {
           "title": "Material",
-          "body": "70% angora wool, 30% recycled nylon. Fully reversible with a brushed inner face for warmth."
+          "body": "Woven fabric with a soft drape, partly lined."
         },
         {
           "title": "Fit",
-          "body": "Relaxed silhouette with dropped shoulders. Model is 178cm and wears a size M."
+          "body": "Easy through the skirt. Take your usual size."
         },
         {
           "title": "Care",
-          "body": "Hand wash cold, reshape and dry flat. Do not bleach or tumble dry."
+          "body": "Hand wash cold. Do not tumble dry."
         }
-      ],
-      "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
       ]
     },
     {
-      "id": "boucle-pink",
+      "id": "na-dress-emerald",
+      "brand": "OF Studio",
+      "name": "Emerald swing dress",
+      "price": 149,
+      "currency": "USD",
+      "image": "dressEmerald",
+      "images": [
+        "dressEmerald"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#0F6B4F"
+      ],
+      "categoryId": "Dress",
       "gender": "Women",
-      "brand": "MOHAN",
-      "name": "Recycle Boucle Knit Cardigan Pink",
-      "price": 120.0,
-      "currency": "USD",
-      "image": "productMohan",
-      "images": [
-        "productMohan",
-        "productCardigan"
-      ],
-      "tag": null,
-      "rating": 4.6,
-      "ratingCount": 84,
-      "isNew": false,
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "cardigans",
-      "description": "Recycled boucle knit with a soft pink finish. A modern wardrobe classic.",
+      "description": "Woven fabric with a soft drape, partly lined.",
       "care": [
-        "Do Not Wash",
-        "Do Not Tumble Dry"
+        "Hand wash cold. Do not tumble dry."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Woven fabric with a soft drape, partly lined."
+        },
+        {
+          "title": "Fit",
+          "body": "Easy through the skirt. Take your usual size."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold. Do not tumble dry."
+        }
       ]
     },
     {
-      "id": "boucle-nude",
+      "id": "na-dress-trench",
+      "brand": "OF Studio",
+      "name": "Belted trench dress",
+      "price": 135,
+      "currency": "USD",
+      "image": "dressTrench",
+      "images": [
+        "dressTrench"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#8C7468"
+      ],
+      "categoryId": "Dress",
       "gender": "Women",
-      "brand": "lamerei",
-      "name": "Reversible angora cardigan",
-      "price": 89.0,
-      "currency": "USD",
-      "image": "productBoucle",
-      "images": [
-        "productBoucle",
-        "productHome"
+      "description": "Woven fabric with a soft drape, partly lined.",
+      "care": [
+        "Hand wash cold. Do not tumble dry."
       ],
-      "tag": "21WN",
-      "rating": 4.9,
-      "ratingCount": 210,
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Woven fabric with a soft drape, partly lined."
+        },
+        {
+          "title": "Fit",
+          "body": "Easy through the skirt. Take your usual size."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold. Do not tumble dry."
+        }
+      ]
+    },
+    {
+      "id": "na-dress-orange",
+      "brand": "OF Basics",
+      "name": "Burnt orange sundress",
+      "price": 99,
+      "currency": "USD",
+      "image": "dressOrange",
+      "images": [
+        "dressOrange"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "XS",
         "S",
-        "M"
+        "M",
+        "L"
       ],
-      "categoryId": "cardigans",
-      "description": "Lightweight reversible knit with a delicate hand feel and a clean silhouette.",
+      "colors": [
+        "#D9531E"
+      ],
+      "categoryId": "Dress",
+      "gender": "Women",
+      "description": "Woven fabric with a soft drape, partly lined.",
       "care": [
-        "Do Not Bleach",
-        "Iron Low Temperature"
+        "Hand wash cold. Do not tumble dry."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Woven fabric with a soft drape, partly lined."
+        },
+        {
+          "title": "Fit",
+          "body": "Easy through the skirt. Take your usual size."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold. Do not tumble dry."
+        }
       ]
     },
     {
-      "id": "knit-cropped",
+      "id": "na-dress-floral",
+      "brand": "OF Basics",
+      "name": "Navy floral tea dress",
+      "price": 119,
+      "currency": "USD",
+      "image": "dressFloral",
+      "images": [
+        "dressFloral"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#1E2A52"
+      ],
+      "categoryId": "Dress",
+      "gender": "Women",
+      "description": "Woven fabric with a soft drape, partly lined.",
+      "care": [
+        "Hand wash cold. Do not tumble dry."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Woven fabric with a soft drape, partly lined."
+        },
+        {
+          "title": "Fit",
+          "body": "Easy through the skirt. Take your usual size."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold. Do not tumble dry."
+        }
+      ]
+    },
+    {
+      "id": "na-dress-knit",
+      "brand": "OF Studio",
+      "name": "Charcoal knit dress",
+      "price": 128,
+      "currency": "USD",
+      "image": "dressKnit",
+      "images": [
+        "dressKnit"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#4A524E"
+      ],
+      "categoryId": "Dress",
+      "gender": "Women",
+      "description": "Chunky knit with ribbed cuffs and hem.",
+      "care": [
+        "Hand wash cold and dry flat."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Chunky knit with ribbed cuffs and hem."
+        },
+        {
+          "title": "Fit",
+          "body": "Relaxed fit. Size down for a closer look."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold and dry flat."
+        }
+      ]
+    },
+    {
+      "id": "na-apparel-field",
+      "brand": "OF Atelier",
+      "name": "Oversized field jacket",
+      "price": 220,
+      "currency": "USD",
+      "image": "jacketField",
+      "images": [
+        "jacketField"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#1F4247"
+      ],
+      "categoryId": "Apparel",
+      "gender": "Women",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "na-apparel-denim",
+      "brand": "OF Basics",
+      "name": "Light wash denim jacket",
+      "price": 145,
+      "currency": "USD",
+      "image": "jacketDenim",
+      "images": [
+        "jacketDenim",
+        "jacketDenimAlt"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#8DB4D6"
+      ],
+      "categoryId": "Apparel",
+      "gender": "Women",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "na-apparel-blush-coat",
+      "brand": "OF Atelier",
+      "name": "Two-tone wool coat",
+      "price": 230,
+      "currency": "USD",
+      "image": "coatBlush",
+      "images": [
+        "coatBlush"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#C98F98"
+      ],
+      "categoryId": "Apparel",
+      "gender": "Women",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "na-apparel-magenta",
+      "brand": "OF Studio",
+      "name": "Orchid belted coat",
+      "price": 198,
+      "currency": "USD",
+      "image": "coatMagenta",
+      "images": [
+        "coatMagenta"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "#B24C8F"
+      ],
+      "categoryId": "Apparel",
+      "gender": "Women",
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "na-apparel-chino",
+      "brand": "OF Basics",
+      "name": "Tapered chino trousers",
+      "price": 78,
+      "currency": "USD",
+      "image": "trousersChino",
+      "images": [
+        "trousersChino"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#9A8A6A"
+      ],
+      "categoryId": "Apparel",
       "gender": "Men",
-      "brand": "MOHAN",
-      "name": "Boucle knit cardigan",
-      "price": 150.0,
+      "description": "Midweight cloth with a clean inside finish.",
+      "care": [
+        "Follow the garment label. Cool iron if needed."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Midweight cloth with a clean inside finish."
+        },
+        {
+          "title": "Fit",
+          "body": "Regular fit with room for a layer underneath."
+        },
+        {
+          "title": "Care",
+          "body": "Follow the garment label. Cool iron if needed."
+        }
+      ]
+    },
+    {
+      "id": "na-apparel-red-knit",
+      "brand": "OF Studio",
+      "name": "Scarlet cable jumper",
+      "price": 112,
       "currency": "USD",
-      "image": "productHome",
+      "image": "knitRed",
       "images": [
-        "productHome",
-        "productMohan",
-        "productBoucle"
+        "knitRed"
       ],
       "tag": null,
-      "rating": 4.7,
-      "ratingCount": 56,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
+        "S",
         "M",
         "L",
         "XL"
       ],
-      "categoryId": "knitwear",
-      "description": "A cropped boucle knit for sharp tailoring vibes. Structured yet soft.",
+      "colors": [
+        "#D0101A"
+      ],
+      "categoryId": "Apparel",
+      "gender": "Women",
+      "description": "Chunky knit with ribbed cuffs and hem.",
       "care": [
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
+        "Hand wash cold and dry flat."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Chunky knit with ribbed cuffs and hem."
+        },
+        {
+          "title": "Fit",
+          "body": "Relaxed fit. Size down for a closer look."
+        },
+        {
+          "title": "Care",
+          "body": "Hand wash cold and dry flat."
+        }
       ]
     },
     {
-      "id": "cardigan-angora-2",
+      "id": "na-tshirt-striped",
+      "brand": "OF Basics",
+      "name": "Striped crew tee",
+      "price": 39,
+      "currency": "USD",
+      "image": "teeStriped",
+      "images": [
+        "teeStriped"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "#E8E0CF",
+        "#1F1F1F"
+      ],
+      "categoryId": "Tshirt",
       "gender": "Men",
-      "brand": "lamerei",
-      "name": "Angora knit blazer",
-      "price": 210.0,
-      "currency": "USD",
-      "image": "productCardigan",
-      "images": [
-        "productCardigan",
-        "productBoucle"
-      ],
-      "tag": "22SS",
-      "rating": 4.5,
-      "ratingCount": 41,
-      "isNew": false,
-      "sizes": [
-        "S",
-        "M"
-      ],
-      "categoryId": "jackets",
-      "description": "A refined knit blazer in cushioned angora \u2014 the elevated everyday layer.",
+      "description": "Soft cotton jersey.",
       "care": [
-        "Do Not Wash",
-        "Do Not Bleach"
+        "Machine wash cold with similar colors."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Soft cotton jersey."
+        },
+        {
+          "title": "Fit",
+          "body": "Straight fit through the body."
+        },
+        {
+          "title": "Care",
+          "body": "Machine wash cold with similar colors."
+        }
       ]
     },
     {
-      "id": "boucle-smokey",
-      "gender": "Kids",
-      "brand": "MOHAN",
-      "name": "Smoky boucle jacket",
-      "price": 175.0,
+      "id": "na-tshirt-white",
+      "brand": "OF Basics",
+      "name": "Heavyweight white tee",
+      "price": 35,
       "currency": "USD",
-      "image": "productMohan",
+      "image": "teeWhite",
       "images": [
-        "productMohan",
-        "productHome"
+        "teeWhite"
       ],
       "tag": null,
-      "rating": 4.4,
-      "ratingCount": 33,
-      "isNew": false,
-      "sizes": [
-        "M",
-        "L"
-      ],
-      "categoryId": "jackets",
-      "description": "Smoky-grey boucle jacket that dresses up any look with zero effort.",
-      "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry"
-      ]
-    },
-    {
-      "id": "na-dress-silk-slip",
-      "brand": "lamerei",
-      "name": "Silk slip dress",
-      "price": 149.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-17.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-17.png"
-      ],
-      "tag": "22SS",
-      "rating": 4.8,
-      "ratingCount": 132,
-      "isNew": true,
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Dress",
-      "description": "A fluid silk slip dress with a bias cut that skims the body. Meant for warm evenings and easy layering.",
-      "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-dress-wrap-midi",
-      "brand": "MOHAN",
-      "name": "Wrap midi dress",
-      "price": 135.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-10.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880542/Rectangle_344-10.png"
-      ],
-      "tag": null,
-      "rating": 4.7,
-      "ratingCount": 88,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Dress",
-      "description": "A wrap midi dress with a self-tie waist and a softly draped skirt.",
-      "care": [
-        "Do Not Wash",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-dress-linen-shirt",
-      "brand": "lamerei",
-      "name": "Linen shirt dress",
-      "price": 128.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880541/Rectangle_344-16.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880541/Rectangle_344-16.png"
-      ],
-      "tag": "21WN",
-      "rating": 4.6,
-      "ratingCount": 64,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "S",
@@ -266,26 +900,43 @@
         "L",
         "XL"
       ],
-      "categoryId": "Dress",
-      "description": "Breathable linen shirt dress with a relaxed collar and rolled cuffs.",
+      "colors": [
+        "#FFFFFF"
+      ],
+      "categoryId": "Tshirt",
+      "gender": "Men",
+      "description": "Soft cotton jersey.",
       "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry"
+        "Machine wash cold with similar colors."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Soft cotton jersey."
+        },
+        {
+          "title": "Fit",
+          "body": "Straight fit through the body."
+        },
+        {
+          "title": "Care",
+          "body": "Machine wash cold with similar colors."
+        }
       ]
     },
     {
-      "id": "na-dress-pleated-maxi",
-      "brand": "SIB",
-      "name": "Pleated maxi dress",
-      "price": 165.0,
+      "id": "na-tshirt-rib",
+      "brand": "OF Studio",
+      "name": "Ribbed ringer tee",
+      "price": 58,
       "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-11.png",
+      "image": "poloRib",
       "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-11.png"
+        "poloRib"
       ],
       "tag": null,
-      "rating": 4.9,
-      "ratingCount": 201,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "XS",
@@ -293,454 +944,321 @@
         "M",
         "L"
       ],
-      "categoryId": "Dress",
-      "description": "Fine pleats give this maxi dress a liquid movement from waist to hem.",
-      "care": [
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-dress-satin-evening",
-      "brand": "lamerei",
-      "name": "Satin evening dress",
-      "price": 189.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-14.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880540/Rectangle_344-14.png"
-      ],
-      "tag": "22SS",
-      "rating": 4.8,
-      "ratingCount": 97,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Dress",
-      "description": "Liquid satin evening dress with a clean neckline and a sculpted waist.",
-      "care": [
-        "Do Not Bleach",
-        "Do Not Wash"
-      ]
-    },
-    {
-      "id": "na-dress-knit-bodycon",
-      "brand": "MOHAN",
-      "name": "Knit bodycon dress",
-      "price": 99.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880539/Rectangle_344-15.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880539/Rectangle_344-15.png"
-      ],
-      "tag": null,
-      "rating": 4.5,
-      "ratingCount": 52,
-      "isNew": true,
-      "sizes": [
-        "XS",
-        "S",
-        "M"
-      ],
-      "categoryId": "Dress",
-      "description": "A body-skimming rib knit dress that moves with you.",
-      "care": [
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-dress-floral-summer",
-      "brand": "SIB",
-      "name": "Floral summer dress",
-      "price": 119.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-13.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-13.png"
-      ],
-      "tag": "21WN",
-      "rating": 4.7,
-      "ratingCount": 143,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Dress",
-      "description": "Airy summer dress in a delicate floral print with a gathered waist.",
-      "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry"
-      ]
-    },
-    {
-      "id": "na-dress-tiered-cotton",
-      "brand": "lamerei",
-      "name": "Tiered cotton dress",
-      "price": 139.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-12.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880537/Rectangle_344-12.png"
-      ],
-      "tag": null,
-      "rating": 4.6,
-      "ratingCount": 76,
-      "isNew": true,
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Dress",
-      "description": "Tiered cotton dress with a breezy silhouette and a soft voluminous hem.",
-      "care": [
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-apparel-wool-blazer",
-      "brand": "lamerei",
-      "name": "Oversized wool blazer",
-      "price": 220.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880666/Rectangle_344-9.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880666/Rectangle_344-9.png"
-      ],
-      "tag": "22SS",
-      "rating": 4.9,
-      "ratingCount": 118,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Apparel",
-      "description": "An oversized wool blazer with strong shoulders and a relaxed drape.",
-      "care": [
-        "Do Not bleach",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-apparel-denim-jacket",
-      "brand": "MOHAN",
-      "name": "Cropped denim jacket",
-      "price": 145.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880664/Rectangle_344-7.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880664/Rectangle_344-7.png"
-      ],
-      "tag": null,
-      "rating": 4.7,
-      "ratingCount": 95,
-      "isNew": true,
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Apparel",
-      "description": "A cropped denim jacket with a boxy fit and raw-edge hem.",
-      "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry"
-      ]
-    },
-    {
-      "id": "na-apparel-tailored-trousers",
-      "brand": "lamerei",
-      "name": "Tailored trousers",
-      "price": 130.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880663/Rectangle_344-4.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880663/Rectangle_344-4.png"
-      ],
-      "tag": "21WN",
-      "rating": 4.8,
-      "ratingCount": 134,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "categoryId": "Apparel",
-      "description": "High-waisted tailored trousers with a clean, straight leg.",
-      "care": [
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-apparel-ribbed-top",
-      "brand": "SIB",
-      "name": "Ribbed knit top",
-      "price": 75.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880662/Rectangle_344-2.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880662/Rectangle_344-2.png"
-      ],
-      "tag": null,
-      "rating": 4.5,
-      "ratingCount": 61,
-      "isNew": true,
-      "sizes": [
-        "XS",
-        "S",
-        "M"
-      ],
-      "categoryId": "Apparel",
-      "description": "A fitted rib knit top that layers under everything.",
-      "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry"
-      ]
-    },
-    {
-      "id": "na-tshirt-organic-cotton",
-      "brand": "lamerei",
-      "name": "Organic cotton tee",
-      "price": 45.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880777/image_15-4.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880777/image_15-4.png"
-      ],
-      "tag": null,
-      "rating": 4.7,
-      "ratingCount": 210,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
+      "colors": [
+        "#F2EFE8"
       ],
       "categoryId": "Tshirt",
-      "description": "A wardrobe staple in soft organic cotton with a clean neckline.",
+      "gender": "Women",
+      "description": "Soft cotton jersey.",
       "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry"
+        "Machine wash cold with similar colors."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Soft cotton jersey."
+        },
+        {
+          "title": "Fit",
+          "body": "Straight fit through the body."
+        },
+        {
+          "title": "Care",
+          "body": "Machine wash cold with similar colors."
+        }
       ]
     },
     {
-      "id": "na-tshirt-oversized-graphic",
-      "brand": "MOHAN",
-      "name": "Oversized graphic tee",
-      "price": 55.0,
+      "id": "na-tshirt-oversized",
+      "brand": "OF Studio",
+      "name": "Oversized drop-shoulder tee",
+      "price": 49,
       "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880772/image_15-2.png",
+      "image": "shirtOversized",
       "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880772/image_15-2.png"
-      ],
-      "tag": "22SS",
-      "rating": 4.6,
-      "ratingCount": 148,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Tshirt",
-      "description": "An oversized graphic tee with a dropped shoulder and a bold print.",
-      "care": [
-        "Do Not Bleach",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-tshirt-pima-crew",
-      "brand": "SIB",
-      "name": "Pima crew tee",
-      "price": 39.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880762/image_15-3.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880762/image_15-3.png"
+        "shirtOversized"
       ],
       "tag": null,
-      "rating": 4.8,
-      "ratingCount": 176,
-      "isNew": true,
-      "sizes": [
-        "XS",
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Tshirt",
-      "description": "Pima cotton crew tee with a smooth hand feel and a neat fit.",
-      "care": [
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-tshirt-pocket",
-      "brand": "lamerei",
-      "name": "Pocket tee",
-      "price": 42.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880761/image_15-5.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880761/image_15-5.png"
-      ],
-      "tag": "21WN",
-      "rating": 4.5,
-      "ratingCount": 73,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "S",
         "M",
         "L"
       ],
+      "colors": [
+        "#EFEAE2"
+      ],
       "categoryId": "Tshirt",
-      "description": "A classic pocket tee cut for an easy everyday fit.",
+      "gender": "Women",
+      "description": "Soft cotton jersey.",
       "care": [
-        "Do Not Bleach",
-        "Do Not Tumble Dry"
+        "Machine wash cold with similar colors."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Soft cotton jersey."
+        },
+        {
+          "title": "Fit",
+          "body": "Straight fit through the body."
+        },
+        {
+          "title": "Care",
+          "body": "Machine wash cold with similar colors."
+        }
       ]
     },
     {
-      "id": "na-tshirt-striped-long-sleeve",
-      "brand": "MOHAN",
-      "name": "Striped long sleeve tee",
-      "price": 58.0,
+      "id": "na-bag-floral",
+      "brand": "OF Atelier",
+      "name": "Floral chain shoulder bag",
+      "price": 120,
       "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880388/Rectangle_325.png",
+      "image": "bagFloral",
       "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880388/Rectangle_325.png"
+        "bagFloral"
       ],
       "tag": null,
-      "rating": 4.7,
-      "ratingCount": 91,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "categoryId": "Tshirt",
-      "description": "A breton-inspired striped long sleeve tee with a relaxed line.",
-      "care": [
-        "Do Not Tumble Dry",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-tshirt-vintage-wash",
-      "brand": "SIB",
-      "name": "Vintage wash tee",
-      "price": 49.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880378/Rectangle_325-1.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880378/Rectangle_325-1.png"
-      ],
-      "tag": null,
-      "rating": 4.4,
-      "ratingCount": 58,
-      "isNew": true,
-      "sizes": [
-        "S",
-        "M",
-        "L"
-      ],
-      "categoryId": "Tshirt",
-      "description": "Garment-dyed for a lived-in vintage wash and a soft worn-in feel.",
-      "care": [
-        "Do Not Bleach",
-        "Iron Low Temperature"
-      ]
-    },
-    {
-      "id": "na-bag-leather-tote",
-      "brand": "lamerei",
-      "name": "Leather tote bag",
-      "price": 210.0,
-      "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880691/image_15-1.png",
-      "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880691/image_15-1.png"
-      ],
-      "tag": "22SS",
-      "rating": 4.9,
-      "ratingCount": 164,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "One Size"
       ],
+      "colors": [
+        "#1F1F1F"
+      ],
       "categoryId": "Bag",
-      "description": "A structured leather tote with room for everything and a clean finish.",
+      "gender": "Women",
+      "description": "Structured body with a lined interior.",
       "care": [
-        "Do Not Wash",
-        "Do Not Bleach"
+        "Wipe clean with a dry cloth."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Structured body with a lined interior."
+        },
+        {
+          "title": "Fit",
+          "body": "One size, with a main compartment and an inner pocket."
+        },
+        {
+          "title": "Care",
+          "body": "Wipe clean with a dry cloth."
+        }
       ]
     },
     {
-      "id": "na-bag-woven-shoulder",
-      "brand": "MOHAN",
-      "name": "Woven shoulder bag",
-      "price": 175.0,
+      "id": "na-bag-holdall",
+      "brand": "OF Atelier",
+      "name": "Oxblood leather holdall",
+      "price": 260,
       "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880360/Rectangle_325-3.png",
+      "image": "bagHoldall",
       "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880360/Rectangle_325-3.png"
+        "bagHoldall"
       ],
       "tag": null,
-      "rating": 4.6,
-      "ratingCount": 79,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "One Size"
       ],
+      "colors": [
+        "#6B2A22"
+      ],
       "categoryId": "Bag",
-      "description": "A hand-woven shoulder bag with a soft slouch and an adjustable strap.",
+      "gender": "Men",
+      "description": "Structured body with a lined interior.",
       "care": [
-        "Do Not Wash",
-        "Do Not Tumble Dry"
+        "Wipe clean with a dry cloth."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Structured body with a lined interior."
+        },
+        {
+          "title": "Fit",
+          "body": "One size, with a main compartment and an inner pocket."
+        },
+        {
+          "title": "Care",
+          "body": "Wipe clean with a dry cloth."
+        }
       ]
     },
     {
-      "id": "na-bag-mini-crossbody",
-      "brand": "SIB",
-      "name": "Mini crossbody bag",
-      "price": 120.0,
+      "id": "na-bag-quilted",
+      "brand": "OF Studio",
+      "name": "Quilted crossbody",
+      "price": 135,
       "currency": "USD",
-      "image": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880350/Rectangle_325-2.png",
+      "image": "bagQuilted",
       "images": [
-        "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791880350/Rectangle_325-2.png"
+        "bagQuilted"
       ],
-      "tag": "21WN",
-      "rating": 4.7,
-      "ratingCount": 112,
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
       "isNew": true,
       "sizes": [
         "One Size"
       ],
+      "colors": [
+        "#1F1F1F"
+      ],
       "categoryId": "Bag",
-      "description": "A compact crossbody bag with just enough room for the essentials.",
+      "gender": "Women",
+      "description": "Structured body with a lined interior.",
       "care": [
-        "Do Not Wash",
-        "Iron Low Temperature"
+        "Wipe clean with a dry cloth."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Structured body with a lined interior."
+        },
+        {
+          "title": "Fit",
+          "body": "One size, with a main compartment and an inner pocket."
+        },
+        {
+          "title": "Care",
+          "body": "Wipe clean with a dry cloth."
+        }
+      ]
+    },
+    {
+      "id": "na-bag-mustard",
+      "brand": "OF Studio",
+      "name": "Two-pocket day bag",
+      "price": 150,
+      "currency": "USD",
+      "image": "bagMustard",
+      "images": [
+        "bagMustard"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        "#C98A2B"
+      ],
+      "categoryId": "Bag",
+      "gender": "Women",
+      "description": "Structured body with a lined interior.",
+      "care": [
+        "Wipe clean with a dry cloth."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Structured body with a lined interior."
+        },
+        {
+          "title": "Fit",
+          "body": "One size, with a main compartment and an inner pocket."
+        },
+        {
+          "title": "Care",
+          "body": "Wipe clean with a dry cloth."
+        }
+      ]
+    },
+    {
+      "id": "na-bag-backpack",
+      "brand": "OF Basics",
+      "name": "Canvas roll-top backpack",
+      "price": 110,
+      "currency": "USD",
+      "image": "bagBackpack",
+      "images": [
+        "bagBackpack"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        "#4F574B"
+      ],
+      "categoryId": "Bag",
+      "gender": "Men",
+      "description": "Structured body with a lined interior.",
+      "care": [
+        "Wipe clean with a dry cloth."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Structured body with a lined interior."
+        },
+        {
+          "title": "Fit",
+          "body": "One size, with a main compartment and an inner pocket."
+        },
+        {
+          "title": "Care",
+          "body": "Wipe clean with a dry cloth."
+        }
+      ]
+    },
+    {
+      "id": "na-bag-straw",
+      "brand": "OF Basics",
+      "name": "Woven straw tote",
+      "price": 68,
+      "currency": "USD",
+      "image": "bagStraw",
+      "images": [
+        "bagStraw"
+      ],
+      "tag": null,
+      "rating": null,
+      "ratingCount": null,
+      "isNew": true,
+      "sizes": [
+        "One Size"
+      ],
+      "colors": [
+        "#D9B98A"
+      ],
+      "categoryId": "Bag",
+      "gender": "Women",
+      "description": "Structured body with a lined interior.",
+      "care": [
+        "Wipe clean with a dry cloth."
+      ],
+      "descriptions": [
+        {
+          "title": "Material",
+          "body": "Structured body with a lined interior."
+        },
+        {
+          "title": "Fit",
+          "body": "One size, with a main compartment and an inner pocket."
+        },
+        {
+          "title": "Care",
+          "body": "Wipe clean with a dry cloth."
+        }
       ]
     }
-  ]
+  ],
+  "meta": {
+    "count": 29
+  }
 }

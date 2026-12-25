@@ -20,7 +20,7 @@ struct ProductDetailView: View {
     @Environment(\.appNavigation) var navigation
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingKey.xxLarge.rawValue) {
                     switch layout {
@@ -174,13 +174,11 @@ struct ProductDetailView: View {
 
     func addToCart() {
         guard !selectedSize.isEmpty else { return }
-        cart.add(product, size: selectedSize, quantity: 1)
+        cart.add(product, size: selectedSize, color: selectedColor.isEmpty ? nil : selectedColor)
         withAnimation { showAdded = true }
         Task {
             try? await Task.sleep(nanoseconds: 1_400_000_000)
             withAnimation { showAdded = false }
         }
     }
-
-    func back() {}
 }

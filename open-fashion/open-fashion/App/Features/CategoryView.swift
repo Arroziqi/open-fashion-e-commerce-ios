@@ -43,7 +43,7 @@ struct CategoryView: View {
     private var products: [Product] { pagedProducts }
 
     var body: some View {
-        PageLayout(showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             ScrollView {
                 VStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {

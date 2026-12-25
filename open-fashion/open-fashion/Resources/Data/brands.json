@@ -1,34 +1,34 @@
 {
   "brands": [
     {
-      "id": "tiffany",
-      "name": "Tiffany & Co.",
-      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Tiffany_Co.png"
+      "id": "atelier",
+      "name": "Atelier",
+      "logoUrl": null
     },
     {
-      "id": "burberry",
-      "name": "Burberry",
-      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Burberry.png"
+      "id": "studio",
+      "name": "Studio",
+      "logoUrl": null
     },
     {
-      "id": "cartier",
-      "name": "Cartier",
-      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Catier.png"
+      "id": "basics",
+      "name": "Basics",
+      "logoUrl": null
     },
     {
-      "id": "gucci",
-      "name": "Gucci",
-      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Gucci.png"
+      "id": "archive",
+      "name": "Archive",
+      "logoUrl": null
     },
     {
-      "id": "prada",
-      "name": "Prada",
-      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Prada.png"
+      "id": "denim",
+      "name": "Denim",
+      "logoUrl": null
     },
     {
-      "id": "boss",
-      "name": "Boss",
-      "logoUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791280883/Boss.png"
+      "id": "edition",
+      "name": "Edition",
+      "logoUrl": null
     }
   ]
 }
