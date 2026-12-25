@@ -4,15 +4,21 @@
       "id": "new-collection",
       "title": "New Collection",
       "subtitle": "Soft knits for the in-between season",
-      "image": "productHome",
-      "productIds": ["cardigan-angora", "knit-cropped", "boucle-nude"]
+      "image": "knitRust",
+      "productIds": [
+        "knit-rust-cable",
+        "knit-cream"
+      ]
     },
     {
-      "id": "summer-edit",
-      "title": "Summer Edit",
+      "id": "outerwear-edit",
+      "title": "Outerwear Edit",
       "subtitle": "Light layers, big impact",
-      "image": "productBoucle",
-      "productIds": ["boucle-pink", "boucle-smokey"]
+      "image": "jacketShearling",
+      "productIds": [
+        "jacket-shearling",
+        "coat-mustard"
+      ]
     }
   ]
 }

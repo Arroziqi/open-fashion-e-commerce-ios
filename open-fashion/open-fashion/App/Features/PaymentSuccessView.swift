@@ -2,10 +2,8 @@ import SwiftUI
 
 struct PaymentSuccessView: View {
     @EnvironmentObject private var cart: CartStore
+    let receipt: OrderReceipt
     var onDone: () -> Void = {}
-
-    @State private var items: [CartItem] = []
-    @State private var total: Double = 0
 
     var body: some View {
         PageLayout(showsBack: false, showsFooter: false) {
@@ -14,10 +12,13 @@ struct PaymentSuccessView: View {
                     successBadge
 
                     VStack(spacing: SpacingKey.medium.rawValue) {
-                        Text(total, format: .currency(code: "USD"))
+                        Text(receipt.pricing.total, format: .currency(code: "USD"))
                             .appFont(.heroAlt)
                         Text("Payment successful")
                             .appFont(.title)
+                        Text("Demo order. No payment was taken.")
+                            .appFont(.bodySmall)
+                            .foregroundColor(.labelText)
                     }
 
                     receiptBlock
@@ -42,11 +43,7 @@ struct PaymentSuccessView: View {
             }
         }
         .onAppear {
-            if items.isEmpty {
-                items = cart.items
-                total = cart.subtotal
-                cart.clear()
-            }
+            cart.clear()
         }
     }
 
@@ -55,12 +52,8 @@ struct PaymentSuccessView: View {
             Circle()
                 .fill(Color.primary)
                 .frame(width: 88, height: 88)
-            ImageKey.forwardArrow.image
-                .renderingMode(.template)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 32, height: 32)
-                .rotationEffect(.degrees(45))
+            Image(systemName: "checkmark")
+                .font(.system(size: 32, weight: .light))
                 .foregroundColor(.surfaceBright)
         }
     }
@@ -68,8 +61,8 @@ struct PaymentSuccessView: View {
     private var receiptBlock: some View {
         VStack(spacing: 0) {
             VStack(spacing: SpacingKey.medium.rawValue) {
-                ForEach(items) { item in
-                    CartItemRow(item: item)
+                ForEach(receipt.items) { item in
+                    CartItemRow(item: item, isEditable: false)
                     Divider()
                 }
             }
@@ -80,28 +73,47 @@ struct PaymentSuccessView: View {
                 .frame(height: 1)
                 .padding(.horizontal, SpacingKey.medium.rawValue)
 
+            VStack(spacing: SpacingKey.small.rawValue) {
+                amountRow("Subtotal", receipt.pricing.subtotal)
+                amountRow("Delivery", receipt.pricing.deliveryCost)
+                if receipt.pricing.discount > 0 {
+                    amountRow("Discount", -receipt.pricing.discount)
+                }
+            }
+            .padding([.horizontal, .top])
+
             HStack {
                 Text("Total").appFont(.subTitle)
                 Spacer()
-                Text(total, format: .currency(code: "USD")).appFont(.price)
+                Text(receipt.pricing.total, format: .currency(code: "USD")).appFont(.price)
             }
             .padding()
         }
         .background(Color.surface)
         .clipShape(RoundedRectangle(cornerRadius: CornerRadiusToken.medium.rawValue))
     }
+
+    private func amountRow(_ label: String, _ amount: Double) -> some View {
+        HStack {
+            Text(label)
+            Spacer()
+            Text(amount, format: .currency(code: "USD"))
+        }
+        .appFont(.bodySmall)
+        .foregroundColor(.labelText)
+    }
 }
 
 #Preview("Payment success") {
-    NavigationStack {
-        PaymentSuccessView(onDone: {})
-    }
-    .environmentObject(previewCart())
-    .environment(\.appNavigation, AppNavigation())
-}
-
-private func previewCart() -> CartStore {
     let store = CartStore()
     store.add(ProductCatalog.shared.products[0], size: "M", quantity: 2)
-    return store
+    let receipt = OrderReceipt(
+        items: store.items,
+        pricing: CheckoutPricing(subtotal: store.subtotal, delivery: .express, promo: .open10)
+    )
+    return NavigationStack {
+        PaymentSuccessView(receipt: receipt)
+    }
+    .environmentObject(store)
+    .environment(\.appNavigation, AppNavigation())
 }

@@ -2,23 +2,27 @@
   "features": [
     {
       "id": "feature-1",
-      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker.png",
-      "text": "Fast shipping. Free on orders over $25."
+      "iconUrl": null,
+      "iconAsset": "Truck",
+      "text": "Free standard delivery on every order."
     },
     {
       "id": "feature-2",
-      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker-1.png",
-      "text": "Sustainable process from start to finish."
+      "iconUrl": null,
+      "iconAsset": "Refresh",
+      "text": "Easy returns within 30 days."
     },
     {
       "id": "feature-3",
-      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker-2.png",
-      "text": "Unique designs and high-quality materials."
+      "iconUrl": null,
+      "iconAsset": "Tag",
+      "text": "Small runs, fair prices."
     },
     {
       "id": "feature-4",
-      "iconUrl": "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791441833/Miroodles_Sticker-3.png",
-      "text": "Fast shipping. Free on orders over $25."
+      "iconUrl": null,
+      "iconAsset": "Heart",
+      "text": "Save the pieces you love for later."
     }
   ]
 }

@@ -7,7 +7,7 @@ struct OurStoryView: View {
     private static let heroRatio: CGFloat = 1500 / 956
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingKey.xxLarge.rawValue) {
                     AppSectionTitle(title: "Our Story")
@@ -57,13 +57,10 @@ struct OurStoryView: View {
 
     private var heroImage: some View {
         FitWidthImageView(
-            asset: nil,
-            url: URL(string: "https://res.cloudinary.com/xqzqlvwv/image/upload/v1792210103/our-story.png"),
+            asset: "storyShop",
             placeholderRatio: Self.heroRatio
         )
     }
-
-    private func back() {}
 }
 
 #Preview("Our Story") {

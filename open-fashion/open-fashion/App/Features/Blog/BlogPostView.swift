@@ -4,7 +4,7 @@ struct BlogPostView: View {
     let post: Post
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             ScrollView {
                 VStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: SpacingKey.xLarge.rawValue) {
@@ -90,8 +90,6 @@ struct BlogPostView: View {
             .frame(width: 24, height: 24)
             .foregroundColor(.iconInk)
     }
-
-    private func back() {}
 }
 
 #Preview("Blog post") {

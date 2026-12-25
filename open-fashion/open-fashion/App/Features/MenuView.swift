@@ -17,7 +17,7 @@ struct MenuView: View {
     ]
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: false) {
+        PageLayout(showsBack: true, showsFooter: false) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     AppSectionHeader(title: "Menu")
@@ -78,8 +78,6 @@ struct MenuView: View {
             }
         }
     }
-
-    private func back() {}
 }
 
 #Preview("Menu") {

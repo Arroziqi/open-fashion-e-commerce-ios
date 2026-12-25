@@ -37,22 +37,11 @@ struct HomeOpenFashionSection: View {
             .padding(.top, SpacingKey.xLarge.rawValue)
             .padding(.horizontal, SpacingKey.screenInset.rawValue)
 
-            AsyncImage(url: URL(string: "https://res.cloudinary.com/xqzqlvwv/image/upload/v1791443005/lub9qawh6i4itfgev6yl.png")) { phase in
-                switch phase {
-                case .success(let image):
-                    image
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 66.52, height: 39.56)
-                case .failure:
-                    Color.clear.frame(width: 66.52, height: 39.56)
-                default:
-                    Color.clear.frame(width: 66.52, height: 39.56)
-                }
-            }
-            .padding(.top, SpacingKey.xxLarge.rawValue)        }
+            AppDivider()
+                .padding(.top, SpacingKey.xxLarge.rawValue)
+        }
         .padding(.bottom, SpacingKey.xLarge.rawValue)
-        .background(Color(hex: "F2F2F2"))
+        .background(Color.surfaceInput)
         .task {
             await catalog.refetch()
         }
@@ -60,20 +49,16 @@ struct HomeOpenFashionSection: View {
 
     private func featureItem(_ item: OpenFashionFeature) -> some View {
         VStack(alignment: .center, spacing: SpacingKey.small.rawValue) {
-            AsyncImage(url: item.iconURL) { phase in
-                switch phase {
-                case .success(let image):
-                    image
-                        .resizable()
-                        .aspectRatio(contentMode: .fit)
-                        .frame(width: 50)
-
-                case .failure:
-                    Color.clear.frame(width: 50, height: 50)
-
-                default:
-                    Color.clear.frame(width: 50, height: 50)
+            if let url = item.iconURL {
+                AsyncImage(url: url) { image in
+                    image.resizable().aspectRatio(contentMode: .fit)
+                } placeholder: {
+                    Color.clear
                 }
+                .frame(width: 50, height: 50)
+            } else if let icon = item.iconAsset.flatMap(ImageKey.init(rawValue:)) {
+                appIcon(icon, size: 32, tint: .labelText)
+                    .frame(width: 50, height: 50)
             }
 
             Text(item.text)

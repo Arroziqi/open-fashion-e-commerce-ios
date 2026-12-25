@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AppHeader: View {
     var isMenuOpen: Bool = false
+    var onBack: (() -> Void)? = nil
     var onMenu: () -> Void = {}
     var onSearch: () -> Void = {}
     var onBag: () -> Void = {}
@@ -15,12 +16,20 @@ struct AppHeader: View {
                 BrandLogo(height: 32)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel("Open Fashion home")
 
             HStack {
                 AppIconButton(
                     icon: isMenuOpen ? .close : .menu,
                     action: onMenu
                 )
+                .accessibilityLabel(isMenuOpen ? "Close menu" : "Menu")
+
+                if let onBack, !isMenuOpen {
+                    AppIconButton(icon: .backward, action: onBack)
+                        .accessibilityLabel("Back")
+                        .padding(.leading, SpacingKey.small.rawValue)
+                }
 
                 Spacer()
 
@@ -29,6 +38,7 @@ struct AppHeader: View {
                         icon: .search,
                         action: onSearch
                     )
+                    .accessibilityLabel("Search")
 
                     bagButton
                 }
@@ -60,6 +70,7 @@ struct AppHeader: View {
                 }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel("Bag, \(cart.count) \(cart.count == 1 ? "item" : "items")")
     }
 }
 

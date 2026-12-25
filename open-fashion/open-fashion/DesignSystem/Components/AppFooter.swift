@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct AppFooter: View {
-    private let contactLines = ["support@openui.design", "+60 825 876", "08:00 - 22:00 - Everyday"]
+    private let contactLines = ["Demo store", "Orders are simulated and never shipped"]
 
     var body: some View {
         VStack(spacing: 0) {
@@ -42,13 +42,13 @@ struct AppFooter: View {
     }
 
     private var copyrightBar: some View {
-        Text(" Copyright© OpenUI All Rights Reserved. ")
+        Text("UI kit design by OpenUI")
             .appFont(.label)
             .foregroundColor(.labelText)
             .frame(maxWidth: .infinity)
             .frame(height: 45.25)
             .background {
-                Color(hex: "C4C4C4")
+                Color.borderLine
                     .ignoresSafeArea(edges: .bottom)
             }
     }

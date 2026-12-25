@@ -44,8 +44,8 @@ Query params (to be confirmed with backend): `categoryId`, `tag`, `q` (search), 
       "name": "Reversible angora cardigan",
       "price": 120.0,
       "currency": "USD",
-      "image": "productCardigan",
-      "images": ["productCardigan", "productBoucle", "productHome"],
+      "image": "knitRust",
+      "images": ["knitRust", "knitCream", "jacketShearling"],
       "tag": "21WN",
       "rating": 4.8,
       "ratingCount": 128,
@@ -86,7 +86,7 @@ Query params (to be confirmed with backend): `categoryId`, `tag`, `q` (search), 
 ```json
 {
   "categories": [
-    { "id": "cardigans", "title": "Cardigans", "image": "productCardigan", "productCount": 3 }
+    { "id": "cardigans", "title": "Cardigans", "image": "knitRust", "productCount": 3 }
   ]
 }
 ```
@@ -100,7 +100,7 @@ Query params (to be confirmed with backend): `categoryId`, `tag`, `q` (search), 
       "id": "new-collection",
       "title": "New Collection",
       "subtitle": "Soft knits for the in-between season",
-      "image": "productHome",
+      "image": "jacketShearling",
       "productIds": ["cardigan-angora", "knit-cropped", "boucle-nude"]
     }
   ]
@@ -117,7 +117,7 @@ Query params (to be confirmed with backend): `categoryId`, `tag`, `q` (search), 
       "title": "The Cozy Edit: Knitwear to Live In",
       "date": "2026-09-12",
       "excerpt": "…",
-      "image": "productCardigan",
+      "image": "knitRust",
       "body": "…"
     }
   ]
@@ -132,9 +132,9 @@ Home brand logo strip (HomeBrandSection). Order = display order.
 {
   "brands": [
     {
-      "id": "tiffany",
-      "name": "Tiffany & Co.",
-      "logoUrl": "https://res.cloudinary.com/…/Tiffany_Co.png"
+      "id": "atelier",
+      "name": "Atelier",
+      "logoUrl": "https://cdn.example.com/brands/atelier.png"
     }
   ]
 }
@@ -156,14 +156,14 @@ Home Collections section (HomeCollectionSection). Returned sorted by `order`; th
     {
       "id": "oct-collection",
       "title": "New Collection",
-      "imageUrl": "https://res.cloudinary.com/…/10-oct-collection.png",
+      "imageUrl": "https://cdn.example.com/10-oct-collection.png",
       "order": 1,
       "layout": "full"
     },
     {
       "id": "autumn-collection",
       "title": "AUTUMN Collection",
-      "imageUrl": "https://res.cloudinary.com/…/autumn-collection.png",
+      "imageUrl": "https://cdn.example.com/autumn-collection.png",
       "order": 2,
       "layout": "padded"
     }
@@ -176,6 +176,7 @@ Home Collections section (HomeCollectionSection). Returned sorted by `order`; th
 | `id` | string | ✅ | stable identifier |
 | `title` | string \| null | ⬜ | accessibility label |
 | `imageUrl` | string \| null | ⬜ | absolute http(s) URL; non-http values map to `nil` |
+| `imageAsset` | string \| null | ⬜ | bundled image name, used when there is no `imageUrl` |
 | `order` | number \| null | ⬜ | 1-indexed display order; default `0` |
 | `layout` | string \| null | ⬜ | `full` → full-bleed (edge to edge); `padded` → 40pt horizontal inset; anything else = `full` |
 
@@ -206,7 +207,7 @@ Home Open Fashion section (HomeOpenFashionSection). 2x2 feature grid.
   "features": [
     {
       "id": "feature-1",
-      "iconUrl": "https://res.cloudinary.com/…/Miroodles_Sticker.png",
+      "iconUrl": "https://cdn.example.com/Miroodles_Sticker.png",
       "text": "#2021"
     }
   ]
@@ -217,6 +218,7 @@ Home Open Fashion section (HomeOpenFashionSection). 2x2 feature grid.
 | --- | --- | --- | --- |
 | `id` | string | ✅ | stable identifier |
 | `iconUrl` | string \| null | ⬜ | absolute http(s) URL; non-http values map to `nil` |
+| `iconAsset` | string \| null | ⬜ | bundled `ImageKey` name, used when there is no `iconUrl` |
 | `text` | string | ✅ | feature label |
 
 ## 11. GET /v1/social-tiles
@@ -228,7 +230,7 @@ Home Follow Us grid (HomeFollowUsSection). Order = grid order (row-major, 2 colu
   "socialTiles": [
     {
       "id": "tile-1",
-      "imageUrl": "https://res.cloudinary.com/…/Rectangle_335.png",
+      "imageUrl": "https://cdn.example.com/Rectangle_335.png",
       "username": "@miya"
     }
   ]
@@ -239,6 +241,7 @@ Home Follow Us grid (HomeFollowUsSection). Order = grid order (row-major, 2 colu
 | --- | --- | --- | --- |
 | `id` | string | ✅ | stable identifier |
 | `imageUrl` | string \| null | ⬜ | absolute http(s) URL; non-http values map to `nil` |
+| `imageAsset` | string \| null | ⬜ | bundled image name, used when there is no `imageUrl` |
 | `username` | string | ✅ | rendered in the gradient bar (includes `@`) |
 
 ## 12. Swapping the Data Source (app side)

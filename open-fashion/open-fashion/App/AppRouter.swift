@@ -15,7 +15,7 @@ enum AppRoute: Hashable {
     case productDetail(Product)
     case productDetailGallery(Product)
     case checkout
-    case paymentSuccess
+    case paymentSuccess(OrderReceipt)
     case blogList
     case blogGrid
     case blogPost(Post)

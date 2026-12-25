@@ -119,6 +119,7 @@ struct HomeCollectionDTO: Decodable {
     let id: String
     let title: String?
     let imageUrl: String?
+    let imageAsset: String?
     let order: Int?
     let layout: String?
 }
@@ -131,12 +132,14 @@ struct TrendingTagDTO: Decodable {
 struct OpenFashionFeatureDTO: Decodable {
     let id: String
     let iconUrl: String?
+    let iconAsset: String?
     let text: String
 }
 
 struct SocialTileDTO: Decodable {
     let id: String
     let imageUrl: String?
+    let imageAsset: String?
     let username: String
 }
 
@@ -222,6 +225,7 @@ extension HomeCollectionDTO {
             id: id,
             title: title ?? "",
             imageURL: imageUrl.flatMap { $0.hasPrefix("http") ? URL(string: $0) : nil },
+            imageAsset: imageAsset,
             order: order ?? 0,
             layout: parsedLayout
         )
@@ -239,6 +243,7 @@ extension OpenFashionFeatureDTO {
         OpenFashionFeature(
             id: id,
             iconURL: iconUrl.flatMap { $0.hasPrefix("http") ? URL(string: $0) : nil },
+            iconAsset: iconAsset,
             text: text
         )
     }
@@ -249,6 +254,7 @@ extension SocialTileDTO {
         SocialTile(
             id: id,
             imageURL: imageUrl.flatMap { $0.hasPrefix("http") ? URL(string: $0) : nil },
+            imageAsset: imageAsset,
             username: username
         )
     }

@@ -1,7 +1,28 @@
 {
   "categories": [
-    { "id": "cardigans", "title": "Cardigans", "image": "productCardigan", "productCount": 3 },
-    { "id": "knitwear", "title": "Knitwear", "image": "productHome", "productCount": 1 },
-    { "id": "jackets", "title": "Jackets", "image": "productMohan", "productCount": 2 }
+    {
+      "id": "knitwear",
+      "title": "Knitwear",
+      "image": "knitRust",
+      "productCount": 2
+    },
+    {
+      "id": "jackets",
+      "title": "Jackets",
+      "image": "jacketShearling",
+      "productCount": 4
+    },
+    {
+      "id": "Dress",
+      "title": "Dresses",
+      "image": "dressBlush",
+      "productCount": 7
+    },
+    {
+      "id": "Bag",
+      "title": "Bags",
+      "image": "bagFloral",
+      "productCount": 6
+    }
   ]
 }

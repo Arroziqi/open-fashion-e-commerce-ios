@@ -61,10 +61,14 @@ extension CheckoutView {
                 }
             }
 
-            if discount > 0 {
-                Text("Promo applied — you save \(discount, format: .currency(code: "USD"))")
+            if pricing.discount > 0 {
+                Text("Promo applied: you save \(pricing.discount, format: .currency(code: "USD"))")
                     .appFont(.bodySmall)
-                    .foregroundColor(.primary)
+                    .foregroundColor(.primaryDark)
+            } else {
+                Text(promoRejected ? "That code isn't valid. Try \(PromoCode.open10.rawValue)." : "Demo code: \(PromoCode.open10.rawValue)")
+                    .appFont(.bodySmall)
+                    .foregroundColor(promoRejected ? .primaryDark : .labelText)
             }
         }
     }

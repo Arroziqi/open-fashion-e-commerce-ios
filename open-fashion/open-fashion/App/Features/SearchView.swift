@@ -8,20 +8,28 @@ struct SearchView: View {
 
     private var products: [Product] { ProductCatalog.shared.products }
 
-    private var hasResults: Bool { !query.isEmpty }
+    private var hasQuery: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    private var results: [Product] {
+        products.matching(query, gender: selectedTag.isEmpty ? nil : selectedTag)
+    }
 
     var body: some View {
-        PageLayout(showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
-                    AppSearchField(placeholder: "Dress", text: $query)
+                    AppSearchField(placeholder: "Search", text: $query)
                         .padding(.top, SpacingKey.small.rawValue)
 
-                    if hasResults {
+                    if hasQuery {
                         searchChips
-                        resultsGrid
-                        AppPagination(pageCount: 5, currentPage: 1)
-                            .frame(maxWidth: .infinity, alignment: .center)
+                        if results.isEmpty {
+                            Text("No pieces match “\(query)”.")
+                                .appFont(.bodyMedium)
+                                .foregroundColor(.labelText)
+                        } else {
+                            resultsGrid
+                        }
                     } else {
                         recentSearches
                     }
@@ -36,25 +44,19 @@ struct SearchView: View {
         HStack(spacing: SpacingKey.small.rawValue) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: SpacingKey.small.rawValue) {
-                    ForEach(["Women", "Men", "Kids"], id: \.self) { tag in
+                    ForEach(["Women", "Men"], id: \.self) { tag in
                         AppTag(label: tag, style: selectedTag == tag ? .fill : .border)
                             .onTapGesture { selectedTag = selectedTag == tag ? "" : tag }
                     }
                 }
                 .padding(.vertical, 2)
             }
-            ImageKey.filter.image
-                .renderingMode(.template)
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .frame(width: 24, height: 24)
-                .foregroundColor(.iconInk)
         }
     }
 
     private var resultsGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: SpacingKey.cardGap.rawValue) {
-            ForEach(products) { product in
+            ForEach(results) { product in
                 ProductCard(product: product, mode: .grid) {
                     navigation.openProduct(product)
                 }
@@ -66,9 +68,10 @@ struct SearchView: View {
         VStack(alignment: .leading, spacing: SpacingKey.large.rawValue) {
             AppSectionHeader(title: "Recent Searches")
             HStack(spacing: SpacingKey.small.rawValue) {
-                AppTag(label: "Dress", style: .fill, showsClose: true) {}
-                AppTag(label: "Cardigan", style: .fill, showsClose: true) {}
-                AppTag(label: "Boucle", style: .fill, showsClose: true) {}
+                ForEach(["Dress", "Jacket", "Bag"], id: \.self) { term in
+                    Button { query = term } label: { AppTag(label: term, style: .fill) }
+                        .buttonStyle(.plain)
+                }
             }
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: SpacingKey.large.rawValue) {
@@ -76,6 +79,7 @@ struct SearchView: View {
                         ProductCard(product: product, mode: .grid) {
                             navigation.openProduct(product)
                         }
+                        .frame(width: 165)
                     }
                 }
             }

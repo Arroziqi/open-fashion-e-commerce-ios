@@ -17,12 +17,11 @@ struct AppShimmer: View {
             )
             .frame(width: geometry.size.width * 0.6)
             .offset(x: (phase * 2 - 1) * geometry.size.width)
+            // Scoped to this view on purpose. `withAnimation` here also caught the
+            // page's first layout, and on iOS 18 the whole screen kept moving.
+            .animation(.linear(duration: duration).repeatForever(autoreverses: true), value: phase)
         }
-        .onAppear {
-            withAnimation(.linear(duration: duration).repeatForever(autoreverses: true)) {
-                phase = 1
-            }
-        }
+        .onAppear { phase = 1 }
         .accessibilityHidden(true)
     }
 }

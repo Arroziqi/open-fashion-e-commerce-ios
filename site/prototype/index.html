@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Fashion · web prototype</title>
+<meta name="description" content="A clickable web prototype of the Open Fashion SwiftUI app: home, catalog, product, bag and a simulated checkout.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../media/icon.png">
+<link rel="preload" href="../fonts/TenorSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+<p class="notice"><a href="../">← About</a><span>Web prototype of the SwiftUI app</span></p>
+<header class="bar" id="bar"></header>
+<nav class="drawer" id="drawer" aria-label="Menu" hidden></nav>
+<main id="screen" tabindex="-1"><p class="loading">Loading…</p></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript>This prototype needs JavaScript. The screenshots on the main page show the same screens.</noscript>
+<script type="module" src="prototype.js"></script>
+</body>
+</html>

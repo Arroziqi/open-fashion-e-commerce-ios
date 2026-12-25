@@ -17,7 +17,7 @@ struct ProfileView: View {
     @State var showSaved = false
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingKey.xxLarge.rawValue) {
                     AppSectionTitle(title: "Profile")
@@ -97,6 +97,4 @@ struct ProfileView: View {
             withAnimation { showSaved = false }
         }
     }
-
-    private func back() {}
 }

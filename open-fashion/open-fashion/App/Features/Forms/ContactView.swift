@@ -32,7 +32,7 @@ struct ContactView: View {
     ]
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: true) {
+        PageLayout(showsBack: true, showsFooter: true) {
             ScrollView {
                 VStack(alignment: .center, spacing: 59) {
                     AppSectionTitle(title: "Contact us")
@@ -71,8 +71,6 @@ struct ContactView: View {
         }
         .frame(maxWidth: .infinity)
     }
-
-    private func back() {}
 }
 
 #Preview("Contact") {

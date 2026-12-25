@@ -76,7 +76,7 @@ extension ProductDetailView {
                 id: "shipping",
                 icon: .shipping,
                 title: "Free Flat Rate Shipping",
-                body: "Estimated to be delivered on 09/11/2021 - 12/11/2021."
+                body: "Standard delivery arrives 3 - 5 days after your order is confirmed."
             ),
             PolicyItem(
                 id: "cod",

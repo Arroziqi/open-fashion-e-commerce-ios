@@ -45,18 +45,19 @@ struct HomeBrandSection: View {
     }
 
     private func brandCell(brand: Brand) -> some View {
-        AsyncImage(url: brand.logoURL) { phase in
-            switch phase {
-            case .success(let image):
-                image
-                    .resizable()
-                    .scaledToFit()
-
-            case .failure:
-                Color.surfaceInput
-
-            default:
-                Color.surfaceInput
+        Group {
+            if let url = brand.logoURL {
+                AsyncImage(url: url) { image in
+                    image.resizable().scaledToFit()
+                } placeholder: {
+                    Color.surfaceInput
+                }
+            } else {
+                Text(brand.name)
+                    .appFont(.subTitleLarge)
+                    .foregroundColor(.labelText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
             }
         }
         .frame(maxWidth: .infinity)

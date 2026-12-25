@@ -5,13 +5,15 @@ struct CheckoutView: View {
     @ObservedObject var profile = ProfileStore.shared
     @Environment(\.appNavigation) var navigation
 
-    var onPay: () -> Void = {}
+    var onPay: (OrderReceipt) -> Void = { _ in }
 
     @State var selectedAddressID: UUID?
     @State var delivery: DeliveryOption = .standard
     @State var payment: PaymentMethod = .card
     @State var promoCode = ""
-    @State var discount: Double = 0
+    @State var promo: PromoCode?
+    @State var promoRejected = false
+    @State var showsAddressError = false
 
     var selectedAddress: Address? {
         if let id = selectedAddressID, let match = profile.addresses.first(where: { $0.id == id }) {
@@ -20,12 +22,12 @@ struct CheckoutView: View {
         return profile.addresses.first
     }
 
-    var subtotal: Double { cart.subtotal }
-    var deliveryCost: Double { delivery.cost }
-    var total: Double { max(0, subtotal - discount) + deliveryCost }
+    var pricing: CheckoutPricing {
+        CheckoutPricing(subtotal: cart.subtotal, delivery: delivery, promo: promo)
+    }
 
     var body: some View {
-        PageLayout(showsBack: true, onBack: back, showsFooter: false) {
+        PageLayout(showsBack: true, showsFooter: false) {
             ScrollView {
                 VStack(alignment: .leading, spacing: SpacingKey.xxLarge.rawValue) {
                     AppSectionTitle(title: "Checkout")
@@ -36,13 +38,20 @@ struct CheckoutView: View {
                     paymentSection
                     orderSummary
 
+                    if showsAddressError {
+                        Text("Add a delivery address to continue.")
+                            .appFont(.bodySmall)
+                            .foregroundColor(.primaryDark)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                    }
+
                     AppButton(
                         title: "Continue to payment",
                         tone: .primary,
                         size: .large,
                         icon: .leading(.shoppingBag)
                     ) {
-                        onPay()
+                        pay()
                     }
                 }
                 .padding(.vertical, SpacingKey.xLarge.rawValue)
@@ -51,6 +60,7 @@ struct CheckoutView: View {
         }
         .onAppear {
             if selectedAddressID == nil { selectedAddressID = profile.addresses.first?.id }
+            if selectedAddress != nil { showsAddressError = false }
         }
     }
 
@@ -72,10 +82,18 @@ struct CheckoutView: View {
     }
 
     func applyPromo() {
-        let code = promoCode.trimmingCharacters(in: .whitespaces)
-        guard !code.isEmpty else { return }
-        withAnimation { discount = subtotal * 0.1 }
+        guard !promoCode.trimmingCharacters(in: .whitespaces).isEmpty else { return }
+        withAnimation {
+            promo = PromoCode(code: promoCode)
+            promoRejected = promo == nil
+        }
     }
 
-    private func back() {}
+    func pay() {
+        guard selectedAddress != nil else {
+            withAnimation { showsAddressError = true }
+            return
+        }
+        onPay(OrderReceipt(items: cart.items, pricing: pricing))
+    }
 }

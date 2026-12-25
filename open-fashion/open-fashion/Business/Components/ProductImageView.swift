@@ -35,14 +35,8 @@ struct ProductImageView: View {
     }
 }
 
-#Preview("Remote") {
-    ProductImageView(asset: nil, url: URL(string: "https://res.cloudinary.com/xqzqlvwv/image/upload/v1790430860/Banner.png"))
-        .frame(width: 200, height: 320)
-        .clipped()
-}
-
 #Preview("Local fallback") {
-    ProductImageView(asset: "productCardigan", url: nil)
+    ProductImageView(asset: "knitRust", url: nil)
         .frame(width: 165, height: 220)
         .clipped()
 }
