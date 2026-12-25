@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Fashion: a SwiftUI store built from design tokens</title>
+<meta name="description" content="An iOS e-commerce app in Swift and SwiftUI. Try the clickable web prototype, watch it run in the iOS Simulator, and see how tokens and data are kept apart from the views.">
+<link rel="canonical" href="https://arroziqi.github.io/open-fashion-e-commerce-ios/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open Fashion: a SwiftUI store built from design tokens">
+<meta property="og:description" content="An iOS e-commerce app in Swift and SwiftUI, with a web prototype you can click through from home to checkout.">
+<meta property="og:url" content="https://arroziqi.github.io/open-fashion-e-commerce-ios/">
+<meta property="og:image" content="https://arroziqi.github.io/open-fashion-e-commerce-ios/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Open Fashion app on an iPhone beside the words: A fashion store, cut from tokens.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e6dcd9">
+<link rel="icon" href="media/icon.png">
+<link rel="preload" href="fonts/BodoniModa_28pt-BoldItalic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/TenorSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#main" aria-label="Open Fashion"><span class="logo" aria-hidden="true"></span></a>
+  <nav aria-label="Main"><a href="#simulator">Simulator</a><a href="#tokens">Tokens</a><a href="#data">Data</a><a href="#tests">Tests</a></nav>
+  <a class="code" href="https://github.com/Arroziqi/open-fashion-e-commerce-ios">Source code</a>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="hero-copy">
+    <h1><span>A fashion</span> <span>store, cut</span> <span>from tokens</span></h1>
+    <p class="lead">Open Fashion is an iOS shop written in Swift and SwiftUI. Its colors, type and spacing come from named tokens, and its views never know where the data comes from.</p>
+    <div class="actions"><a class="btn" href="prototype/">Open the prototype</a><a class="link" href="#simulator">Watch the real app</a></div>
+    <p class="fine">Interface from the public <a href="https://www.figma.com/design/eJf3YTsMaUWavzWW2pHV5p/Open-Fashion?node-id=104-212">Open Fashion Figma kit</a> by OpenUI. The Swift code is by <a href="https://github.com/Arroziqi">Arroziqi</a>.</p>
+  </div>
+  <figure class="hero-phone">
+    <div class="phone" id="phone">
+      <div class="status" aria-hidden="true"><b>9:41</b><i></i><svg width="46" height="12" viewBox="0 0 46 12" fill="currentColor"><rect y="7" width="3" height="5" rx="1"/><rect x="5" y="4.5" width="3" height="7.5" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="20.5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="22.5" y="2.5" width="17" height="7" rx="1.5"/><rect x="43" y="4" width="2" height="4" rx="1"/></svg></div>
+      <a class="poster" href="prototype/"><img src="media/home.webp" width="640" height="1391" alt="Home screen of the app"><span>Tap to open the prototype</span></a>
+    </div>
+    <figcaption><b>Web prototype.</b> An HTML copy of the SwiftUI app that uses the app's own JSON, photos and tokens. Go ahead, buy something: checkout is simulated.</figcaption>
+  </figure>
+</section>
+
+<section class="sim" id="simulator">
+  <div class="sim-text">
+    <h2>The real app, in the iOS&nbsp;Simulator</h2>
+    <p>This recording and these screenshots are the SwiftUI build on an iPhone 17 simulator, from home to a paid order. Waiting time was cut; nothing else was changed.</p>
+  </div>
+  <div class="sim-grid">
+    <figure class="film"><div class="phone slim"><video src="media/flow.mp4" poster="media/home.webp" width="540" height="1174" controls muted playsinline preload="none" aria-label="Screen recording of the app: browsing, adding a jacket to the bag, entering an address, applying a promo code and paying. No sound."></video></div><figcaption>Home to checkout, 32 seconds, no sound</figcaption></figure>
+    <ul class="shots" tabindex="0" aria-label="Screenshots, scrolls sideways">
+      <li><img loading="lazy" src="media/category.webp" width="640" height="1391" alt="Category screen: a two-column grid of knitwear and jackets"><h3>Catalog</h3><p>Grid or list, gender filter, paging.</p></li>
+      <li><img loading="lazy" src="media/product.webp" width="640" height="1391" alt="Product screen: photo of a shearling collar jacket, price, color and size options"><h3>Product</h3><p>Photo carousel, color, size, favorite.</p></li>
+      <li><img loading="lazy" src="media/cart.webp" width="640" height="1391" alt="Bag with two jackets, quantity buttons and a 420 dollar subtotal"><h3>Bag</h3><p>Same size and color share one line.</p></li>
+      <li><img loading="lazy" src="media/checkout.webp" width="640" height="1391" alt="Checkout with a saved address and three delivery options"><h3>Checkout</h3><p>Address, delivery, promo, payment.</p></li>
+      <li><img loading="lazy" src="media/success.webp" width="640" height="1391" alt="Receipt: 386 dollars paid, marked as a demo order"><h3>Receipt</h3><p>Reads the same totals as checkout.</p></li>
+      <li><img loading="lazy" src="media/profile.webp" width="640" height="1391" alt="Profile with personal details and a saved address"><h3>Profile</h3><p>Photo, details and saved addresses.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="tokens" id="tokens" data-theme="light">
+  <div class="split">
+    <div><h2>Change the token, not&nbsp;the&nbsp;view</h2>
+    <p>Views ask for <code>.primary</code> or <code>.screenInset</code> instead of a hex code or a number. Light and dark live together in the asset catalog, so dark mode needs no extra view code. Flip the switch: this section and the prototype both repaint.</p></div>
+    <button class="switch" id="theme" role="switch" aria-checked="false"><span>Light</span><i aria-hidden="true"></i><span>Dark</span></button>
+  </div>
+  <ul class="swatches" id="swatches" aria-label="Color tokens"></ul>
+  <div class="token-grid">
+    <div><h3>Type</h3><div id="type"></div></div>
+    <div><h3>Spacing</h3><ul id="spacing" class="spacing"></ul></div>
+    <figure><h3>In a view</h3><pre tabindex="0"><code>Text(product.price, format: .currency(code: "USD"))
+    .<b>appFont(.price)</b>
+    .foregroundColor(<b>.primary</b>)
+
+VStack(spacing: <b>SpacingKey.large</b>.rawValue) { … }
+    .padding(.horizontal,
+             <b>SpacingKey.screenInset</b>.rawValue)</code></pre><figcaption>The values on this page are read from <code>DesignSystem.swift</code> and the asset catalog each time the site is built.</figcaption></figure>
+  </div>
+</section>
+
+<section class="data" id="data">
+  <h2>Views never see the JSON</h2>
+  <ol class="flow">
+    <li><h3>DataProviding</h3><p>A protocol with one method per feed. The app ships with <code>BundledDataProvider</code>, which reads JSON files. <code>RemoteDataProvider</code> is a stub, ready for a real API.</p></li>
+    <li><h3>ProductDTO</h3><p>Mirrors the response field by field, gaps included. Optional here means the server may leave it out.</p></li>
+    <li><h3>toDomain()</h3><p>The only place a DTO becomes a model. Defaults are decided here, once.</p></li>
+    <li><h3>ProductCatalog</h3><p>An observable store. If a refresh fails, it keeps the products it already had.</p></li>
+  </ol>
+  <div class="codes">
+    <figure><figcaption>An incomplete response</figcaption><pre tabindex="0"><code>{
+  "id": "sample-knit",
+  "brand": "OF Basics",
+  "name": "Cream everyday knit",
+  "price": 89,
+  "image": "knitCream",
+  "images": [],
+  "sizes": ["XS", "S", "M", "L"]
+}</code></pre></figure>
+    <figure><figcaption>The mapper</figcaption><pre tabindex="0"><code>extension ProductDTO {
+  func toDomain() -> Product {
+    Product(
+      …
+      images: images.isEmpty ? <b>[image]</b> : images,
+      isNew: isNew ?? <b>false</b>,
+      colors: colors ?? <b>[]</b>,
+      …
+    )
+  }
+}</code></pre></figure>
+    <figure><figcaption>What the view gets</figcaption><pre tabindex="0"><code>product.images  // <b>["knitCream"]</b>
+product.isNew   // <b>false</b>
+product.colors  // <b>[]</b>
+
+// No optionals to unwrap
+// in the photo carousel.</code></pre></figure>
+  </div>
+</section>
+
+<section class="tests" id="tests">
+  <div><h2>Tested where money is&nbsp;counted</h2>
+  <p>31 unit tests run on every pull request. They cover the parts that could go wrong without anyone noticing.</p>
+  <p><a class="link" href="https://github.com/Arroziqi/open-fashion-e-commerce-ios/actions">See the test runs</a></p></div>
+  <dl>
+    <div><dt>Mappers</dt><dd>Every field, missing fields, remote or bundled images, and a product with no price.</dd></div>
+    <div><dt>CartStore</dt><dd>Merging lines, the 99-piece cap, removal at zero, and updates reaching the views.</dd></div>
+    <div><dt>Checkout</dt><dd>Delivery, promo codes and rounding. The receipt once left out delivery and discount; a test now holds that fix.</dd></div>
+    <div><dt>Bundled data</dt><dd>Every JSON feed decodes, and every photo it names exists in the app.</dd></div>
+  </dl>
+</section>
+
+<section class="honest">
+  <div><h2>What is simulated</h2><ul>
+    <li>Orders and payments. Nothing is charged, and no card details are asked for.</li>
+    <li>The catalog. Products, prices and line names are made up.</li>
+    <li>The backend. Data ships inside the app; there is no server.</li>
+    <li>This web prototype. It covers home to checkout. Blog, Our Story and Contact exist only in the iOS app.</li></ul></div>
+  <div><h2>Credits</h2><ul>
+    <li>Interface, logo and icons: <a href="https://www.figma.com/design/eJf3YTsMaUWavzWW2pHV5p/Open-Fashion?node-id=104-212">Open Fashion UI kit</a> by <a href="https://www.openui.design">OpenUI</a>, a free Figma Community file.</li>
+    <li>Photos: StockSnap photographers, all <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. <a href="https://github.com/Arroziqi/open-fashion-e-commerce-ios/blob/main/docs/IMAGE_CREDITS.md">See each photo's source</a>. They replace the kit's photos, whose origin is not stated.</li>
+    <li>Type: Bodoni Moda and Tenor Sans, <a href="fonts/TenorSans-OFL.txt">SIL Open Font License</a>.</li></ul></div>
+</section>
+</main>
+
+<footer><p>Not affiliated with OpenUI or Figma.</p><p><a href="prototype/">Prototype</a><a href="https://github.com/Arroziqi/open-fashion-e-commerce-ios">Source code</a><a href="https://github.com/Arroziqi">Arroziqi on GitHub</a></p></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>

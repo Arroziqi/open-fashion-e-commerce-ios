@@ -1,0 +1,10 @@
+{
+  "name": "open-fashion-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node build.mjs && python3 -m http.server 4173 --directory dist"
+  }
+}

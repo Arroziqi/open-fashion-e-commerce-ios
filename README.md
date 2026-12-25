@@ -1,6 +1,19 @@
 # Open Fashion
 
-> **Credit:** This app is a **code implementation only — the design is not mine.** The UI is taken from the free, publicly shared *Open Fashion* Figma community file by **OpenUI** (https://www.openui.design). All visual assets, tokens, screen layouts, and the brand itself belong to their original authors. Full credit to [OpenUI](https://www.openui.design) and the Figma community file.
+**[Live demo and case study](https://arroziqi.github.io/open-fashion-e-commerce-ios/)** · [Open the web prototype](https://arroziqi.github.io/open-fashion-e-commerce-ios/prototype/)
+
+[![CI](https://github.com/Arroziqi/open-fashion-e-commerce-ios/actions/workflows/ci.yml/badge.svg)](https://github.com/Arroziqi/open-fashion-e-commerce-ios/actions/workflows/ci.yml)
+
+<p>
+  <img src="site/media/home.webp" width="24%" alt="Home screen">
+  <img src="site/media/product.webp" width="24%" alt="Product screen">
+  <img src="site/media/checkout.webp" width="24%" alt="Checkout screen">
+  <img src="site/media/success.webp" width="24%" alt="Receipt screen">
+</p>
+
+The live demo is an HTML prototype of this SwiftUI app, plus a screen recording of the real one. Orders and payments are simulated in both.
+
+> **Credit:** This app is a **code implementation only — the design is not mine.** The UI is taken from the free, publicly shared *Open Fashion* Figma community file by **OpenUI** (https://www.openui.design). The interface, logo and icons belong to their original authors. The photos are not from the kit: they are CC0 replacements, listed in [docs/IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md). Full credit to [OpenUI](https://www.openui.design) and the Figma community file.
 
 A SwiftUI e-commerce app built **design-system-first** from that *Open Fashion* Figma UI kit. Every color, font, spacing, radius, and icon is a semantic token; every reusable widget is a self-contained component with a `#Preview`. The business screens (home, catalog, product, cart, checkout, blog, profile, …) sit on top of that system.
 
@@ -17,7 +30,7 @@ A SwiftUI e-commerce app built **design-system-first** from that *Open Fashion* 
 | UI | SwiftUI |
 | Architecture | MVVM-lite: `@StateObject`/`ObservableObject` stores + environment navigation |
 | Data | `DataProvider` protocol (bundled JSON now, remote later) + DTO → domain mappers |
-| Min iOS | 26.2 (adjustable in project settings) |
+| Min iOS | 18.0 |
 | Xcode project | `objectVersion 77` — filesystem-synchronized group (new files are picked up automatically, no `.pbxproj` edits) |
 
 ## Quick Start
@@ -39,7 +52,7 @@ A SwiftUI e-commerce app built **design-system-first** from that *Open Fashion* 
 
 | Store | Responsibility |
 | --- | --- |
-| `CartStore` | Cart line items, `add/setQuantity/remove/clear`, `count` (badge) & `subtotal` |
+| `CartStore` | Cart line items (one line per product, size and color; 99 max), `add/setQuantity/remove/clear`, `count` (badge) & `subtotal` |
 | `ProfileStore` | Personal info (`fullName`, `email`, `phone`, `gender`, `avatarData`) + saved `Address`es + preferred payment |
 | `FavoritesStore` | Shared favorite/bookmark id set, consistent wherever an id appears |
 | `ProductCatalog`, `BlogCatalog`, `NewArrivalCatalog`, `HeroCatalog`, `HomeCollectionCatalog`, … | Load and cache their JSON feeds |
@@ -57,14 +70,14 @@ A SwiftUI e-commerce app built **design-system-first** from that *Open Fashion* 
 | `ProductDetailView` | `classic` + `gallery` layouts; image slideshow (`AppCarousel`), color/size row, add-to-basket bar with favorite, description blocks, collapsible policy list, "You may also like" grid + footer |
 | `SearchView` | Idle / recent / results |
 | `CartView` | Empty + filled states, quantity stepper, per-item delete (X), subtotal, checkout CTA; badge count on the header bag |
-| `Checkout` (`App/Features/Checkout/`) | Shopee-style: delivery address (saved vs. add), delivery options with cost, promo code, payment method, order summary; title uses `AppSectionTitle` |
-| `PaymentSuccessView` | Receipt snapshot + **clears the cart** on appear |
+| `Checkout` (`App/Features/Checkout/`) | Shopee-style: delivery address (saved vs. add), delivery options with cost, promo code (`OPEN10`), payment method, order summary. Totals come from `CheckoutPricing`; title uses `AppSectionTitle` |
+| `PaymentSuccessView` | Receipt with the same totals as checkout, from an `OrderReceipt` snapshot; the cart is cleared |
 | `ProfileView` (`App/Features/Profile/`) | Avatar picker (`PhotosPicker`), personal info, saved addresses, Save + toast |
 | `BlogListView` | Two view modes (big list + compact detail) with tag filter and a single view-mode toggle |
 | `BlogPostView` | Hero image, multi-paragraph body, "Posted by … \| N days ago", hashtags, share row, footer |
 | `OurStoryView` | Editorial copy + full-width hero image + newsletter sign-up |
 | `ContactView` | Icon → copy → CTA blocks (chat, text, social) |
-| `AddAddressView`, `AddCardView` | Address form (saves into `ProfileStore`), card form (number-only / with-name states) |
+| `AddAddressView`, `AddCardView` | Address form (saves into `ProfileStore`), card screen with a fixed test card (it never asks for a real one) |
 
 Deleted in later iterations: the standalone Collection landing/detail pages (collection content now lives only in the home page).
 
@@ -104,11 +117,32 @@ All fonts are SIL Open Font License (`Resources/Fonts/*-OFL.txt`).
 - `products.json` (with `colors`, `descriptions`, `care`, `sizes`), `posts.json` (18 posts, 6 per tag), `categories.json`, `collections.json`, `newArrivals.json`, `homeCollections.json`, `hero.json`, `brands.json`, `trendingTags.json`, `socialTiles.json`, `openFashionFeatures.json`.
 - `BundledDataProvider` decodes a `*ResponseDTO` and maps to domain via `toDomain()`. Swap in a `RemoteDataProvider` to hit a real API — no view changes.
 
+All feeds are bundled, including photos (`imageAsset`, `iconAsset`), so the app works offline. Product names, line names and prices are made up.
+
+## Tests
+
+```bash
+xcodebuild test -project open-fashion/open-fashion.xcodeproj -scheme open-fashion -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+The unit tests cover the DTO mappers, `CartStore`, checkout pricing, product search, and whether every bundled feed decodes and every photo it names exists.
+
+## Showcase site
+
+`site/` holds the landing page and the web prototype. It needs Node 20 or later and has no dependencies. The build reads the tokens from `DesignSystem.swift` and the asset catalog, and copies the app's own JSON, photos, icons and fonts, so the site follows the app.
+
+```bash
+cd site && npm test && npm run serve   # http://localhost:4173
+```
+
+A push to `main` deploys it to GitHub Pages.
+
 ## Documentation
 
 - [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — tokens, components, adding components, rebranding rules, dark mode.
 - [`docs/BUSINESS_DESIGN.md`](docs/BUSINESS_DESIGN.md) — features/pages spec, component dependency map, validation checklist.
 - [`docs/BACKEND_API_SPEC.md`](docs/BACKEND_API_SPEC.md) — endpoint/field contract the dummy JSON mirrors.
+- [`docs/IMAGE_CREDITS.md`](docs/IMAGE_CREDITS.md) — source and license of every photo.
 
 ## Iteration Process
 
@@ -122,4 +156,5 @@ All fonts are SIL Open Font License (`Resources/Fonts/*-OFL.txt`).
 
 - **Design:** Not mine. All designs derive from the public *Open Fashion* Figma community file by **OpenUI** — full credit to them. Respect the original file's license/terms when reusing.
 - **Code:** The Swift implementation in this repository is written by me.
+- **Photos:** CC0, from StockSnap ([credits](docs/IMAGE_CREDITS.md)).
 - **Fonts:** SIL Open Font License.
